@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "AIRP 校验噪音：问题点与降噪方案（讨论稿）",
+    "subtitle": "讨论整理，非最终实施决策",
+    "kind": "plan-review",
+    "createdAt": "2026-12-18T06:12:59.853Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "updatedAt": "2026-12-18T06:13:53.970Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>",
+    "tags": [
+      "discussion",
+      "validate",
+      "oneOf",
+      "ajv",
+      "airp-skill",
+      "diagnostics"
+    ],
+    "sourceRefs": [
+      {
+        "@id": "2x79d39laf",
+        "type": "path",
+        "value": "packages/protocol/src/schema/get-schema-set.ts",
+        "label": "Ajv 编译与诊断格式化"
+      },
+      {
+        "@id": "l0vzzg6mjk",
+        "type": "path",
+        "value": "packages/protocol/src/schemas/1.1.0/document.schema.json",
+        "label": "1.1.0 document schema（Block oneOf）"
+      },
+      {
+        "@id": "y4dyyiazvf",
+        "type": "path",
+        "value": ".agents/skills/project/airp/SKILL.md",
+        "label": "仓库内 /airp skill 入口"
+      },
+      {
+        "@id": "kkabukgjyo",
+        "type": "path",
+        "value": ".agents/skills/project/airp/references/block-authoring.md",
+        "label": "块选型目录（缺字段形状）"
+      },
+      {
+        "@id": "l4x1kw3dse",
+        "type": "path",
+        "value": ".agents/skills/project/airp/scripts/validate-airp.mjs",
+        "label": "skill 校验入口（原样转发 CLI）"
+      }
+    ]
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "1y6qkt26pq",
+      "type": "lead",
+      "text": "整理用 `/airp` 生成 `*.airp.json` 时常见的 `protocol.schema.get-schema-set.validation` 成片报错：表象像「缺 metrics / type 不等于常量」，实际多为 `Block` 的 46 路 `oneOf` 失败噪音。本文是**讨论稿**，用于对齐问题点与可选方案，**不是**最终实施决议。"
+    },
+    {
+      "@id": "qi4236ct8a",
+      "type": "callout",
+      "variant": "warning",
+      "title": "文档性质",
+      "body": "文中「建议组合」只是讨论倾向，便于评审取舍。落地前仍需单独拍板：改 protocol 诊断、改 skill、或两者并行。"
+    },
+    {
+      "@id": "4729jbbed7",
+      "type": "section",
+      "title": "现象",
+      "lead": "一次块形状错误，会刷出大量看似无关的诊断。",
+      "children": [
+        {
+          "@id": "ems20jtoeh",
+          "type": "paragraph",
+          "text": "典型日志模式：同一路径（如 `/blocks/1`、`/blocks/1/children/1`）重复出现「缺 `metrics`」「`must NOT have additional properties`」「`type` must be equal to constant」「缺 `children`」等。代理与人都容易被带偏，去补 Hero 的 `metrics`，或乱改父 `section`。"
+        },
+        {
+          "@id": "1zyy2hv74o",
+          "type": "bulletList",
+          "items": [
+            "码表统一为 `protocol.schema.get-schema-set.validation`，消息是 Ajv 原文，缺少「声明的 type / 期望分支」上下文。",
+            "`allErrors: true` 会把**所有**未命中分支的失败都留下来。",
+            "子块失败后，父 `section` / `group` 也匹配不上 → **祖先路径再刷一遍**同样噪音。",
+            "历史案例：真正问题可能只是 `callout` 多了 `tone`、或字段名写错；父级上的 `metrics` 全是连带报错。"
+          ]
+        },
+        {
+          "@id": "edpre5p9fg",
+          "type": "callout",
+          "variant": "tip",
+          "title": "读错口诀（现状下的人工过滤）",
+          "body": "先看实例上的 `\"type\"`；对照该类型 `$defs`；**优先修最深路径**；忽略跨分支的「缺 metrics / type 不等于某 const」。这能救急，但不能减少机器吐出的诊断量。"
+        }
+      ]
+    },
+    {
+      "@id": "6hyiaym6nk",
+      "type": "section",
+      "title": "根因分层",
+      "lead": "噪音放大器、真实内容错误、skill 写作缺口是三层，应分开治。",
+      "children": [
+        {
+          "@id": "tyrjchgezp",
+          "type": "group",
+          "title": "层 1 — 诊断噪音放大器",
+          "children": [
+            {
+              "@id": "a2ku3rv2dl",
+              "type": "paragraph",
+              "text": "`$defs/Block` 是 46 路 `oneOf`，schema 虽声明 `discriminator.propertyName: \"type\"`，但 `get-schema-set.ts` 创建 Ajv 时为 `{ allErrors: true, strict: false }`，**未启用 `discriminator: true`**。失败时 Ajv 试遍各分支；`formatAjvDiagnostics` 又只保留 `keyword`，丢掉 `schemaPath` / `params`，后处理困难。"
+            },
+            {
+              "@id": "ro1jvcqesm",
+              "type": "bulletList",
+              "items": [
+                "「缺 `metrics`」≈ 未命中 `HeroBlock` 分支的噪音，**不等于**该块应写成 hero。",
+                "「`type` must be equal to constant」≈ 其它分支各自的 `const` 失败。",
+                "「additional properties」可能是真实多键，也可能是「对错误分支而言多出来的合法键」。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "u6gw8ovd5l",
+          "type": "group",
+          "title": "层 2 — 真实内容错误（为何会校验失败）",
+          "children": [
+            {
+              "@id": "uob429ral6",
+              "type": "paragraph",
+              "text": "噪音再大，根上仍有形状不对：多键、缺必填、字段名错、嵌套非 Block。常见误写：`callout` 用 `tone`/`text`（应为 `variant` + `body`）；`paragraph`/`lead` 用 `body`（应为 `text`）；`section` 缺 `children` 或 children 形态错误。"
+            },
+            {
+              "@id": "gp004ledf6",
+              "type": "bulletList",
+              "items": [
+                "1.1.0 对各块 `additionalProperties: false`，未知键直接失败（与 1.0.0 旧 Zod「静默丢未知键」不同）。",
+                "skill 自带 `schemas/document.schema.json` 与 protocol 1.1.0 对齐（同体量），**不是过期 schema 拷贝**导致。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "ubmq247r4i",
+          "type": "group",
+          "title": "层 3 — skill 缺口（为何容易写错、修不动）",
+          "children": [
+            {
+              "@id": "abzmkjkrlm",
+              "type": "paragraph",
+              "text": "`block-authoring.md` 侧重「何时用哪种 type」，缺少 required / 字段名 / 最小骨架；工作流要求通读 ~1850 行 schema，代理常跳过；校验失败无「如何过滤 oneOf 噪音」指引；`validate-airp.mjs` 原样转发 CLI；反模式又禁止随意拿已有 `.airp.json` 当模板 → 更易自由发挥字段名。"
+            },
+            {
+              "@id": "ccqoua0y03",
+              "type": "bulletList",
+              "items": [
+                "缺：`type → required + 关键键` cheat sheet。",
+                "缺：2～3 个最小合法片段（允许仿字段名、不仿业务内容）。",
+                "缺：校验读错 / 诊断过滤说明或脚本侧过滤。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "ts0vu7m3is",
+      "type": "section",
+      "title": "降噪方案对比（讨论）",
+      "lead": "按改动面与收益排序；可组合，不必二选一。",
+      "children": [
+        {
+          "@id": "v1hxpz573i",
+          "type": "paragraph",
+          "text": "目标：失败时优先看到「该声明 type 下真正不对的字段」，而不是 46 路分支的试错清单。"
+        },
+        {
+          "@id": "kxtoc5iugn",
+          "type": "table",
+          "caption": "可选方案一览（讨论稿）",
+          "columns": [
+            {
+              "@id": "4k3pn5wv1w",
+              "key": "option",
+              "label": "方案",
+              "cellKind": "text"
+            },
+            {
+              "@id": "xjuu5wa7eg",
+              "key": "where",
+              "label": "落点",
+              "cellKind": "code"
+            },
+            {
+              "@id": "hnnj9tqcb3",
+              "key": "pros",
+              "label": "优点",
+              "cellKind": "text"
+            },
+            {
+              "@id": "yix50gzyjl",
+              "key": "cons",
+              "label": "风险 / 成本",
+              "cellKind": "text"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "fyalq2blom",
+              "option": "1. 按声明 type 过滤 Ajv 诊断（首选讨论）",
+              "where": "get-schema-set.formatAjvDiagnostics",
+              "pros": "不动 schema；CLI/扩展/skill 共用；可抑制祖先连带噪音",
+              "cons": "需保留 schemaPath；非法/缺失 type 要有退化文案"
+            },
+            {
+              "@id": "w70eb2tt8p",
+              "option": "2. 启用 Ajv discriminator: true",
+              "where": "new Ajv2020({ discriminator: true })",
+              "pros": "从根上只校验匹配分支",
+              "cons": "块多为 $ref→allOf，Ajv 可能忽略或编译不稳；宜试验+兜底过滤"
+            },
+            {
+              "@id": "wv4oz7diis",
+              "option": "3. 按 type 分派校验",
+              "where": "validate 管线 + block schema registry",
+              "pros": "诊断最干净，贴合 tagged union",
+              "cons": "改动大，适合中期重构"
+            },
+            {
+              "@id": "a2zdn4vmv5",
+              "option": "4. 仅 skill validate-airp.mjs 本地滤噪",
+              "where": ".agents/skills/.../validate-airp.mjs",
+              "pros": "改动面最小，可先给 /airp 止血",
+              "cons": "其它调用方仍吵；逻辑易与 protocol 漂移"
+            }
+          ]
+        },
+        {
+          "@id": "zfbqdbnya8",
+          "type": "callout",
+          "variant": "danger",
+          "title": "不太建议当主方案",
+          "body": "关 `allErrors`（常只剩 Hero 的假 `metrics`，更坑）；为降噪放宽 1.1.0 `additionalProperties`；**只**在 skill 文档教人忽略 metrics 而不减机器输出。"
+        },
+        {
+          "@id": "lnifofc7sq",
+          "type": "decision",
+          "title": "短期降噪主路径（讨论倾向，未决议）",
+          "status": "proposed",
+          "context": "若先动一处，优先让所有校验消费者受益，而不是只改 skill。",
+          "options": [
+            {
+              "@id": "gaxj3z0hnc",
+              "label": "方案 1：protocol 侧按 type 过滤诊断",
+              "pros": "一次修好 CLI / 扩展 / skill；与 schema 形状解耦",
+              "cons": "要补测试与 details 字段约定"
+            },
+            {
+              "@id": "rlspb9psuz",
+              "label": "方案 2：仅开 discriminator",
+              "pros": "实现看起来一行配置",
+              "cons": "allOf+$ref 兼容性不确定，不宜单独押注"
+            },
+            {
+              "@id": "cdyh8ya85i",
+              "label": "方案 4：仅 skill 脚本过滤",
+              "pros": "最快试错",
+              "cons": "双轨诊断；长期应上收"
+            },
+            {
+              "@id": "cocpdnqagz",
+              "label": "方案 3：分派校验重构",
+              "pros": "长期最干净",
+              "cons": "超出「先降噪」范围"
+            }
+          ],
+          "chosen": "方案 1（可叠加试方案 2）",
+          "rationale": "讨论倾向：以 `formatAjvDiagnostics` 后处理为主；可选试验 `discriminator: true`，fixture 全绿且噪音下降再保留；方案 4 仅作 protocol 未就绪时的临时止血。"
+        }
+      ]
+    },
+    {
+      "@id": "5g7eybkgjs",
+      "type": "section",
+      "title": "讨论中的落地组合",
+      "lead": "协议降噪与 skill 减写错可并行，互不替代。",
+      "children": [
+        {
+          "@id": "meorhlau4i",
+          "type": "group",
+          "title": "A. 协议 / 校验（治噪音）",
+          "children": [
+            {
+              "@id": "cbvt4qwcpe",
+              "type": "numberedList",
+              "items": [
+                "在 `formatAjvDiagnostics`：用 instancePath 回文档节点，按声明 `type` 只保留对应 `$defs/XxxBlock` 相关错误；抑制「子已失败」时的祖先 oneOf 噪声。",
+                "`details` 写入 `schemaPath` / `params`（及可选 `declaredType`），便于排错与测试断言。",
+                "可选：试 `discriminator: true`；不稳则回退，仍保留过滤层。",
+                "补「脏块 → 诊断条数/内容」契约测试（例如多 `tone` 的 callout 不应再刷 metrics）。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "o20ftr5888",
+          "type": "group",
+          "title": "B. skill（减写错 + 辅助读错）",
+          "children": [
+            {
+              "@id": "fcanhfd5s3",
+              "type": "bulletList",
+              "items": [
+                "catalog 或独立 cheat sheet：`type → required + 关键可选键`。",
+                "2～3 个最小合法骨架；允许仿字段名，禁止把输出目录旧文当业务模板（除非用户点名）。",
+                "工作流：写块前读对应 `$defs` 或 cheat sheet，禁止凭记忆编字段名。",
+                "SKILL / block-authoring 增加「如何解读校验」三行规则；若 protocol 暂未改，可先在 `validate-airp.mjs` 做同构过滤。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "qqn42y0mx6",
+          "type": "statusBoard",
+          "items": [
+            {
+              "@id": "1xylp3065c",
+              "label": "协议诊断过滤（方案 1）",
+              "status": "pending",
+              "detail": "讨论倾向首选；尚未实施"
+            },
+            {
+              "@id": "0n6mxqd4dx",
+              "label": "Ajv discriminator 试验（方案 2）",
+              "status": "pending",
+              "detail": "可选叠加；需验证 allOf+$ref"
+            },
+            {
+              "@id": "xdrcp46pjv",
+              "label": "按 type 分派校验（方案 3）",
+              "status": "skipped",
+              "detail": "中期重构候选；本讨论不排期"
+            },
+            {
+              "@id": "g3r38wu14r",
+              "label": "skill cheat sheet / 骨架 / 读错说明",
+              "status": "pending",
+              "detail": "可与协议改动并行"
+            },
+            {
+              "@id": "39fw59pom5",
+              "label": "最终实施决议",
+              "status": "blocked",
+              "detail": "本文不构成决议；需另开决策"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "4wszv9l1i5",
+      "type": "section",
+      "title": "明确非目标（本讨论）",
+      "children": [
+        {
+          "@id": "bl1qcyo1vl",
+          "type": "bulletList",
+          "items": [
+            "不把本文当成已批准的实施计划或排期。",
+            "不为降噪而放宽 1.1.0 语义（例如全局取消 `additionalProperties: false`）。",
+            "不在此讨论里改渲染器行为或新增块类型。",
+            "不把 1.0.0 Zod 兼容问题与 1.1.0 噪音问题混为一谈（相关但解法不同）。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "lpxrqflnyv",
+      "type": "section",
+      "title": "开放问题",
+      "lead": "拍板前建议先对齐这些点。",
+      "children": [
+        {
+          "@id": "wj9cabrve1",
+          "type": "openQuestion",
+          "question": "诊断过滤是只做在 `@airp/protocol` 的 `get-schema-set`，还是允许 CLI reporter 再做一层展示裁剪？",
+          "blocking": true
+        },
+        {
+          "@id": "qmqmfhiyfz",
+          "type": "openQuestion",
+          "question": "`type` 非法或缺失时，退化文案要列出全部合法 type，还是只提示「unknown block type」+ 指向 catalog？",
+          "blocking": false
+        },
+        {
+          "@id": "qyxva6jatk",
+          "type": "openQuestion",
+          "question": "skill 与 `~/.agents/skills/airp` 若并存，cheat sheet / 过滤脚本改哪一份为 SSOT？是否需要同步策略？",
+          "blocking": false
+        },
+        {
+          "@id": "a3qvpi1x8s",
+          "type": "openQuestion",
+          "question": "是否接受诊断 `details` 形状扩展（`schemaPath`、`declaredType`）作为稳定契约，并写入 failure-channels / 测试断言？",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "@id": "u72goso554",
+      "type": "agentNote",
+      "visible": false,
+      "text": "Draft only. No code changes in this turn. Filename timestamp 20261218-141259+0800; meta.createdAt 2026-12-18T06:12:59.853Z from skill scripts. Prefer deepest failing paths when re-validating related fixtures later."
+    }
+  ]
+}
