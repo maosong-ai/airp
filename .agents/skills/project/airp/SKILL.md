@@ -1,7 +1,7 @@
 ---
 name: airp
 description: >-
-  skill 1.2.0 · schema 1.1.0 — 创建或更新恰好一份 AIRP `*.airp.json` 文档。
+  skill 1.1.5 · schema 1.1.0 — 创建或更新恰好一份 AIRP `*.airp.json` 文档。
   用户提到 /airp、AIRP、airp.json 时使用。
 license: MIT
 disable-model-invocation: true

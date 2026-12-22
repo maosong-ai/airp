@@ -1,6 +1,6 @@
 {
   "name": "@airp/typescript-config",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Shared TypeScript configuration for AIRP",
   "author": "毛松 <maosong-life@outlook.com>",
   "license": "MIT",

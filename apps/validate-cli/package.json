@@ -1,6 +1,6 @@
 {
   "name": "@airp/validate-cli",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Validate an AIRP document (*.airp.json)",
   "author": "毛松 <maosong-life@outlook.com>",
   "license": "MIT",

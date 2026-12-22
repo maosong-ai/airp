@@ -3,6 +3,7 @@ import {
   RENDERER_TARGETS_HTML_MERMAID_RENDER_FAILED,
   RENDERER_TARGETS_HTML_UNKNOWN_BLOCK_TYPE,
 } from "../src/diagnostic-codes.js";
+import { AIRP_RENDERER_PRODUCT_VERSION } from "../src/shared/product-chrome.js";
 import type { HtmlRenderCase } from "./render-case.js";
 
 export const renderCases: HtmlRenderCase[] = [
@@ -21,7 +22,7 @@ export const renderCases: HtmlRenderCase[] = [
         'data-route-path="/"',
         "AIRP Renderer",
         "AI Report Protocol v1.0.0",
-        "v1.1.4",
+        `v${AIRP_RENDERER_PRODUCT_VERSION}`,
         "data-doc-header",
       ],
       notContains: [
