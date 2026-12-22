@@ -7,10 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-22
+
 ### Changed
 
-- Schema validation reports field errors from each Block's declared type
-- Validation failures name unknown properties, describe the expected `codeDiff` payload, and still report duplicate `@id` values when document structure is invalid
+- `/airp` Skill generates and updates AIRP documents faster, with lower token use
+- New `/airp` documents are named `YYYYMMDD-<slug>.airp.json`
+
+### Fixed
+
+- Invalid AIRP documents now produce far fewer irrelevant validation errors
 
 ## [1.1.4] - 2026-09-29
 
@@ -59,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTML and Markdown render targets with locale selection, themes, and Mermaid diagrams
 - Multilingual project READMEs
 
+[1.1.5]: https://github.com/maosong-ai/airp/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/maosong-ai/airp/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/maosong-ai/airp/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/maosong-ai/airp/compare/v1.0.0...v1.1.2
