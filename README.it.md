@@ -41,11 +41,11 @@ Se apri solo sorgenti già scritte da altri, basta l’estensione. Installa lo S
 npx skills add maosong-ai/airp
 ```
 
-In chat digita `/airp <argomento>`. Lo Skill genera e valida una sorgente (cartella predefinita: `.docs/airp/`). Poi aprila con l’estensione per leggere. Opzionale: `--locale it-IT`, `--out <directory>`.
+In chat digita `/airp <argomento>`. Lo Skill genera e valida una sorgente (cartella predefinita: `.docs/airp/`; i file nuovi si chiamano `YYYYMMDD-<slug>.airp.json`). Poi aprila con l’estensione per leggere. Per scegliere la lingua del documento o un’altra cartella di output, dillo nella stessa richiesta.
 
 ## Lingue
 
-Lingue documento supportate: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). In scrittura indica `/airp --locale …`.
+Lingue documento supportate: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Se non indichi una lingua, lo Skill usa quella della chat quando è in questo elenco, altrimenti `en-US`.
 
 ## Blocchi
 

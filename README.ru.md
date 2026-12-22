@@ -41,11 +41,11 @@
 npx skills add maosong-ai/airp
 ```
 
-В чате наберите `/airp <тема>`. Skill сгенерирует и проверит источник (папка по умолчанию: `.docs/airp/`). Дальше откройте файлом в расширении. По желанию: `--locale ru-RU`, `--out <каталог>`.
+В чате наберите `/airp <тема>`. Skill сгенерирует и проверит источник (папка по умолчанию: `.docs/airp/`; новые файлы называются `YYYYMMDD-<slug>.airp.json`). Дальше откройте файл в расширении. Язык документа или другую папку вывода укажите в том же запросе.
 
 ## Языки
 
-Языки документов: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). При написании укажите `/airp --locale …`.
+Языки документов: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Если язык не указан, Skill берёт язык чата, когда он есть в этом списке, иначе `en-US`.
 
 ## Блоки
 

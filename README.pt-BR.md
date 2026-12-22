@@ -41,11 +41,11 @@ Só vai abrir fontes que alguém já escreveu? A extensão basta. Instale o Skil
 npx skills add maosong-ai/airp
 ```
 
-No chat, digite `/airp <tema>`. O Skill gera e valida a fonte (pasta padrão: `.docs/airp/`). Depois abra com a extensão para ler. Opcional: `--locale pt-BR`, `--out <diretório>`.
+No chat, digite `/airp <tema>`. O Skill gera e valida a fonte (pasta padrão: `.docs/airp/`; arquivos novos se chamam `YYYYMMDD-<slug>.airp.json`). Depois abra com a extensão para ler. Para escolher o idioma do documento ou outra pasta de saída, diga isso no mesmo pedido.
 
 ## Idiomas
 
-Idiomas de documento suportados: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Na hora de escrever, use `/airp --locale …`.
+Idiomas de documento suportados: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Sem indicação, o Skill usa o idioma do chat quando ele está nesta lista; caso contrário, `en-US`.
 
 ## Blocos
 

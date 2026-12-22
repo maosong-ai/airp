@@ -41,11 +41,11 @@ Nur vorhandene Quellen lesen? Die Erweiterung reicht. Den Skill brauchst du, wen
 npx skills add maosong-ai/airp
 ```
 
-Im Chat `/airp <Thema>` eingeben. Der Skill erzeugt und validiert eine Quelle (Standardordner: `.docs/airp/`). Danach mit der Erweiterung öffnen und lesen. Optional: `--locale de-DE`, `--out <Verzeichnis>`.
+Im Chat `/airp <Thema>` eingeben. Der Skill erzeugt und validiert eine Quelle (Standardordner: `.docs/airp/`; neue Dateien heißen `YYYYMMDD-<slug>.airp.json`). Danach mit der Erweiterung öffnen und lesen. Dokumentsprache oder einen anderen Ausgabeordner einfach in derselben Anfrage nennen.
 
 ## Sprachen
 
-Unterstützte Dokumentsprachen: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Beim Schreiben mit `/airp --locale …` wählen.
+Unterstützte Dokumentsprachen: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Ohne Angabe nutzt der Skill die Chatsprache, wenn sie in dieser Liste steht, sonst `en-US`.
 
 ## Blöcke
 

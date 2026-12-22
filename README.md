@@ -41,11 +41,11 @@ If you’re only opening sources someone else already wrote, the extension is en
 npx skills add maosong-ai/airp
 ```
 
-In chat, type `/airp <topic>`. The Skill generates and validates a source file (default folder: `.docs/airp/`). Open it with the extension to read. Optional flags: `--locale en-US`, `--out <dir>`.
+In chat, type `/airp <topic>`. The Skill generates and validates a source file (default folder: `.docs/airp/`; new files are named `YYYYMMDD-<slug>.airp.json`). Open it with the extension to read. To pick a document language or another output folder, say so in the same request.
 
 ## Languages
 
-Supported document languages: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Pass `/airp --locale …` when you write a report.
+Supported document languages: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). If you don’t name a language, the Skill uses the chat language when it matches this list, otherwise `en-US`.
 
 ## Blocks
 

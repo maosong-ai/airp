@@ -41,11 +41,11 @@ If you’re only opening sources someone else already wrote, the extension is en
 npx skills add maosong-ai/airp
 ```
 
-In chat, type `/airp <topic>`. The Skill generates and validates a source file (default folder: `.docs/airp/`). Open it with the extension to read. Optional flags: `--locale en-US`, `--out <dir>`.
+In chat, type `/airp <topic>`. The Skill generates and validates a source file (default folder: `.docs/airp/`; new files are named `YYYYMMDD-<slug>.airp.json`). Open it with the extension to read. To pick a document language or another output folder, say so in the same request.
 
 ## Languages
 
-Supported document languages: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Pass `/airp --locale …` when you write a report.
+Supported document languages: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). If you don’t name a language, the Skill uses the chat language when it matches this list, otherwise `en-US`.
 
 ## Blocks
 
@@ -123,11 +123,11 @@ AI 直接出 Markdown，往往又平又散；直接出 HTML，版式好看，但
 npx skills add maosong-ai/airp
 ```
 
-对话里输入 `/airp <主题>`，Skill 会生成并校验源文件（默认目录：`.docs/airp/`），再用扩展打开即可阅读。可选参数：`--locale zh-CN`、`--out <目录>`。
+对话里输入 `/airp <主题>`，Skill 会生成并校验源文件（默认目录：`.docs/airp/`；新建文件名为 `YYYYMMDD-<slug>.airp.json`），再用扩展打开即可阅读。要指定文档语言或其它输出目录时，在同一条请求里说明即可。
 
 ## 多语言
 
-支持这些文档语言：English（`en-US`）、简体中文（`zh-CN`）、日本語（`ja-JP`）、한국어（`ko-KR`）、Deutsch（`de-DE`）、Français（`fr-FR`）、Русский（`ru-RU`）、Español（`es-ES`）、Português Brasil（`pt-BR`）、Italiano（`it-IT`）。写报告时用 `/airp --locale …` 指定。
+支持这些文档语言：English（`en-US`）、简体中文（`zh-CN`）、日本語（`ja-JP`）、한국어（`ko-KR`）、Deutsch（`de-DE`）、Français（`fr-FR`）、Русский（`ru-RU`）、Español（`es-ES`）、Português Brasil（`pt-BR`）、Italiano（`it-IT`）。未指定时，Skill 会在对话语言能对上表时使用对应语言，否则用 `en-US`。
 
 ## 积木块
 

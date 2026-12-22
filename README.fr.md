@@ -41,11 +41,11 @@ Pour seulement ouvrir des sources déjà écrites, l’extension suffit. Install
 npx skills add maosong-ai/airp
 ```
 
-Dans le chat, tapez `/airp <sujet>`. Le Skill génère et valide une source (dossier par défaut : `.docs/airp/`). Ouvrez-la avec l’extension pour lire. Options : `--locale fr-FR`, `--out <dossier>`.
+Dans le chat, tapez `/airp <sujet>`. Le Skill génère et valide une source (dossier par défaut : `.docs/airp/` ; les nouveaux fichiers s’appellent `YYYYMMDD-<slug>.airp.json`). Ouvrez-la avec l’extension pour lire. Pour choisir la langue du document ou un autre dossier de sortie, indiquez-le dans la même demande.
 
 ## Langues
 
-Langues de document prises en charge : English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). À l’écriture, précisez avec `/airp --locale …`.
+Langues de document prises en charge : English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Sans indication, le Skill utilise la langue du chat si elle figure dans cette liste, sinon `en-US`.
 
 ## Blocs
 

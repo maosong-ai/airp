@@ -41,11 +41,11 @@ Si solo abres fuentes que ya escribió alguien, con la extensión basta. Instala
 npx skills add maosong-ai/airp
 ```
 
-En el chat escribe `/airp <tema>`. El Skill genera y valida una fuente (carpeta por defecto: `.docs/airp/`). Ábrela con la extensión para leer. Opcional: `--locale es-ES`, `--out <directorio>`.
+En el chat escribe `/airp <tema>`. El Skill genera y valida una fuente (carpeta por defecto: `.docs/airp/`; los archivos nuevos se llaman `YYYYMMDD-<slug>.airp.json`). Ábrela con la extensión para leer. Si quieres un idioma de documento u otra carpeta de salida, dilo en la misma petición.
 
 ## Idiomas
 
-Idiomas de documento soportados: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Al escribir, indica `/airp --locale …`.
+Idiomas de documento soportados: English (`en-US`), 简体中文 (`zh-CN`), 日本語 (`ja-JP`), 한국어 (`ko-KR`), Deutsch (`de-DE`), Français (`fr-FR`), Русский (`ru-RU`), Español (`es-ES`), Português Brasil (`pt-BR`), Italiano (`it-IT`). Si no indicas un idioma, el Skill usa el del chat cuando está en esta lista; si no, `en-US`.
 
 ## Bloques
 

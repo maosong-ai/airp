@@ -41,11 +41,11 @@ AI에게 Markdown을 맡기면 밋밋하고 산만해지기 쉽습니다. HTML�
 npx skills add maosong-ai/airp
 ```
 
-채팅에 `/airp <주제>`를 입력하면 Skill이 소스를 생성·검증합니다(기본 폴더: `.docs/airp/`). 확장으로 열어 읽으면 됩니다. 선택: `--locale ko-KR`, `--out <디렉터리>`.
+채팅에 `/airp <주제>`를 입력하면 Skill이 소스를 생성·검증합니다(기본 폴더: `.docs/airp/`, 새 파일 이름: `YYYYMMDD-<slug>.airp.json`). 확장으로 열어 읽으면 됩니다. 문서 언어나 다른 출력 폴더를 쓰려면 같은 요청에서 말해 주세요.
 
 ## 다국어
 
-지원 문서 언어: English(`en-US`), 简体中文(`zh-CN`), 日本語(`ja-JP`), 한국어(`ko-KR`), Deutsch(`de-DE`), Français(`fr-FR`), Русский(`ru-RU`), Español(`es-ES`), Português Brasil(`pt-BR`), Italiano(`it-IT`). 리포트를 쓸 때 `/airp --locale …`로 지정하세요.
+지원 문서 언어: English(`en-US`), 简体中文(`zh-CN`), 日本語(`ja-JP`), 한국어(`ko-KR`), Deutsch(`de-DE`), Français(`fr-FR`), Русский(`ru-RU`), Español(`es-ES`), Português Brasil(`pt-BR`), Italiano(`it-IT`). 언어를 지정하지 않으면, 대화 언어가 이 목록에 있으면 그 언어를 쓰고, 아니면 `en-US`를 씁니다.
 
 ## 블록
 

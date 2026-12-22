@@ -41,11 +41,11 @@ AI に Markdown を書かせると、平坦で散漫になりがち。HTML な�
 npx skills add maosong-ai/airp
 ```
 
-チャットで `/airp <トピック>` と入力。Skill がソースを生成・検証します（既定フォルダ：`.docs/airp/`）。あとは拡張で開いて読めば OK。任意：`--locale ja-JP`、`--out <ディレクトリ>`。
+チャットで `/airp <トピック>` と入力。Skill がソースを生成・検証します（既定フォルダ：`.docs/airp/`。新規ファイル名は `YYYYMMDD-<slug>.airp.json`）。あとは拡張で開いて読めば OK。ドキュメント言語や別の出力フォルダを指定したいときは、同じ依頼で伝えてください。
 
 ## 多言語
 
-対応しているドキュメント言語：English（`en-US`）、简体中文（`zh-CN`）、日本語（`ja-JP`）、한국어（`ko-KR`）、Deutsch（`de-DE`）、Français（`fr-FR`）、Русский（`ru-RU`）、Español（`es-ES`）、Português Brasil（`pt-BR`）、Italiano（`it-IT`）。レポート作成時は `/airp --locale …` で指定します。
+対応しているドキュメント言語：English（`en-US`）、简体中文（`zh-CN`）、日本語（`ja-JP`）、한국어（`ko-KR`）、Deutsch（`de-DE`）、Français（`fr-FR`）、Русский（`ru-RU`）、Español（`es-ES`）、Português Brasil（`pt-BR`）、Italiano（`it-IT`）。言語を指定しない場合、対話言語がこの一覧にあればそれを使い、なければ `en-US` になります。
 
 ## ブロック
 
