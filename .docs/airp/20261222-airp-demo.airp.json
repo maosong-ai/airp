@@ -1,0 +1,797 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "AIRP 演示文档",
+    "subtitle": "用一份虚构的周报，走一遍 1.1.0 积木块",
+    "kind": "generic",
+    "tags": [
+      "demo",
+      "airp",
+      "zh-CN"
+    ],
+    "createdAt": "2026-12-22T14:36:46.445Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "updatedAt": "2026-12-22T14:42:10.224Z",
+    "updatedBy": "毛松 <song.mao@gientech.com>"
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "cmdclhve7r",
+      "type": "hero",
+      "importance": "hero",
+      "badges": [
+        {
+          "@id": "xh49cs9z6y",
+          "label": "演示",
+          "tone": "accent"
+        },
+        {
+          "@id": "1jqmb99nig",
+          "label": "虚构数据",
+          "tone": "neutral"
+        }
+      ],
+      "metrics": [
+        {
+          "@id": "vd5wkt3fb9",
+          "title": "积木块类型",
+          "value": 46,
+          "unit": "种",
+          "tone": "accent"
+        },
+        {
+          "@id": "sjupapu6py",
+          "title": "阅读语言",
+          "value": "zh-CN",
+          "tone": "neutral"
+        },
+        {
+          "@id": "cfsl9l04rz",
+          "title": "阅读顺序",
+          "value": "自上而下",
+          "tone": "positive"
+        },
+        {
+          "@id": "478z8rk493",
+          "title": "虚构迭代",
+          "value": "W52",
+          "delta": "+1",
+          "tone": "positive"
+        }
+      ]
+    },
+    {
+      "@id": "j7gh937uks",
+      "type": "lead",
+      "text": "这份文档不描述真实仓库变更。它用虚构的「星图阅读器」迭代，演示 **AIRP 1.1.0** 如何把技术报告写成可渲染的积木块。"
+    },
+    {
+      "@id": "nbbclnahdj",
+      "type": "section",
+      "title": "怎么读这份演示",
+      "lead": "先看开篇指标，再按主题扫读；数字与路径均为示意。",
+      "children": [
+        {
+          "@id": "8qgup1ciit",
+          "type": "paragraph",
+          "text": "正文只使用行内标记：加粗、斜体、删除线、行内代码和链接。多段说明、列表和代码都拆成独立积木块，而不是塞进同一个字符串。"
+        },
+        {
+          "@id": "mr9275k5we",
+          "type": "definitionList",
+          "items": [
+            {
+              "@id": "ubcblobzyu",
+              "term": "积木块",
+              "definition": "带 `type` 的语义单元。阅读器根据类型决定呈现，文档本身不含坐标。"
+            },
+            {
+              "@id": "st9l9ktosp",
+              "term": "工作副本",
+              "definition": "模型只改 `.tmp/airp/` 下的业务 JSON；时间与署名由收尾脚本写入。"
+            },
+            {
+              "@id": "ttpyx6lckr",
+              "term": "虚构项目",
+              "definition": "下文的「星图阅读器」与 `apps/demo-reader` 仅用于演示。"
+            }
+          ]
+        },
+        {
+          "@id": "8xc9s7e86b",
+          "type": "flowSteps",
+          "steps": [
+            {
+              "@id": "6t94qcjajw",
+              "title": "扫读开篇",
+              "description": "hero 给出本周关键数字。",
+              "status": "done"
+            },
+            {
+              "@id": "sc3yeb7r1e",
+              "title": "按主题阅读",
+              "description": "section 进入目录，按叙事、数据、代码、治理展开。",
+              "status": "in_progress"
+            },
+            {
+              "@id": "x2f3beg1xx",
+              "title": "查附录",
+              "description": "术语与链接放在主路径之外。",
+              "status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "v72ohcbm03",
+      "type": "section",
+      "title": "叙事与强调",
+      "children": [
+        {
+          "@id": "e87eig0967",
+          "type": "paragraph",
+          "text": "本周虚构团队把校验失败信息改成了阅读器可直接展示的诊断条。目标是让作者一眼看到**缺字段**还是**枚举写错**。"
+        },
+        {
+          "@id": "wj57hbnnuc",
+          "type": "pullQuote",
+          "text": "演示文档的价值，是让读者先看见结构，再核对内容。",
+          "attribution": "虚构产品笔记"
+        },
+        {
+          "@id": "vtvqsbupih",
+          "type": "callout",
+          "variant": "tip",
+          "title": "阅读提示",
+          "body": "若你在找真实发版说明，请打开仓库根目录的 `CHANGELOG.md`，不要把本页当作发布记录。"
+        },
+        {
+          "@id": "zq75ggli7m",
+          "type": "blockquote",
+          "text": "语义文档应描述事实形状：列表用列表块，对照用对照块，流程图用图块。"
+        },
+        {
+          "@id": "x8m7c5qlud",
+          "type": "bulletList",
+          "items": [
+            "开篇用 `lead` 框定目标",
+            "跳出正文的警告用 `callout`",
+            "值得记住的一句用 `pullQuote`"
+          ]
+        },
+        {
+          "@id": "ta7b41eb7g",
+          "type": "numberedList",
+          "items": [
+            "确认文档语言为 `zh-CN`",
+            "按 section 阅读主题",
+            "用附录查阅术语"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "lstqhntrl4",
+      "type": "section",
+      "title": "结构化数据",
+      "children": [
+        {
+          "@id": "cy62lu0hns",
+          "type": "keyValueList",
+          "layout": "inline",
+          "items": [
+            {
+              "@id": "v0rka7p0je",
+              "key": "虚构仓库",
+              "value": "`apps/demo-reader`"
+            },
+            {
+              "@id": "ha3tpivq6a",
+              "key": "演示窗口",
+              "value": "2026-12-16 至 2026-12-22"
+            },
+            {
+              "@id": "zuomvovh3k",
+              "key": "文档种类",
+              "value": "`generic`"
+            }
+          ]
+        },
+        {
+          "@id": "45nn7qpj9z",
+          "type": "table",
+          "caption": "虚构迭代的关注面",
+          "columns": [
+            {
+              "@id": "41c5y3glji",
+              "key": "area",
+              "label": "关注面"
+            },
+            {
+              "@id": "sog2iyi61j",
+              "key": "owner",
+              "label": "角色"
+            },
+            {
+              "@id": "xu2koiskyh",
+              "key": "status",
+              "label": "状态",
+              "cellKind": "status"
+            },
+            {
+              "@id": "58p7mc9sfm",
+              "key": "notes",
+              "label": "备注"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "toji2ahvw1",
+              "area": "阅读器壳",
+              "owner": "前端",
+              "status": "done",
+              "notes": "目录锚点与语言切换"
+            },
+            {
+              "@id": "0511zajif9",
+              "area": "诊断展示",
+              "owner": "校验",
+              "status": "in_progress",
+              "notes": "失败条与字段路径"
+            },
+            {
+              "@id": "lscwepz3xo",
+              "area": "导出 HTML",
+              "owner": "渲染",
+              "status": "pending",
+              "notes": "Mermaid 转 SVG"
+            },
+            {
+              "@id": "jspkm4mr2p",
+              "area": "术语表",
+              "owner": "文档",
+              "status": "warning",
+              "notes": "演示条目尚未本地化"
+            }
+          ]
+        },
+        {
+          "@id": "asfr5ut67s",
+          "type": "statusBoard",
+          "items": [
+            {
+              "@id": "crktnvka0u",
+              "label": "schema 形状",
+              "status": "pass",
+              "detail": "演示文档按 `1.1.0` 撰写"
+            },
+            {
+              "@id": "vykfo55qgp",
+              "label": "虚构测试",
+              "status": "partial",
+              "detail": "单元通过，端到端仍有缺口"
+            },
+            {
+              "@id": "0be4kvnq9j",
+              "label": "真实发版",
+              "status": "skipped",
+              "detail": "本页不是发版说明"
+            }
+          ]
+        },
+        {
+          "@id": "ifjnyye5qm",
+          "type": "collection",
+          "variant": "card",
+          "title": "本周虚构交付",
+          "items": [
+            {
+              "@id": "9y1f6teql4",
+              "title": "诊断条",
+              "description": "失败时展示字段路径与人话摘要。",
+              "status": "done",
+              "tone": "positive"
+            },
+            {
+              "@id": "vox8m77nl9",
+              "title": "积木块目录",
+              "description": "阅读器侧栏列出当前文档用到的类型。",
+              "status": "in_progress",
+              "tone": "accent"
+            },
+            {
+              "@id": "4vbswxunw1",
+              "title": "暗色阅读",
+              "description": "壳样式跟随系统外观。",
+              "status": "pending",
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "@id": "hrgb9h2dca",
+          "type": "comparison",
+          "labelBefore": "演示前",
+          "labelAfter": "演示后",
+          "before": [
+            {
+              "@id": "rok8hvhhfv",
+              "type": "paragraph",
+              "text": "作者把整份报告写成一大段纯文本，列表和警告混在一起。"
+            }
+          ],
+          "after": [
+            {
+              "@id": "wo8aokcjcv",
+              "type": "paragraph",
+              "text": "同一事实拆成 **lead**、**section** 与 **callout**，阅读器可以分别渲染。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "6ly2z4jsyu",
+      "type": "section",
+      "title": "代码与文件",
+      "children": [
+        {
+          "@id": "fptge4q4r1",
+          "type": "paragraph",
+          "text": "下面的路径与片段都是虚构的，只用来展示 `code`、`codeDiff` 与 `fileTree`。"
+        },
+        {
+          "@id": "oj73kuxa6q",
+          "type": "code",
+          "language": "json",
+          "filename": "apps/demo-reader/example.airp.json",
+          "code": "{\n  \"schemaVersion\": \"1.1.0\",\n  \"i18n\": { \"locale\": \"zh-CN\" }\n}",
+          "highlightLines": [
+            2,
+            3
+          ]
+        },
+        {
+          "@id": "d7iumixuv1",
+          "type": "codeDiff",
+          "filename": "apps/demo-reader/src/chrome.ts",
+          "language": "ts",
+          "before": "export const chromeTitle = \"AIRP\";\n",
+          "after": "export const chromeTitle = \"AIRP Demo\";\n"
+        },
+        {
+          "@id": "3e6xqciu0h",
+          "type": "fileTree",
+          "caption": "虚构阅读器目录",
+          "root": {
+            "@id": "8aovwq63xj",
+            "name": "apps/demo-reader",
+            "children": [
+              {
+                "@id": "94f2kmh0j1",
+                "name": "src",
+                "change": "modified",
+                "children": [
+                  {
+                    "@id": "k4tpe7srp1",
+                    "name": "chrome.ts",
+                    "change": "modified"
+                  },
+                  {
+                    "@id": "cn6mdzkmdv",
+                    "name": "diagnostics.ts",
+                    "change": "added"
+                  }
+                ]
+              },
+              {
+                "@id": "dl538n1tm8",
+                "name": "README.md",
+                "change": "unchanged"
+              }
+            ]
+          }
+        },
+        {
+          "@id": "2p4bd97ly1",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "i3ekit69ex",
+              "path": "apps/demo-reader/src/diagnostics.ts",
+              "change": "added",
+              "note": "展示校验诊断"
+            },
+            {
+              "@id": "i3jvzglj64",
+              "path": "apps/demo-reader/src/chrome.ts",
+              "change": "modified",
+              "note": "阅读器标题"
+            },
+            {
+              "@id": "nz6hrruusm",
+              "path": "apps/demo-reader/legacy-banner.ts",
+              "change": "deleted",
+              "note": "去掉过期横幅"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "qiap9hok0f",
+      "type": "section",
+      "title": "图与流程",
+      "children": [
+        {
+          "@id": "zif3zw69y2",
+          "type": "paragraph",
+          "text": "流程图节点不超过十个。路径与命令写在带引号的矩形里，避免斜杠切开词法。"
+        },
+        {
+          "@id": "bjknkz81v3",
+          "type": "mermaid",
+          "diagramKind": "flowchart",
+          "title": "虚构校验到阅读",
+          "complexity": "simple",
+          "source": "flowchart LR\n  A[\"作者写工作副本\"] --> B[\"收尾脚本\"]\n  B --> C[\"校验\"]\n  C --> D[\"正式 airp.json\"]\n  D --> E[\"阅读器\"]"
+        },
+        {
+          "@id": "qo9a4fnil3",
+          "type": "architectureOverview",
+          "overview": {
+            "@id": "l67suuitrr",
+            "type": "mermaid",
+            "diagramKind": "flowchart",
+            "title": "虚构阅读器拓扑",
+            "complexity": "simple",
+            "source": "flowchart TB\n  R[\"阅读器壳\"] --> V[\"校验\"]\n  R --> H[\"HTML 导出\"]\n  V --> S[\"schema\"]\n  H --> M[\"Mermaid SVG\"]"
+          },
+          "modules": [
+            {
+              "@id": "b56n9cdng6",
+              "title": "阅读器壳",
+              "description": "加载正式文档并渲染积木块。"
+            },
+            {
+              "@id": "f9tb5eijtf",
+              "title": "校验",
+              "description": "在阅读前拒绝未知字段与非法枚举。"
+            },
+            {
+              "@id": "reczjjy9va",
+              "title": "HTML 导出",
+              "description": "把图源码交给 Mermaid，失败时显示页内错误块。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "jrbbv4xs34",
+      "type": "section",
+      "title": "治理与计划",
+      "children": [
+        {
+          "@id": "lxl9488de6",
+          "type": "decision",
+          "title": "演示文档是否写入真实变更",
+          "status": "accepted",
+          "context": "用户只要一份演示，没有点名仓库里的具体任务。",
+          "options": [
+            {
+              "@id": "t4ns64ycb1",
+              "label": "摘录真实近期报告",
+              "pros": "内容更贴近仓库",
+              "cons": "容易被当成发版记录"
+            },
+            {
+              "@id": "i7a53apmr8",
+              "label": "使用虚构项目",
+              "pros": "边界清楚，可专心看积木块",
+              "cons": "数字不能当事实引用"
+            }
+          ],
+          "chosen": "使用虚构项目",
+          "rationale": "演示优先保证结构完整，且明确标注虚构。"
+        },
+        {
+          "@id": "ic5tbgahik",
+          "type": "risk",
+          "title": "读者把演示数据当事实",
+          "severity": "medium",
+          "likelihood": "possible",
+          "mitigation": "开篇与提示框标明虚构；不引用真实提交或发版号。",
+          "status": "mitigated"
+        },
+        {
+          "@id": "2edvw52kr1",
+          "type": "assumption",
+          "statement": "读者希望看到多种积木块，而不是单一段落说明。",
+          "validated": true
+        },
+        {
+          "@id": "tqyqu8zwe2",
+          "type": "constraint",
+          "rule": "演示正文使用 `zh-CN`，且不发明 schema 之外的 `type`。",
+          "scope": "本演示文档",
+          "nonNegotiable": true
+        },
+        {
+          "@id": "cmwihsxlj9",
+          "type": "openQuestion",
+          "question": "后续是否需要一份英文对照演示？",
+          "blocking": false
+        },
+        {
+          "@id": "ckqmv1c5x8",
+          "type": "timeline",
+          "events": [
+            {
+              "@id": "o3qazlrsk2",
+              "date": "2026-12-16",
+              "title": "虚构需求冻结",
+              "description": "决定用演示文档展示积木块家族。",
+              "status": "done"
+            },
+            {
+              "@id": "sdz3jj2yk0",
+              "date": "2026-12-19",
+              "title": "虚构诊断条联调",
+              "description": "阅读器开始展示字段路径。",
+              "status": "done"
+            },
+            {
+              "@id": "eyrtq1bbr8",
+              "date": "2026-12-22",
+              "title": "本演示落盘",
+              "description": "写出当前这份虚构周报。",
+              "status": "in_progress"
+            }
+          ]
+        },
+        {
+          "@id": "cdgy431a5a",
+          "type": "roadmap",
+          "phases": [
+            {
+              "@id": "306flag0zo",
+              "title": "演示可读",
+              "timeframe": "本周",
+              "status": "done",
+              "goals": [
+                "覆盖布局、叙事、数据与代码积木块",
+                "标明全部数字为虚构"
+              ]
+            },
+            {
+              "@id": "i3wrno445p",
+              "title": "演示可导出",
+              "timeframe": "下周",
+              "status": "pending",
+              "goals": [
+                "用 HTML 导出核对流程图",
+                "补一份对照语言样例"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "6wadc8y6ya",
+      "type": "section",
+      "title": "验收与对照",
+      "children": [
+        {
+          "@id": "20e0pp4y81",
+          "type": "checklist",
+          "items": [
+            {
+              "@id": "vonzvxgbvr",
+              "label": "开篇包含 **lead**",
+              "checked": true,
+              "status": "done"
+            },
+            {
+              "@id": "cuqc9llfr4",
+              "label": "表格至少四行或三列",
+              "checked": true,
+              "status": "done"
+            },
+            {
+              "@id": "i68mfw1ba0",
+              "label": "流程图节点不超过十个",
+              "checked": true,
+              "status": "done"
+            },
+            {
+              "@id": "ex51adjrdu",
+              "label": "真实发版说明已发布",
+              "checked": false,
+              "status": "skipped",
+              "note": "本页不负责发版"
+            }
+          ]
+        },
+        {
+          "@id": "xu2k0gog7y",
+          "type": "tabs",
+          "panels": [
+            {
+              "@id": "quom700kun",
+              "label": "作者侧",
+              "children": [
+                {
+                  "@id": "bvfbedeed0",
+                  "type": "paragraph",
+                  "text": "作者只填写业务字段，包括 `schemaVersion` 与 `i18n.locale`。"
+                }
+              ]
+            },
+            {
+              "@id": "58qk3g8e3j",
+              "label": "阅读侧",
+              "children": [
+                {
+                  "@id": "hy9cghj8ll",
+                  "type": "paragraph",
+                  "text": "阅读器按积木块类型排版，并在壳上显示文档语言。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "fd3j0ro89y",
+          "type": "collapsible",
+          "summary": "次要说明：为何省略图片块",
+          "children": [
+            {
+              "@id": "c30qj5lm9d",
+              "type": "paragraph",
+              "text": "演示没有稳定的截图地址，因此不放入 `image` 或 `embed`，避免空链。"
+            }
+          ]
+        },
+        {
+          "@id": "7k32f749fr",
+          "type": "requirementTrace",
+          "items": [
+            {
+              "@id": "xab380ktul",
+              "reqId": "DEMO-01",
+              "summary": "文档语言为中文",
+              "status": "pass",
+              "evidence": "`i18n.locale` 为 `zh-CN`"
+            },
+            {
+              "@id": "rzixxen4q5",
+              "reqId": "DEMO-02",
+              "summary": "标明虚构",
+              "status": "pass",
+              "evidence": "开篇徽章与提示框"
+            },
+            {
+              "@id": "as37j1uchj",
+              "reqId": "DEMO-03",
+              "summary": "覆盖图块",
+              "status": "pass",
+              "evidence": "含 `mermaid` 与 `architectureOverview`"
+            }
+          ]
+        },
+        {
+          "@id": "vvd4a7gk6k",
+          "type": "testResult",
+          "suites": [
+            {
+              "@id": "ya62lcmzpn",
+              "name": "demo-shape",
+              "passed": 12,
+              "failed": 0,
+              "skipped": 1,
+              "notes": "虚构套件，仅用于展示结果块"
+            },
+            {
+              "@id": "32ry7bwaqx",
+              "name": "demo-render",
+              "passed": 4,
+              "failed": 1,
+              "skipped": 0,
+              "notes": "虚构失败项：暗色阅读尚未验收"
+            }
+          ]
+        },
+        {
+          "@id": "oyyo4tzlfb",
+          "type": "apiInventory",
+          "endpoints": [
+            {
+              "@id": "si83kknu1y",
+              "method": "GET",
+              "path": "/demo/document",
+              "summary": "读取虚构文档",
+              "status": "done"
+            },
+            {
+              "@id": "t0bslr85ie",
+              "method": "POST",
+              "path": "/demo/validate",
+              "summary": "提交虚构校验",
+              "status": "in_progress"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "xlaegtjm8v",
+      "type": "appendix",
+      "title": "术语与链接",
+      "children": [
+        {
+          "@id": "zke1ez55ob",
+          "type": "glossary",
+          "terms": [
+            {
+              "@id": "k5g91msdem",
+              "term": "AIRP",
+              "definition": "AI Report Protocol，面向代理生成技术报告的语义文档协议。"
+            },
+            {
+              "@id": "t5mm9a42st",
+              "term": "积木块",
+              "definition": "协议中的语义单元，由 `type` 区分。"
+            },
+            {
+              "@id": "q1s89mwdzl",
+              "term": "阅读器壳",
+              "definition": "展示文档标题、目录与语言的外层界面。"
+            }
+          ]
+        },
+        {
+          "@id": "ig5jvyskv2",
+          "type": "linkList",
+          "title": "相关入口",
+          "links": [
+            {
+              "@id": "gj5r0j8517",
+              "href": "https://json-schema.org/",
+              "label": "JSON Schema",
+              "description": "协议用 schema 约束字段形状。"
+            },
+            {
+              "@id": "wmt4wkgu7u",
+              "href": "https://mermaid.js.org/",
+              "label": "Mermaid",
+              "description": "流程图源码语法参考。"
+            }
+          ]
+        },
+        {
+          "@id": "e2o07o42q0",
+          "type": "citation",
+          "items": [
+            {
+              "@id": "ga5k6yml5c",
+              "source": "AIRP compact schema 1.1.0",
+              "locator": "schemas/compact.schema.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "j2kdj7e5qa",
+      "type": "agentNote",
+      "text": "演示文档；星图阅读器与全部数字均为虚构，不要当作仓库事实引用。",
+      "visible": false
+    }
+  ]
+}
