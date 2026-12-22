@@ -13,7 +13,7 @@ depends_on:
 
 ## 纪律
 
-- [ ] 未修改已列入 `supportedSchemaVersions` 的 `schemas/<semver>/`，也未改变该版文档校验通过或失败的结果；协议形状变化已新开 `schemaVersion`
+- [ ] 已列入 `supportedSchemaVersions` 的 `schemas/<semver>/` 未改形状与校验约束；若改该目录，仅改 `description`，且该版文档校验通过或失败的结果不变；协议形状变化已新开 `schemaVersion`
 - [ ] 未新增平行版本数组或 semver 范围路由
 - [ ] 按版语义实现落在版本实现根下的 `v<major>-<minor>-<patch>.ts`（或 protocol 的 `schemas/<semver>/`）；导出名 = 相对该根的路径段 camelCase + 三位版本码
 - [ ] 该 `schemaVersion` 的 registry 行完整列出指针；未变项显式引用旧导出；无 `common*` 中间拼表

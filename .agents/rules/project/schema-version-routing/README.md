@@ -12,7 +12,7 @@
 
 1. **版本列表唯一**：`supportedSchemaVersions`、`SchemaVersion`、`VersionRegistry<T>` 仅由 `@airp/protocol` 导出；其它包不得维护平行版本表，不得用 semver 范围隐式路由。
 2. **协议按目录分版**：JSON Schema 在 `packages/protocol/src/schemas/<semver>/`；目录名 = `schemaVersion`。
-3. **已发布版本冻结**：`supportedSchemaVersions` 中的版本，schema 目录与该版校验结果不改；协议形状变化只走增版。
+3. **已发布版本冻结**：`supportedSchemaVersions` 中的版本，schema 形状与该版校验结果不改；允许只改 `description`；协议形状变化只走增版。
 4. **解释文档形态按文件分版**：相对各包**版本实现根**的 `<domain>/v<major>-<minor>-<patch>.ts` + version-first registry；同版私有模块在 `shared/<domain>/v….ts`，不进 registry。
 5. **跨版复用只经显式引用**：registry 新行或新入口显式引用未变导出；禁止 `common*` 中间拼表；未变则不复制实现文件。
 6. **无 schema 假设者可 unversioned**：工具、UI 壳、与文档字段无关的基础设施不进版本文件；不得承载校验步骤或假定字段形态的同版共享逻辑。
