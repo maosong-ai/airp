@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "CodeDiff missing payload",
+    "kind": "generic",
+    "createdAt": "2026-09-14T12:00:00.000Z",
+    "createdBy": "AIRP"
+  },
+  "i18n": {
+    "locale": "en"
+  },
+  "blocks": [
+    {
+      "type": "codeDiff",
+      "@id": "codediff01",
+      "filename": "example.ts",
+      "language": "ts"
+    }
+  ]
+}

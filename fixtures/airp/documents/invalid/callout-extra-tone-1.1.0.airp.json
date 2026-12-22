@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "Callout with unknown tone",
+    "kind": "generic",
+    "createdAt": "2026-09-14T12:00:00.000Z",
+    "createdBy": "AIRP"
+  },
+  "i18n": {
+    "locale": "en"
+  },
+  "blocks": [
+    {
+      "type": "callout",
+      "@id": "callextra1",
+      "variant": "info",
+      "body": "Unknown key tone is not allowed on 1.1.0 callout.",
+      "tone": "warning"
+    }
+  ]
+}

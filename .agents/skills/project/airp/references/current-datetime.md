@@ -1,54 +1,54 @@
-# meta timestamps and attribution
+# meta 时间戳与署名
 
-`meta.createdAt` / `meta.updatedAt` must come from this skill script’s **real current time**. Do not guess or hand-fill timestamps.
+`meta.createdAt` / `meta.updatedAt` 必须来自本 skill 脚本的**真实当前时间**。禁止猜测或手填时间戳。
 
-## Create vs update
+## 新建 vs 更新
 
-| Scenario | Write | Leave unchanged |
-|----------|-------|-----------------|
-| **Create** `*.airp.json` | `meta.createdBy` + `meta.createdAt` | Do not write `updatedBy` / `updatedAt` |
-| **Modify** an existing file | `meta.updatedBy` + `meta.updatedAt` | Keep existing `createdBy` / `createdAt` |
+| 场景 | 写入 | 保持不变 |
+|------|------|----------|
+| **新建** `*.airp.json` | `meta.createdBy` + `meta.createdAt` | 不写 `updatedBy` / `updatedAt` |
+| **修改**已有文件 | `meta.updatedBy` + `meta.updatedAt` | 保留现有 `createdBy` / `createdAt` |
 
-Schema also requires `meta.title` and `meta.kind`; `createdAt` is always present after create and after later edits.
+Schema 还要求 `meta.title` 与 `meta.kind`；新建以及之后每次编辑后，`createdAt` 始终存在。
 
-## Timestamp commands
+## 时间戳命令
 
-Run from the **skill root** (directory containing `SKILL.md`):
+从 **skill 根**（含 `SKILL.md` 的目录）运行：
 
-| Mode | Command | Used for |
-|------|---------|----------|
-| **Meta** (default) | `node scripts/get-current-datetime.mjs` | `meta.createdAt` / `meta.updatedAt` |
-| **Filename** | `node scripts/get-current-datetime.mjs --filename` | Prefix of new filenames only |
+| 模式 | 命令 | 用于 |
+|------|------|------|
+| **Meta**（默认） | `node scripts/get-current-datetime.mjs` | `meta.createdAt` / `meta.updatedAt` |
+| **文件名** | `node scripts/get-current-datetime.mjs --filename` | 仅新文件名的前缀 |
 
-**Meta** — UTC ISO 8601 with milliseconds and `Z`:
+**Meta** — 带毫秒与 `Z` 的 UTC ISO 8601：
 
 `2026-06-16T09:13:12.345Z`
 
-**Filename** — local wall clock + UTC offset `YYYYMMDD-HHmmss±HHmm`:
+**文件名** — 本地墙钟 + UTC 偏移 `YYYYMMDD-HHmmss±HHmm`：
 
 `20260921-175819+0800`
 
-Rules:
+规则：
 
-- Use stdout **verbatim** for the matching field or filename prefix.
-- Do not mix modes: meta → default; filename → `--filename`.
-- If the command fails, exits non-zero, or produces a bad format → **stop**.
+- 对应字段或文件名前缀，**原样**使用 stdout。
+- 禁止混用模式：meta → 默认；文件名 → `--filename`。
+- 命令失败、非零退出、或格式不对 → **停止**。
 
-## Attribution (`createdBy` / `updatedBy`)
+## 署名（`createdBy` / `updatedBy`）
 
-Format: `Name <email>` when both are known; otherwise name only.
+格式：两者都已知时用 `Name <email>`；否则只用名字。
 
-Resolve once per write, in order:
+每次写入时按顺序解析一次：
 
-1. Read git config separately (**do not** use `git var GIT_AUTHOR_IDENT`):
+1. 分别读取 git config（**不要**用 `git var GIT_AUTHOR_IDENT`）：
 
    ```bash
    git config user.name
    git config user.email
    ```
 
-   If email is non-empty, use `"Name <email>"`; otherwise name only.
+   若 email 非空，用 `"Name <email>"`；否则只用名字。
 
-2. If git is missing, not a repo, or either command fails: use the OS login name (Unix: `$USER` / `id -un`; Windows: `%USERNAME%`).
+2. 若没有 git、不是仓库、或任一条命令失败：用操作系统登录名（Unix：`$USER` / `id -un`；Windows：`%USERNAME%`）。
 
-On create write `createdBy`; on modify write `updatedBy`.
+新建时写 `createdBy`；修改时写 `updatedBy`。

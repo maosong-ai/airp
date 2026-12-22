@@ -29,10 +29,13 @@ export async function runPipelineCase(case_: PipelineCase): Promise<void> {
         `${case_.id}: missing code ${code}; got ${result.diagnostics.map((d) => d.code).join(", ")}`
       );
     }
-    if (match.stage !== expected.failedStage) {
-      throw new Error(
-        `${case_.id}: code ${code} stage ${match.stage}, expected ${expected.failedStage}`
-      );
-    }
+  }
+  const stageMatch = result.diagnostics.find(
+    (d) => d.stage === expected.failedStage
+  );
+  if (!stageMatch) {
+    throw new Error(
+      `${case_.id}: missing failedStage ${expected.failedStage}; got ${result.diagnostics.map((d) => d.stage).join(", ")}`
+    );
   }
 }

@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "Block 按 type 分派校验：实施方案",
+    "subtitle": "1.1.0 / 1.0.0 schema 文件保持不变；getSchemaSet 按声明 type 求值",
+    "kind": "plan-review",
+    "createdAt": "2026-12-22T09:35:43.013Z",
+    "createdBy": "毛松 <song.mao@gientech.com>",
+    "updatedAt": "2026-12-22T09:44:34.714Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>",
+    "tags": ["validate", "schema", "oneOf", "getSchemaSet", "diagnostics"],
+    "sourceRefs": [
+      {
+        "@id": "adudjo9atl",
+        "type": "path",
+        "value": "packages/protocol/src/schema/get-schema-set.ts",
+        "label": "Ajv 编译与文档校验入口"
+      },
+      {
+        "@id": "m3olvp79r9",
+        "type": "path",
+        "value": "packages/protocol/src/schemas/1.1.0/document.schema.json",
+        "label": "1.1.0 document schema"
+      },
+      {
+        "@id": "mhzx8giqu9",
+        "type": "path",
+        "value": "packages/protocol/src/schemas/1.0.0/document.schema.json",
+        "label": "1.0.0 document schema"
+      },
+      {
+        "@id": "rd5zix4l0t",
+        "type": "path",
+        "value": "packages/validate/src/validators/document/v1-1-0.ts",
+        "label": "1.1.0 文档门禁调用 getSchemaSet"
+      },
+      {
+        "@id": "0f1ayqh4v6",
+        "type": "path",
+        "value": ".agents/rules/project/schema-version-routing/rules/routing-discipline.md",
+        "label": "已发布版本冻结纪律"
+      },
+      {
+        "@id": "3vk34kz7j2",
+        "type": "path",
+        "value": ".docs/airp/20261218-141259+0800-validate-noise-discussion.airp.json",
+        "label": "校验噪音讨论稿"
+      }
+    ]
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "m7wdt840pp",
+      "type": "lead",
+      "text": "保持已发布 `document.schema.json` 不变，把 `@airp/protocol` 的 `getSchemaSet` 改成按块 `type` 分派校验。合法文档集合与现在一致；失败时只报告该块真实字段错误。"
+    },
+    {
+      "@id": "njpl6mnm78",
+      "type": "callout",
+      "variant": "danger",
+      "title": "实施铁律",
+      "body": "编写或按本文实施任何代码与文档时必须遵守下列铁律。与铁律冲突时立即暂停并询问。优先级：**正确 > 简单 > 一致 > 完整**。简单指更少概念与结构，不是更少本次 diff；选定新表达后立刻统一，禁止两套并存。"
+    },
+    {
+      "@id": "04v71i9q28",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "先核对再下结论。涉及代码、字段、命令、路径、文档必须读过；读不到就说读不到。"
+    },
+    {
+      "@id": "h3gg0tvfxw",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "只写最终形态。禁止兼容层、deprecated、过渡实现；禁止写原来如何现在如何。只写将存在的内容；不做且无计划的不写。"
+    },
+    {
+      "@id": "jewpcfag9g",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "删掉仍无损则删。抽象、分支、字段、段落，删了不损失信息或能力的，删掉。"
+    },
+    {
+      "@id": "lj4go7amlb",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "同一概念一种表达。命名、术语、结构在代码与文档之间一致。待决点必须给出结论与理由，不把选择留给下一个执行者。"
+    },
+    {
+      "@id": "rxfrajhf04",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "范围以本次任务为准。范围内不因兼容、成本、历史妥协；范围外只记，不顺手改。"
+    },
+    {
+      "@id": "4q0xs2g5vx",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "写改代码",
+      "rule": "从目标形态反推，不围着旧实现打补丁。新抽象或分支须有真实调用点或真实输入。交付前跑通约定检查与测试。"
+    },
+    {
+      "@id": "2q1qzs3s0p",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "写改文档",
+      "rule": "先结论，再理由，再细节。直述，不堆形容词、不复述。"
+    },
+    {
+      "@id": "69m8ajqwej",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "实施节奏",
+      "rule": "按阶段连续落地，阶段间不停、不另开发布窗口。每阶段只做到最小修复加该阶段测试通过。阶段间不留兼容或过渡代码。每阶段完成后更新本文阶段完成标记。全部阶段结束后再做一次全仓 `pnpm fix` 与 `pnpm test`。Pull Request 仅由人手动创建一次，不写入实施阶段，禁止 AI 代提。"
+    },
+    {
+      "@id": "0l9azyi937",
+      "type": "decision",
+      "title": "校验求值方式",
+      "status": "accepted",
+      "context": "`$defs/Block` 是带 `type` const 的 tagged union。当前 `getSchemaSet` 把整份 schema 交给 Ajv，`allErrors: true` 且未启用 discriminator，一块失败会留下全部未命中分支的错误。",
+      "options": [
+        {
+          "@id": "uoqtx7omqy",
+          "label": "getSchemaSet 按 type 分派",
+          "pros": "schema 文件不动；1.1.0 文档立刻受益；诊断只来自声明类型",
+          "cons": "要求冻结纪律允许在通过或失败结果不变时更换求值算法"
+        },
+        {
+          "@id": "roz6zrq3wy",
+          "label": "新开 schemaVersion 并改 Block 编码",
+          "pros": "published schema 可被外部标准校验器直接阅读分派结构",
+          "cons": "当前作者仍写 1.1.0；升版覆盖不了现有文档校验路径"
+        },
+        {
+          "@id": "8nj25314ae",
+          "label": "Ajv 失败后再过滤诊断",
+          "pros": "改动面小于分派求值",
+          "cons": "内部仍生成跨分支错误；过滤规则与祖先抑制成为第二套语义"
+        }
+      ],
+      "chosen": "getSchemaSet 按 type 分派",
+      "rationale": "本次目标是让现有 1.0.0 / 1.1.0 文档校验给出可读诊断。分派表从各版 schema 的 `$defs/Block.oneOf` 派生，不另维护块 schema。通过或失败结果必须与当前整份 oneOf 求值一致。"
+    },
+    {
+      "@id": "h9v4yuv19s",
+      "type": "section",
+      "title": "目标形态",
+      "lead": "schema 仍是协议真源；`getSchemaSet` 是唯一求值入口。",
+      "children": [
+        {
+          "@id": "vfm6vvu5fx",
+          "type": "keyValueList",
+          "items": [
+            {
+              "@id": "hzfznjvp3g",
+              "key": "schema 文件",
+              "value": "`packages/protocol/src/schemas/1.0.0/` 与 `1.1.0/` 字节不变；skill 内 schema 拷贝不变"
+            },
+            {
+              "@id": "xrbglo7mz8",
+              "key": "公开 API",
+              "value": "`getSchemaSet(version).validate(data)` 签名不变；`packages/validate` 的 `document110` 继续只调用该 API"
+            },
+            {
+              "@id": "vrr7tq9x07",
+              "key": "分派表",
+              "value": "编译期从该版 `$defs/Block.oneOf` 解析每个 `$ref` 目标的 `type.const`，得到 `type → $defs 名`"
+            },
+            {
+              "@id": "v04jlccsmv",
+              "key": "合法集合",
+              "value": "同一文档在分派求值与当前整份 oneOf 求值下，通过或失败必须相同"
+            },
+            {
+              "@id": "5cmkprqejl",
+              "key": "诊断码",
+              "value": "仍只用 `protocol.schema.get-schema-set.validation`"
+            }
+          ]
+        },
+        {
+          "@id": "gbl7te4hcv",
+          "type": "paragraph",
+          "text": "`getSchemaSet` 按 `SchemaVersion` 取该版 schema 后编译两套 Ajv 函数：外壳函数使用把 `$defs/Block` 替换为 `true` 的 schema 副本；每个块函数编译对应 `$defs/XxxBlock`，且该副本里的 `$defs/Block` 同样为 `true`。块节点的形状由 walker 按实例 `type` 选用块函数。嵌套 Block 数组由 walker 按 schema 中的 `$ref: \"#/$defs/Block\"` 继续下行。"
+        },
+        {
+          "@id": "a3gw7qc1a0",
+          "type": "mermaid",
+          "diagramKind": "flowchart",
+          "title": "getSchemaSet 求值顺序",
+          "source": "flowchart TD\n  A[\"validate(data)\"] --> B[\"外壳 schema：Block 为 true\"]\n  B --> C{\"实例路径解析到 Block?\"}\n  C -->|\"是\"| D{\"type 可分派?\"}\n  D -->|\"否\"| E[\"一条 type 诊断\"]\n  D -->|\"是\"| F[\"只校验对应 XxxBlock\"]\n  F --> G[\"按 schema 进入嵌套 Block\"]\n  C -->|\"否\"| H[\"外壳已覆盖的非块节点\"]\n  E --> I[\"汇总 AirpDiagnostic\"]\n  G --> I\n  H --> I"
+        },
+        {
+          "@id": "uhfqcr8rl6",
+          "type": "bulletList",
+          "items": [
+            "分派表在 `supportedSchemaVersions` 的每个版本各自从该版 schema 生成，1.0.0 与 1.1.0 共用同一套 `getSchemaSet` 实现。",
+            "派生失败（缺少 `type.const`、const 重复、`oneOf` 分支不是单一 `$ref`）时，`getSchemaSet` 在编译期抛错，不进入文档校验。",
+            "`CodeDiffBlock` 内部 `unified` 与 `before`+`after` 的 `oneOf` 仍由该块 Ajv 函数处理。",
+            "walker 只跟随 schema 里指向 `#/$defs/Block` 的引用。`fileTree` 的 `children` 指向 `FileTreeNode`，不进入块分派。`architectureOverview.overview` 指向 `MermaidBlock`，由外壳或所属块函数按该 `$ref` 校验。",
+            "不新增第二份完整 schema 文件，不把分派逻辑放到 `@airp/validate` 或 skill 脚本。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "f1d1bkov4w",
+      "type": "section",
+      "title": "块节点诊断",
+      "lead": "人话只依赖 `message` 与 `location.path`；JSON 另带 `details`。",
+      "children": [
+        {
+          "@id": "6j2lc0kgki",
+          "type": "table",
+          "caption": "块节点失败时的诊断",
+          "columns": [
+            {
+              "@id": "9w17soqen2",
+              "key": "condition",
+              "label": "条件",
+              "cellKind": "text"
+            },
+            {
+              "@id": "4z7qxwkvrt",
+              "key": "path",
+              "label": "path",
+              "cellKind": "code"
+            },
+            {
+              "@id": "kyesj0zyzy",
+              "key": "message",
+              "label": "message",
+              "cellKind": "code"
+            },
+            {
+              "@id": "py1yquzl50",
+              "key": "details",
+              "label": "details",
+              "cellKind": "text"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "yno5i151qc",
+              "condition": "块位置上的值不是 object",
+              "path": "该块 JSON Pointer",
+              "message": "must be object",
+              "details": "`keyword` 为 `type`；`schemaPath` 为 `#/$defs/Block`"
+            },
+            {
+              "@id": "49tadh56jf",
+              "condition": "缺少 `type`",
+              "path": "该块 JSON Pointer",
+              "message": "must have required property 'type'",
+              "details": "`keyword` 为 `required`；`schemaPath` 为 `#/$defs/Block`"
+            },
+            {
+              "@id": "ru7xt3t26m",
+              "condition": "`type` 不是 string",
+              "path": "该块 `/type`",
+              "message": "must be string",
+              "details": "`keyword` 为 `type`；`schemaPath` 为 `#/$defs/Block`"
+            },
+            {
+              "@id": "rk21papbk0",
+              "condition": "`type` 不在该版分派表",
+              "path": "该块 `/type`",
+              "message": "unknown block type",
+              "details": "`keyword` 为 `enum`；`declaredType` 为该字符串；`schemaPath` 为 `#/$defs/Block`"
+            },
+            {
+              "@id": "o74avj3mfa",
+              "condition": "`type` 命中分派表但块形状失败",
+              "path": "Ajv `instancePath` 接到该块路径之后",
+              "message": "该块 Ajv 函数的 `error.message`",
+              "details": "`keyword`、`schemaPath` 取 Ajv 字段；`declaredType` 为该 `type`"
+            }
+          ]
+        },
+        {
+          "@id": "6nrrcl320m",
+          "type": "bulletList",
+          "items": [
+            "外壳函数产生的诊断同样写入 `keyword` 与 `schemaPath`；此时不写 `declaredType`。",
+            "`location.path` 在 `instancePath` 为空时仍为 `/`。",
+            "一块失败后继续 walker，收集嵌套块错误；同一文档的失败诊断全部返回。",
+            "`formatDiagnostic` 仍不输出 `details`。validate-cli JSON reporter 继续原样序列化 `details`。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "g1v2y4efbq",
+      "type": "section",
+      "title": "测试契约",
+      "lead": "Package case 锁通过或失败与诊断码；诊断路径与降噪由 protocol Unit 锁。",
+      "children": [
+        {
+          "@id": "5vczjqn2kk",
+          "type": "paragraph",
+          "text": "`SchemaCase.expect` 只接受 `ok` 与失败时的 `code`。跨分支噪音与 `declaredType` 用 `packages/protocol/test/` 内 Unit 断言。合同输入放在 `fixtures/airp/documents/`，经 `@airp/test-kit` 路径加载。禁止把 `.docs/samples/` 当合同输入。"
+        },
+        {
+          "@id": "4b8tz4cbbh",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "2dsolalqqu",
+              "path": "fixtures/airp/documents/invalid/callout-extra-tone-1.1.0.airp.json",
+              "change": "added",
+              "note": "1.1.0 callout 含未知键 `tone`"
+            },
+            {
+              "@id": "d3z12kcthh",
+              "path": "fixtures/airp/documents/invalid/nested-callout-extra-tone-1.1.0.airp.json",
+              "change": "added",
+              "note": "1.1.0 section.children 内 callout 含未知键 `tone`"
+            },
+            {
+              "@id": "kprt0ge5wl",
+              "path": "fixtures/airp/documents/invalid/unknown-block-type-1.1.0.airp.json",
+              "change": "added",
+              "note": "1.1.0 块 `type` 不在 catalog"
+            },
+            {
+              "@id": "zf23qwdocp",
+              "path": "fixtures/airp/documents/invalid/missing-block-type-1.1.0.airp.json",
+              "change": "added",
+              "note": "1.1.0 块缺少 `type`"
+            }
+          ]
+        },
+        {
+          "@id": "9ovpq8ddfo",
+          "type": "bulletList",
+          "items": [
+            "上述四个 fixture 各登记一条 `schema.document.*` Package case，`expect.ok` 为 false，`code` 为 `protocol.schema.get-schema-set.validation`。",
+            "现有 `schemaCases` 的通过或失败期望保持不变。",
+            "Unit：`callout-extra-tone-1.1.0` 的失败诊断 `location.path` 指向该 callout，且全部 `message` 不含 `metrics`，不含 `must be equal to constant`。",
+            "Unit：`nested-callout-extra-tone-1.1.0` 的形状错误 path 含 `/children/`，父 `section` 路径上没有 additionalProperties 诊断。",
+            "Unit：未知 type 仅有 path 指向该块 `/type` 且 `message` 为 `unknown block type` 的诊断。",
+            "Unit：缺少 `type` 仅有该块 path 上 `must have required property 'type'`。",
+            "Unit：现有 `missing-at-id-1.1.0` 失败，且诊断含该块 path 上 `must have required property '@id'`，不含 `metrics`。",
+            "Unit：内存构造带 `fileTree` 的合法 1.1.0 文档，`getSchemaSet(\"1.1.0\").validate` 通过。",
+            "Unit：对每个现有 1.1.0 valid / invalid schema fixture，分派求值的 `ok` 与当前实现一致。实施本阶段时以替换前的 `getSchemaSet` 结果为对照；替换完成后以本条 Unit 固化 `ok`。"
+          ]
+        },
+        {
+          "@id": "09m63c33e3",
+          "type": "callout",
+          "variant": "warning",
+          "title": "合法集合对照",
+          "body": "阶段 1 替换 `getSchemaSet` 之前，先用当前实现对全部现有 schema fixture 记录 `ok`。替换后同一批 fixture 的 `ok` 必须逐份相同。不得为通过新诊断断言而改合法文档形状。"
+        }
+      ]
+    },
+    {
+      "@id": "8rqen2jwm0",
+      "type": "section",
+      "title": "阶段 0 — 规范",
+      "lead": "先改冻结纪律，再动求值代码。本阶段不改 `packages/**`。",
+      "children": [
+        {
+          "@id": "7itujgx6qh",
+          "type": "numberedList",
+          "items": [
+            "阅读 `registry://rules.rules-meta`、`registry://rules.schema-version-routing` 及其 checklist。",
+            "改 `.agents/rules/project/schema-version-routing/rules/routing-discipline.md`：硬规则 7 改为锁定 `schemas/<semver>/` 与该版文档校验通过或失败的结果，并锁定判定该结果的 schema 约束；写明在通过或失败结果不变时，`getSchemaSet` 按 Block `type` 分派到对应 `$defs` 求值。删除「校验步骤不改」。同版渲染修复句保留。",
+            "改同一文件分类表中「协议 schema」一行的跨版复用说明，使其与硬规则 7 一致：目录不改，校验通过或失败的结果不改。",
+            "不改 `supportedSchemaVersions`，不改任何 `schemas/<semver>/`，不改 `AGENTS.md` 索引标题。",
+            "运行 `pnpm check-agents-registry`，通过后勾选 rules-meta checklist。",
+            "将本文 `statusBoard` 中阶段 0 标为 `done`，并按 `/airp` 更新规则写回本文后校验通过。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "mas6ex49qo",
+      "type": "section",
+      "title": "阶段 1 — 分派求值与测试",
+      "lead": "一次替换 `getSchemaSet` 求值，并补齐契约测试。",
+      "children": [
+        {
+          "@id": "qjsrnb1yo3",
+          "type": "numberedList",
+          "items": [
+            "阅读 `registry://rules.code-styles`、`registry://skills.code-fix`、`registry://rules.testing`、`registry://skills.test-sync`、`registry://rules.failure-channels`、`registry://rules.package-boundaries`、`registry://skills.changelog`。",
+            "在替换前记录现有 schema fixture 经当前 `getSchemaSet` 的 `ok`。",
+            "在 `packages/protocol/src/schema/get-schema-set.ts` 实现目标形态：按版本派生分派表、编译外壳与各块函数、schema 驱动 walker、按「块节点诊断」表产出诊断。`buildSchemaSet` 不再 `ajv.compile` 未改写的整份文档 schema 作为 `validate` 入口。缓存仍按版本复用 `AirpSchemaSet`。",
+            "Ajv 选项保持 `allErrors: true`、`strict: false`，继续 `addFormats`。schema `$id` / URI 注册方式保持 `toSchemaUri`。",
+            "`packages/validate/src/validators/document/v1-1-0.ts` 继续调用 `getSchemaSet(schemaVersion).validate`。",
+            "新增四个 invalid fixture 与对应 `schemaCases`；新增 protocol Unit 覆盖测试契约中的诊断断言与合法集合对照。",
+            "按 changelog skill 重建根 `CHANGELOG.md` 的 `[Unreleased]`：用户可见净效果是 schema 校验按块声明的 `type` 报告该块字段错误。",
+            "运行 `pnpm --filter @airp/protocol test` 与 `pnpm --filter @airp/validate test`，再对该两包执行约定 `pnpm fix`。",
+            "将本文阶段 1 标为 `done` 并校验写回。"
+          ]
+        },
+        {
+          "@id": "7i8gdnzhz7",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "b4qk3v5fg6",
+              "path": "packages/protocol/src/schema/get-schema-set.ts",
+              "change": "modified",
+              "note": "按 type 分派求值"
+            },
+            {
+              "@id": "h4inp92ez3",
+              "path": "packages/protocol/test/schema-cases.ts",
+              "change": "modified",
+              "note": "登记四个 1.1.0 失败 case"
+            },
+            {
+              "@id": "kxa7y4kd1s",
+              "path": "CHANGELOG.md",
+              "change": "modified",
+              "note": "Unreleased 用户可见校验诊断条目"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "3zfj95rsfr",
+      "type": "section",
+      "title": "阶段 2 — 全仓验收",
+      "lead": "全部实施阶段完成后执行，不改产品代码。",
+      "children": [
+        {
+          "@id": "fnuayv0kj2",
+          "type": "numberedList",
+          "items": [
+            "在仓库根运行 `pnpm fix`，退出码为 0。",
+            "在仓库根运行 `pnpm test`，退出码为 0。",
+            "将本文阶段 2 标为 `done` 并校验写回。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "j87gm7wt8p",
+      "type": "statusBoard",
+      "items": [
+        {
+          "@id": "7nox91w5m5",
+          "label": "阶段 0 — 规范",
+          "status": "done",
+          "detail": "更新 routing-discipline 冻结表述"
+        },
+        {
+          "@id": "zkjikg3j3q",
+          "label": "阶段 1 — 分派求值与测试",
+          "status": "done",
+          "detail": "替换 getSchemaSet 并补 fixture / case / Unit"
+        },
+        {
+          "@id": "0srv58qzog",
+          "label": "阶段 2 — 全仓验收",
+          "status": "done",
+          "detail": "根目录 pnpm fix 与 pnpm test"
+        }
+      ]
+    },
+    {
+      "@id": "stpkqqpp5z",
+      "type": "agentNote",
+      "visible": false,
+      "text": "Create only. After each implementation phase, update this file in place: keep createdAt/createdBy, set updatedAt/updatedBy, flip the matching statusBoard item to done, then validate. Do not open a pull request."
+    }
+  ]
+}

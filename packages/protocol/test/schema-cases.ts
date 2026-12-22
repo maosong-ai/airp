@@ -64,4 +64,32 @@ export const schemaCases: SchemaCase[] = [
     document: "invalid/ui-on-1.1.0.airp.json",
     expect: { ok: false, code: "protocol.schema.get-schema-set.validation" },
   },
+  {
+    id: "schema.document.callout-extra-tone-1.1.0",
+    tier: "Package",
+    schemaRef: "document.schema.json",
+    document: "invalid/callout-extra-tone-1.1.0.airp.json",
+    expect: { ok: false, code: "protocol.schema.get-schema-set.validation" },
+  },
+  {
+    id: "schema.document.nested-callout-extra-tone-1.1.0",
+    tier: "Package",
+    schemaRef: "document.schema.json",
+    document: "invalid/nested-callout-extra-tone-1.1.0.airp.json",
+    expect: { ok: false, code: "protocol.schema.get-schema-set.validation" },
+  },
+  {
+    id: "schema.document.unknown-block-type-1.1.0",
+    tier: "Package",
+    schemaRef: "document.schema.json",
+    document: "invalid/unknown-block-type-1.1.0.airp.json",
+    expect: { ok: false, code: "protocol.schema.get-schema-set.validation" },
+  },
+  {
+    id: "schema.document.missing-block-type-1.1.0",
+    tier: "Package",
+    schemaRef: "document.schema.json",
+    document: "invalid/missing-block-type-1.1.0.airp.json",
+    expect: { ok: false, code: "protocol.schema.get-schema-set.validation" },
+  },
 ];

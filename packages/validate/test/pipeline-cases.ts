@@ -125,4 +125,17 @@ export const pipelineCases: PipelineCase[] = [
       codes: ["protocol.schema.get-schema-set.validation"],
     },
   },
+  {
+    id: "pipeline.document.callout-extra-tone-and-duplicate-at-id-1.1.0",
+    tier: "Package",
+    document: "invalid/callout-extra-tone-and-duplicate-at-id-1.1.0.airp.json",
+    expect: {
+      ok: false,
+      failedStage: "document",
+      codes: [
+        "protocol.schema.get-schema-set.validation",
+        "validate.validators.at-id.duplicate",
+      ],
+    },
+  },
 ];

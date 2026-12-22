@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "校验诊断一次报全：实施方案",
+    "subtitle": "多余字段写出键名；codeDiff 收成一句；块内 schemaPath 写全；结构失败后仍查 @id",
+    "kind": "plan-review",
+    "createdAt": "2026-12-22T09:57:14.944Z",
+    "createdBy": "毛松 <song.mao@gientech.com>",
+    "updatedAt": "2026-12-22T10:02:23.379Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>",
+    "tags": ["validate", "diagnostics", "getSchemaSet", "at-id", "codeDiff"],
+    "sourceRefs": [
+      {
+        "@id": "jc0gs8tedu",
+        "type": "path",
+        "value": "packages/protocol/src/schema/get-schema-set.ts",
+        "label": "Ajv 诊断格式化"
+      },
+      {
+        "@id": "g92174ezzq",
+        "type": "path",
+        "value": "packages/validate/src/run-pipeline.ts",
+        "label": "门禁失败即停"
+      },
+      {
+        "@id": "pcov9pah93",
+        "type": "path",
+        "value": "packages/validate/src/validate-document.ts",
+        "label": "失败阶段诊断汇总"
+      },
+      {
+        "@id": "8z0e2vkuoe",
+        "type": "path",
+        "value": "packages/validate/src/validators/at-id/v1-1-0.ts",
+        "label": "1.1.0 @id 门禁"
+      },
+      {
+        "@id": "vsgbc0nrgz",
+        "type": "path",
+        "value": "packages/protocol/src/schemas/1.1.0/document.schema.json",
+        "label": "1.1.0 CodeDiffBlock oneOf"
+      },
+      {
+        "@id": "zdbqyr6gu9",
+        "type": "path",
+        "value": ".agents/rules/project/schema-version-routing/rules/routing-discipline.md",
+        "label": "已发布版本冻结纪律"
+      },
+      {
+        "@id": "42l6hqinvz",
+        "type": "path",
+        "value": ".docs/airp/20261222-173543+0800-block-type-dispatch-validate.airp.json",
+        "label": "按 type 分派校验实施方案"
+      }
+    ]
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "hubbbiue35",
+      "type": "lead",
+      "text": "保持已发布 schema 与通过或失败结果不变，把校验失败信息改成一次报全、且能直接定位该改的字段。本次做四件事：多余字段写出键名；`codeDiff` 的写法错误收成一句；块内部 `schemaPath` 写全；文档结构失败后仍继续查 `@id`。"
+    },
+    {
+      "@id": "qjxuqzamo8",
+      "type": "callout",
+      "variant": "danger",
+      "title": "实施铁律",
+      "body": "按本文实施时必须遵守下列铁律。与铁律冲突时立即暂停并询问。优先级：**正确 > 简单 > 一致 > 完整**。只写最终形态；通过或失败结果不得改变；不做且无计划的不写。"
+    },
+    {
+      "@id": "tp5cqrvoda",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "先核对再下结论。涉及代码、字段、命令、路径、文档必须读过；读不到就说读不到。"
+    },
+    {
+      "@id": "h28ib705h9",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "已发布 `schemas/<semver>/` 不改。同一文档的校验通过或失败结果不改。只改诊断文案、`details.schemaPath` 与门禁是否继续执行。"
+    },
+    {
+      "@id": "6p6picpkfl",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "共通",
+      "rule": "诊断码仍只用现有码。不新增第二套过滤语义，不改 `formatDiagnostic`，不把 `details` 写进人话 body。"
+    },
+    {
+      "@id": "lqjmv9353x",
+      "type": "constraint",
+      "nonNegotiable": true,
+      "scope": "写改代码",
+      "rule": "从目标形态反推。交付前跑通约定检查与测试。Pull Request 仅由人手动创建，不写入实施阶段。"
+    },
+    {
+      "@id": "erb0n4c90c",
+      "type": "decision",
+      "title": "四项是否一次做完",
+      "status": "accepted",
+      "context": "分派校验落地后，失败位置已经准确。剩余问题是多余字段不写键名、`codeDiff` 一次失败刷四条、块内 `schemaPath` 停在相对路径、结构失败后重复 `@id` 不报。",
+      "options": [
+        {
+          "@id": "zwd0wb887b",
+          "label": "四项一次做完",
+          "pros": "一次校验就能同时看到字段错误和重复编号",
+          "cons": "同时改 protocol 诊断与 validate 管道"
+        },
+        {
+          "@id": "me941lyqmg",
+          "label": "只改命令行能看见的文案",
+          "pros": "diff 更小",
+          "cons": "JSON 路径仍不完整，重复编号仍要修完结构再跑一次"
+        }
+      ],
+      "chosen": "四项一次做完",
+      "rationale": "目标是一次把所有能查到的错误弄出来，方便按诊断改文档。四项都服务这个目标，且都不改变合法文档集合。"
+    },
+    {
+      "@id": "m96xgvniw6",
+      "type": "section",
+      "title": "目标形态",
+      "lead": "人话继续只依赖 `message` 与 `location.path`；JSON 的 `details` 把路径写全。",
+      "children": [
+        {
+          "@id": "1lzlt038oz",
+          "type": "keyValueList",
+          "items": [
+            {
+              "@id": "shm7bvqaq4",
+              "key": "schema 文件",
+              "value": "`packages/protocol/src/schemas/1.0.0/` 与 `1.1.0/` 不改"
+            },
+            {
+              "@id": "2wpbwd8oph",
+              "key": "通过或失败",
+              "value": "同一文档的 `ok` 与现在一致"
+            },
+            {
+              "@id": "tldrz8od70",
+              "key": "诊断码",
+              "value": "schema 失败仍用 `protocol.schema.get-schema-set.validation`；重复 `@id` 仍用 `validate.validators.at-id.duplicate`"
+            },
+            {
+              "@id": "zn4vg744cu",
+              "key": "人话",
+              "value": "`formatDiagnostic` 仍不输出 `details`；键名和 `codeDiff` 写法必须进入 `message`"
+            },
+            {
+              "@id": "pnut90d83f",
+              "key": "JSON",
+              "value": "validate-cli `--reporter json` 继续原样序列化 `details`；块内 `schemaPath` 写成 `#/$defs/...`"
+            }
+          ]
+        },
+        {
+          "@id": "qa100o963a",
+          "type": "table",
+          "caption": "四项优化的最终诊断",
+          "columns": [
+            {
+              "@id": "wv2o3qvzrm",
+              "key": "item",
+              "label": "项",
+              "cellKind": "text"
+            },
+            {
+              "@id": "q0f5rzw5ae",
+              "key": "now",
+              "label": "现在看到的",
+              "cellKind": "code"
+            },
+            {
+              "@id": "wrxny8fghp",
+              "key": "after",
+              "label": "完成后看到的",
+              "cellKind": "code"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "wrfbacj64h",
+              "item": "多余字段",
+              "now": "must NOT have additional properties",
+              "after": "must NOT have additional property 'tone'"
+            },
+            {
+              "@id": "251nccy90o",
+              "item": "codeDiff 两种写法都没给",
+              "now": "缺 unified / before / after，再加一条 oneOf",
+              "after": "must have property 'unified' or properties 'before' and 'after'"
+            },
+            {
+              "@id": "v65hvz723g",
+              "item": "callout 多余字段的 schemaPath",
+              "now": "#/additionalProperties",
+              "after": "#/$defs/CalloutBlock/additionalProperties"
+            },
+            {
+              "@id": "8qd68nsl3r",
+              "item": "结构失败且 @id 重复",
+              "now": "只报结构错误",
+              "after": "结构错误与 Duplicate @id 一起报"
+            }
+          ]
+        },
+        {
+          "@id": "7b6ai9u0b8",
+          "type": "mermaid",
+          "diagramKind": "flowchart",
+          "title": "一次校验的求值顺序",
+          "source": "flowchart TD\n  A[\"validateDocument\"] --> B{\"schemaVersion 可用?\"}\n  B -->|\"否\"| C[\"只报版本错误\"]\n  B -->|\"是\"| D[\"document 门禁\"]\n  D --> E[\"i18n 门禁\"]\n  E --> F[\"at-id 门禁\"]\n  F --> G[\"汇总失败阶段诊断\"]\n  G --> H[\"去掉与 schema 重复的缺 @id / 非法 @id\"]\n  H --> I[\"返回全部剩余错误\"]"
+        }
+      ]
+    },
+    {
+      "@id": "quk7iezplh",
+      "type": "section",
+      "title": "多余字段写出键名",
+      "lead": "Ajv 的 `params.additionalProperty` 已有键名，写入 `message`。",
+      "children": [
+        {
+          "@id": "ugsgecdnp0",
+          "type": "paragraph",
+          "text": "`formatAjvError` 在 `keyword` 为 `additionalProperties` 且 `params.additionalProperty` 为字符串时，把 `message` 写成 `must NOT have additional property '<name>'`。`details.additionalProperty` 同步写入该名字。外壳诊断与块诊断用同一规则。"
+        },
+        {
+          "@id": "efv92wefwl",
+          "type": "bulletList",
+          "items": [
+            "一块上有多个多余键时，Ajv 每个键一条诊断，每条 `message` 带自己的键名。",
+            "没有 `additionalProperty` 参数时，保持 Ajv 原文。",
+            "不把键名只放进 `details`，因为命令行文本不输出 `details`。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "oxauvo9flt",
+      "type": "section",
+      "title": "codeDiff 收成一句",
+      "lead": "只改写各分支仅含 `required` 的 `oneOf`。1.0.0 的 `LocalizedString`、`RichText`、`InlineNode` 不改写。",
+      "children": [
+        {
+          "@id": "45vyousf3m",
+          "type": "paragraph",
+          "text": "1.1.0 与 1.0.0 的 `CodeDiffBlock.oneOf` 都属于这种形状：一支要求 `unified`，另一支要求 `before` 与 `after`。块校验收集到该 `oneOf` 失败后，去掉该 `oneOf` 及其分支上的 `required` 诊断，改写成一条，`path` 为该 `codeDiff` 块路径，`keyword` 为 `oneOf`，`schemaPath` 为 `#/$defs/CodeDiffBlock/oneOf`。"
+        },
+        {
+          "@id": "w76lb7dmq3",
+          "type": "table",
+          "caption": "codeDiff 改写后的唯一 message",
+          "columns": [
+            {
+              "@id": "1wa3ybwt6j",
+              "key": "condition",
+              "label": "条件",
+              "cellKind": "text"
+            },
+            {
+              "@id": "um1qxqxfdh",
+              "key": "message",
+              "label": "message",
+              "cellKind": "code"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "uw5mn9l2os",
+              "condition": "`unified`、`before`、`after` 都未出现",
+              "message": "must have property 'unified' or properties 'before' and 'after'"
+            },
+            {
+              "@id": "9q0ejq2n9d",
+              "condition": "只出现 `before`，未出现 `unified` 与 `after`",
+              "message": "must have required property 'after'"
+            },
+            {
+              "@id": "uidfcy9pm5",
+              "condition": "只出现 `after`，未出现 `unified` 与 `before`",
+              "message": "must have required property 'before'"
+            },
+            {
+              "@id": "x02ifnfc8b",
+              "condition": "`unified` 与 `before`+`after` 两种完整写法同时出现",
+              "message": "must match exactly one of 'unified' or 'before'+'after'"
+            }
+          ]
+        },
+        {
+          "@id": "oohl1craxh",
+          "type": "bulletList",
+          "items": [
+            "只出现 `unified`，或同时出现 `before` 与 `after` 且没有 `unified`：该块 `oneOf` 通过，不产出上述诊断。",
+            "同时出现 `unified` 与 `before`、但没有 `after`：按“两种完整写法同时出现”处理，因为 `unified` 已构成完整一支。",
+            "判定只看这三个键是否出现，不看字符串是否为空。空字符串仍由各字段自己的类型约束处理。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "a5w4ay55h3",
+      "type": "section",
+      "title": "块内 schemaPath 写全",
+      "lead": "只改块校验函数产出的相对路径；已经指向 `$defs` 的路径保持原样。",
+      "children": [
+        {
+          "@id": "z0ji6llpvq",
+          "type": "paragraph",
+          "text": "块校验按 `$ref` 编译后，Ajv 常给出 `#/additionalProperties`、`#/required`、`#/allOf/1/properties/level/maximum`。格式化时若该诊断来自块函数，且 `schemaPath` 以 `#/` 开头、不以 `#/$defs/` 开头，则改写为 `#/$defs/<DefName>` 加上去掉开头 `#` 后的剩余部分。`<DefName>` 取该 `type` 在分派表中的 `$defs` 名。"
+        },
+        {
+          "@id": "q9661sqemo",
+          "type": "bulletList",
+          "items": [
+            "`#/$defs/AtId/pattern`、`#/$defs/Severity/enum` 已是完整路径，不拼接。",
+            "外壳函数的 `schemaPath` 保持 Ajv 原值。",
+            "缺 `type`、未知 `type`、非 object、`type` 非 string 仍用 `#/$defs/Block`。",
+            "命令行文本不展示 `schemaPath`；本项只保证 JSON `details.schemaPath` 能回到 schema 文件中的位置。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "mox0iqffwk",
+      "type": "section",
+      "title": "结构失败后仍查 @id",
+      "lead": "1.1.0 三道门禁都跑完再汇总。JSON 无法解析、或 `schemaVersion` 不受支持时，仍不进入管道。",
+      "children": [
+        {
+          "@id": "ast3xlfhl6",
+          "type": "paragraph",
+          "text": "`runValidationPipeline` 对 `gates` 逐个执行，某门失败后继续执行后续门。`collectValidationDiagnostics` 仍只收集失败阶段的诊断。1.0.0 只有 `document` 一门，行为不变。`i18n110` 仍是空实现，跑它对结果无影响。"
+        },
+        {
+          "@id": "u022bepf6w",
+          "type": "paragraph",
+          "text": "汇总后做一次去重，避免同一处编号问题说两遍。`document` 阶段已在对象路径上报 `must have required property '@id'` 时，丢掉 at-id 在该对象 `/@id` 上的 missing。`document` 阶段已在同一 `/@id` 路径上报 pattern 失败时，丢掉 at-id 的 invalid-pattern。`validate.validators.at-id.duplicate` 始终保留。schema 未要求 `@id` 的位点，例如部分 collection item，在 document 失败后仍由 at-id missing 报出。"
+        },
+        {
+          "@id": "0gv1kmlvgx",
+          "type": "bulletList",
+          "items": [
+            "结构合法、仅 `@id` 重复：仍只失败在 `at-id` 阶段。",
+            "结构失败且 `@id` 重复：同时出现 schema 诊断与 duplicate 诊断。",
+            "仅缺块 `@id`：仍只保留 schema 的 required 诊断，不追加 at-id missing。",
+            "renderer-cli 与 VS Code 预览走同一 `validateDocument`，一次也能看到这些诊断。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "0fyfhij61s",
+      "type": "section",
+      "title": "测试契约",
+      "lead": "通过或失败仍由现有 Package case 锁住；本次新增诊断断言放在对应包的 Unit。",
+      "children": [
+        {
+          "@id": "foukj8bd3k",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "gfsenwrtb8",
+              "path": "fixtures/airp/documents/invalid/callout-extra-tone-and-duplicate-at-id-1.1.0.airp.json",
+              "change": "added",
+              "note": "callout 含未知键 `tone`，且两块使用同一 `@id`"
+            },
+            {
+              "@id": "vo2s95uego",
+              "path": "fixtures/airp/documents/invalid/codediff-missing-payload-1.1.0.airp.json",
+              "change": "added",
+              "note": "codeDiff 未提供 unified，也未提供 before+after"
+            }
+          ]
+        },
+        {
+          "@id": "efh5bzeiuo",
+          "type": "bulletList",
+          "items": [
+            "protocol Unit：`callout-extra-tone-1.1.0` 的失败 `message` 含 `'tone'`，对应 `details.schemaPath` 为 `#/$defs/CalloutBlock/additionalProperties`。",
+            "protocol Unit：`codediff-missing-payload-1.1.0` 对该块只产出一条诊断，`message` 为 `must have property 'unified' or properties 'before' and 'after'`。",
+            "protocol Unit：现有 schema fixture 的 `ok` 与现在一致。",
+            "validate Package：新 fixture 登记 `pipeline.document.callout-extra-tone-and-duplicate-at-id-1.1.0`，`expect.ok` 为 false，`codes` 同时包含 `protocol.schema.get-schema-set.validation` 与 `validate.validators.at-id.duplicate`。",
+            "validate Unit：`missing-at-id-1.1.0` 经 `validateDocument` 后不含 `validate.validators.at-id.missing`。",
+            "validate Unit：`duplicate-at-id-1.1.0` 仍失败，且 `failedStage` 语义仍是 at-id 诊断。",
+            "现有 `schemaCases` 与 `pipelineCases` 的通过或失败期望保持不变。"
+          ]
+        },
+        {
+          "@id": "xhdyxtbe0k",
+          "type": "callout",
+          "variant": "warning",
+          "title": "合法集合",
+          "body": "不得为通过新诊断断言而改合法文档形状，也不得改任何 `schemas/<semver>/`。`pipelineCases` 的 `codes` 是至少包含，新增同时失败的 case 时把两个码都写入 `codes`。"
+        }
+      ]
+    },
+    {
+      "@id": "lozq64p3ov",
+      "type": "section",
+      "title": "阶段 1 — protocol 诊断",
+      "lead": "先改 `getSchemaSet` 的三条诊断格式，再补 Unit。",
+      "children": [
+        {
+          "@id": "mie8hsm9mj",
+          "type": "numberedList",
+          "items": [
+            "阅读 `registry://rules.code-styles`、`registry://skills.code-fix`、`registry://rules.testing`、`registry://skills.test-sync`、`registry://rules.failure-channels`、`registry://rules.schema-version-routing`。",
+            "在 `packages/protocol/src/schema/get-schema-set.ts` 实现多余字段键名、`codeDiff` 收句、块内 `schemaPath` 写全。",
+            "新增 `codediff-missing-payload-1.1.0` fixture；更新 `packages/protocol/test/block-type-dispatch.test.ts` 或新增同目录 Unit，锁测试契约中的 protocol 断言。",
+            "运行 `pnpm --filter @airp/protocol test`，再对该包执行约定 `pnpm fix`。",
+            "将本文 `statusBoard` 中阶段 1 标为 `done`，并按 `/airp` 更新规则写回本文后校验通过。"
+          ]
+        },
+        {
+          "@id": "wnzl0brh8l",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "1sp3dppvg0",
+              "path": "packages/protocol/src/schema/get-schema-set.ts",
+              "change": "modified",
+              "note": "键名、codeDiff 收句、schemaPath 写全"
+            },
+            {
+              "@id": "848j6z2se7",
+              "path": "packages/protocol/test/block-type-dispatch.test.ts",
+              "change": "modified",
+              "note": "锁新诊断文案与 schemaPath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "qu50p9q5kd",
+      "type": "section",
+      "title": "阶段 2 — 门禁一次跑完",
+      "lead": "结构失败后继续跑 at-id，并去掉与 schema 重复的编号诊断。",
+      "children": [
+        {
+          "@id": "fldi913n9x",
+          "type": "numberedList",
+          "items": [
+            "阅读 `registry://rules.package-boundaries`、`registry://skills.changelog`。",
+            "改 `packages/validate/src/run-pipeline.ts`：gates 失败后不提前返回。",
+            "改 `packages/validate/src/validate-document.ts`：汇总后按本文规则去掉重复的 missing / invalid-pattern。",
+            "新增 `callout-extra-tone-and-duplicate-at-id-1.1.0` fixture 与 pipeline case；补 validate Unit。",
+            "按 changelog skill 重建根 `CHANGELOG.md` 的 `[Unreleased]`：用户可见净效果是校验失败时写出多余字段名、`codeDiff` 给出可执行写法，并在结构失败时仍报告重复 `@id`。",
+            "运行 `pnpm --filter @airp/validate test` 与 `pnpm --filter @airp/validate-cli test`，再对涉及包执行约定 `pnpm fix`。",
+            "将本文阶段 2 标为 `done` 并校验写回。"
+          ]
+        },
+        {
+          "@id": "dunggnffh9",
+          "type": "fileChangeList",
+          "items": [
+            {
+              "@id": "sju2z9aout",
+              "path": "packages/validate/src/run-pipeline.ts",
+              "change": "modified",
+              "note": "gates 全部执行"
+            },
+            {
+              "@id": "dks6issbgk",
+              "path": "packages/validate/src/validate-document.ts",
+              "change": "modified",
+              "note": "汇总后去掉与 schema 重复的 @id 诊断"
+            },
+            {
+              "@id": "nf8lbfy8sm",
+              "path": "packages/validate/test/pipeline-cases.ts",
+              "change": "modified",
+              "note": "登记结构失败且 @id 重复的 case"
+            },
+            {
+              "@id": "caa9yqbl2h",
+              "path": "CHANGELOG.md",
+              "change": "modified",
+              "note": "Unreleased 用户可见诊断条目"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "lwu11ulhy6",
+      "type": "section",
+      "title": "阶段 3 — 全仓验收",
+      "lead": "全部实施阶段完成后执行，不改产品代码。",
+      "children": [
+        {
+          "@id": "50s8cnb9h9",
+          "type": "numberedList",
+          "items": [
+            "在仓库根运行 `pnpm fix`，退出码为 0。",
+            "在仓库根运行 `pnpm test`，退出码为 0。",
+            "将本文阶段 3 标为 `done` 并校验写回。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "d84jikru38",
+      "type": "statusBoard",
+      "items": [
+        {
+          "@id": "cyoxv9z7dd",
+          "label": "阶段 1 — protocol 诊断",
+          "status": "done",
+          "detail": "键名、codeDiff 收句、schemaPath 写全"
+        },
+        {
+          "@id": "lxs9nkt76u",
+          "label": "阶段 2 — 门禁一次跑完",
+          "status": "done",
+          "detail": "结构失败后仍查重复 @id"
+        },
+        {
+          "@id": "398wtikwgy",
+          "label": "阶段 3 — 全仓验收",
+          "status": "done",
+          "detail": "根目录 pnpm fix 与 pnpm test"
+        }
+      ]
+    },
+    {
+      "@id": "fjl5lwk3f0",
+      "type": "agentNote",
+      "visible": false,
+      "text": "Create only. After each implementation phase, update this file in place: keep createdAt/createdBy, set updatedAt/updatedBy, flip the matching statusBoard item to done, then validate. Do not open a pull request."
+    }
+  ]
+}

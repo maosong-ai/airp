@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Schema validation reports field errors from each Block's declared type
+- Validation failures name unknown properties, describe the expected `codeDiff` payload, and still report duplicate `@id` values when document structure is invalid
+
 ## [1.1.4] - 2026-09-29
 
 ### Changed

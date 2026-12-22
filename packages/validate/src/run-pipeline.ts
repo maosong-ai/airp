@@ -7,13 +7,18 @@ export async function runValidationPipeline(
   pipeline: ValidationPipeline
 ): Promise<ValidationStageResult[]> {
   const stages: ValidationStageResult[] = [];
+  let gatesOk = true;
 
   for (const validate of pipeline.gates) {
     const stage = await validate(document, schemaVersion);
     stages.push(stage);
     if (!stage.ok) {
-      return stages;
+      gatesOk = false;
     }
+  }
+
+  if (!gatesOk) {
+    return stages;
   }
 
   for (const validate of pipeline.semantics) {

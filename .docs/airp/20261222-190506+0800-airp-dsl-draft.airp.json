@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "AIRP 撰写 DSL 草案",
+    "subtitle": "用行式中间格式降低 /airp 与模型交换时的 token；讨论整理，细节未定",
+    "kind": "plan-review",
+    "createdAt": "2026-12-22T11:05:06.383Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "tags": ["draft", "dsl", "airp-skill", "token", "discussion"],
+    "sourceRefs": [
+      {
+        "@id": "8vpacjhatw",
+        "type": "path",
+        "value": ".agents/skills/project/airp/SKILL.md",
+        "label": "/airp Skill"
+      },
+      {
+        "@id": "9z9cnf78bm",
+        "type": "path",
+        "value": "packages/protocol/src/schemas/1.1.0/document.schema.json",
+        "label": "AIRP 1.1.0 文档 schema"
+      },
+      {
+        "@id": "p3f9vsjtfa",
+        "type": "path",
+        "value": "apps/validate-cli/package.json",
+        "label": "validate-cli 发行形态参照"
+      }
+    ]
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "t8tcn0oxaj",
+      "type": "hero",
+      "importance": "hero",
+      "metrics": [
+        {
+          "@id": "sm036qk90g",
+          "title": "文档性质",
+          "value": "草案",
+          "tone": "warning",
+          "status": "pending"
+        },
+        {
+          "@id": "roqldcj4ao",
+          "title": "新建稿倾向",
+          "value": "DSL + 原字段名",
+          "tone": "accent"
+        },
+        {
+          "@id": "2a7aa99fxx",
+          "title": "演示稿 pretty",
+          "value": "27876",
+          "unit": "字符",
+          "tone": "neutral"
+        },
+        {
+          "@id": "8mlwupvoir",
+          "title": "倾向 DSL 去句柄",
+          "value": "10737",
+          "unit": "字符",
+          "tone": "positive"
+        },
+        {
+          "@id": "1bzn4ob4o1",
+          "title": "包形态倾向",
+          "value": "dsl + dsl-cli",
+          "tone": "accent"
+        }
+      ],
+      "badges": [
+        {
+          "@id": "243o9duuvg",
+          "label": "讨论稿",
+          "tone": "warning"
+        },
+        {
+          "@id": "4rb4vlpc5c",
+          "label": "未决议",
+          "tone": "neutral",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "@id": "jq48kt5dnu",
+      "type": "lead",
+      "text": "整理 `/airp` 生成 `*.airp.json` 时 JSON 结构偏耗 token 的讨论：倾向让模型读写行式 DSL，落盘、校验与渲染仍以 JSON 为真源。本文是**草案**，用于对齐方向，**不是**实施决议。"
+    },
+    {
+      "@id": "pg7255qdod",
+      "type": "callout",
+      "variant": "warning",
+      "title": "文档性质",
+      "body": "文中「倾向」只便于后续取舍。DSL 语法、更新稿是否回写 `@id`、手册生成落点、CLI 命令名都还没拍板。落地前需单独决议。"
+    },
+    {
+      "@id": "50dyp2z3vo",
+      "type": "section",
+      "level": 2,
+      "title": "问题与目标",
+      "lead": "JSON 便于机器，但对模型交换偏贵；目标是少占上下文，同时保住现有 JSON 工具链。",
+      "children": [
+        {
+          "@id": "s6mngeev8u",
+          "type": "paragraph",
+          "text": "当前 `/airp` 要求模型直接读写 pretty `*.airp.json`，并手填 `@id`、时间戳。演示稿约 990 行。compact JSON 里，引号、冒号、逗号、括号大约占 16%～27%；更大的头是重复字段名和每个对象上的机器句柄。"
+        },
+        {
+          "@id": "ovo4ng7qvs",
+          "type": "bulletList",
+          "items": [
+            "交付真源继续是 `*.airp.json`：现有校验器、渲染器、VS Code 扩展都服务 JSON。",
+            "DSL 只出现在和模型交换内容的环节，不替代落盘格式。",
+            "JSON Schema 仍是协议真源；DSL 是撰写方言，不另立第二套完整文档 schema。",
+            "已发布的 `1.1.0` 形状保持冻结：camelCase、必填 `@id`、单文件文档。"
+          ]
+        },
+        {
+          "@id": "bd7ya9l0qn",
+          "type": "keyValueList",
+          "layout": "auto",
+          "items": [
+            {
+              "@id": "uabdind7nv",
+              "key": "读者",
+              "value": "协议与 skill 维护者，评审是否投入 DSL 通道"
+            },
+            {
+              "@id": "cinmxd799d",
+              "key": "范围",
+              "value": "生成与更新 `*.airp.json` 时的模型交换格式，不含渲染器改版"
+            },
+            {
+              "@id": "al45v52ch5",
+              "key": "非目标",
+              "value": "把交付文件改成 YAML / Markdown，或改 `1.1.0` 字段名"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "sz5mtlr1kz",
+      "type": "section",
+      "level": 2,
+      "title": "体积对照",
+      "lead": "数字来自仓库内样例的字符计数；token 为中英混合启发式，非正式 tokenizer 实测。",
+      "children": [
+        {
+          "@id": "sdr9emvojq",
+          "type": "paragraph",
+          "text": "对照基线是当前打开过的演示稿 `.tmp/20261222-181403+0800-airp-demo.airp.json`。pretty 落盘约 27876 字符；同一对象压成 compact JSON 约 15170 字符。抽出正文类字符串后大约 2800～6900 字符量级，视统计口径而定。"
+        },
+        {
+          "@id": "l562j9b5uu",
+          "type": "table",
+          "caption": "演示稿体积对照（字符）",
+          "columns": [
+            {
+              "@id": "cgxpr56twv",
+              "key": "form",
+              "label": "形态",
+              "cellKind": "text"
+            },
+            {
+              "@id": "37vgjgrwsl",
+              "key": "chars",
+              "label": "字符",
+              "cellKind": "number",
+              "align": "end"
+            },
+            {
+              "@id": "f34ugir9ps",
+              "key": "vsPretty",
+              "label": "相对 pretty",
+              "cellKind": "text"
+            },
+            {
+              "@id": "rkj9lxv1xt",
+              "key": "note",
+              "label": "备注",
+              "cellKind": "text"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "v48vtfxhay",
+              "form": "pretty JSON",
+              "chars": "27876",
+              "vsPretty": "1.00×",
+              "note": "当前 skill 常见落盘"
+            },
+            {
+              "@id": "oypygkt5uj",
+              "form": "compact JSON",
+              "chars": "15170",
+              "vsPretty": "0.54×",
+              "note": "去空白，结构仍在"
+            },
+            {
+              "@id": "5opzwikk5g",
+              "form": "YAML 2 空格",
+              "chars": "19866",
+              "vsPretty": "0.71×",
+              "note": "通常不比 compact JSON 更小"
+            },
+            {
+              "@id": "m4es1onux7",
+              "form": "compact JSON 去 @id 再压字段名",
+              "chars": "10143",
+              "vsPretty": "0.36×",
+              "note": "字段名不可读"
+            },
+            {
+              "@id": "yyf1ff2jfp",
+              "form": "可读 DSL，去掉 @id",
+              "chars": "10737",
+              "vsPretty": "0.39×",
+              "note": "讨论中的新建稿倾向"
+            },
+            {
+              "@id": "9zxieeckc4",
+              "form": "DSL + 短字段名 + 去 @id",
+              "chars": "8974",
+              "vsPretty": "0.32×",
+              "note": "再省一截，可读性下降"
+            }
+          ]
+        },
+        {
+          "@id": "du98x56cho",
+          "type": "callout",
+          "variant": "info",
+          "title": "读表口径",
+          "body": "DSL 行是按讨论中的原型编码器估算，不是已定语法。YAML 对照用常见 2 空格缩进。字段名混淆指把键压到 1～2 个字符。"
+        },
+        {
+          "@id": "xhr3n4tg7z",
+          "type": "bulletList",
+          "items": [
+            "YAML 相对 pretty JSON 更短，相对 compact JSON 通常持平或更大，缩进会吃掉省下的引号。",
+            "只去掉 JSON 标点、仍保持通用树，大约再省一成，谈不上大幅压缩。",
+            "二进制格式适合存盘，不适合当模型输出。",
+            "三项手段的收益重叠，不能把 DSL、去 `@id`、混淆字段名的百分比直接相加。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "4ygfm8u4vs",
+      "type": "section",
+      "level": 2,
+      "title": "方案取舍",
+      "lead": "按体积、可教性和实现成本比较；默认新建稿倾向可读 DSL。",
+      "children": [
+        {
+          "@id": "bxy2ee7bav",
+          "type": "table",
+          "caption": "中间格式比较（讨论）",
+          "columns": [
+            {
+              "@id": "oshqafpl8d",
+              "key": "option",
+              "label": "方案",
+              "cellKind": "text"
+            },
+            {
+              "@id": "jklk7waumn",
+              "key": "save",
+              "label": "体积",
+              "cellKind": "text"
+            },
+            {
+              "@id": "f6z7e0gar7",
+              "key": "teach",
+              "label": "模型是否好写",
+              "cellKind": "text"
+            },
+            {
+              "@id": "ozqd0pjol8",
+              "key": "cost",
+              "label": "实现成本",
+              "cellKind": "text"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "f9dp7kxfa1",
+              "option": "继续 pretty JSON",
+              "save": "无",
+              "teach": "已会 JSON",
+              "cost": "无新工具"
+            },
+            {
+              "@id": "6uoa6kaw68",
+              "option": "compact JSON + 脚本补 @id",
+              "save": "中",
+              "teach": "已会 JSON",
+              "cost": "低，可作过渡"
+            },
+            {
+              "@id": "t9pphfry4y",
+              "option": "YAML 草稿",
+              "save": "通常不如 compact JSON",
+              "teach": "较好",
+              "cost": "中"
+            },
+            {
+              "@id": "lmkqsf1lo4",
+              "option": "DSL + 原字段名 + 去 @id",
+              "save": "大",
+              "teach": "需语法卡片",
+              "cost": "高，要解析器与回译"
+            },
+            {
+              "@id": "d6eqw4c6h6",
+              "option": "DSL + 字段名混淆",
+              "save": "更大一点",
+              "teach": "差",
+              "cost": "高，还要对照表"
+            },
+            {
+              "@id": "2is8qj9i0h",
+              "option": "纯 Markdown",
+              "save": "最大",
+              "teach": "最好",
+              "cost": "难无损还原 46 种块"
+            }
+          ]
+        },
+        {
+          "@id": "7e9sca8fdr",
+          "type": "decision",
+          "title": "新建稿交换格式（讨论倾向，未决议）",
+          "status": "proposed",
+          "context": "优先削减模型读写体积，同时让字段名仍可读、可按诊断修复。",
+          "options": [
+            {
+              "@id": "2p8x2awt6f",
+              "label": "DSL + 保留字段名 + 去掉 @id",
+              "pros": "体积接近混淆方案，字段名可直接对 schema",
+              "cons": "要新语法、手册、编译与回译"
+            },
+            {
+              "@id": "9osywbvrho",
+              "label": "compact JSON + 脚本补 @id",
+              "pros": "模型沿用 JSON，工程最短",
+              "cons": "仍保留括号、引号和重复键"
+            },
+            {
+              "@id": "3p28onelaa",
+              "label": "DSL + 1～3 字符字段名",
+              "pros": "演示稿可再短约 8%～16%",
+              "cons": "难写对，还要对照表"
+            }
+          ],
+          "chosen": "DSL + 保留字段名 + 去掉 @id",
+          "rationale": "讨论倾向：新建默认走可读 DSL。混淆字段名不做默认。若暂不投入解析器，可先做 compact JSON 过渡。"
+        },
+        {
+          "@id": "107vwrp5xf",
+          "type": "comparison",
+          "labelBefore": "现在",
+          "labelAfter": "草案倾向",
+          "before": [
+            {
+              "@id": "z8b4e5rm02",
+              "type": "bulletList",
+              "items": [
+                "模型直接读写 pretty `*.airp.json`",
+                "更新时先把整份 JSON 读进上下文",
+                "模型手填 `@id` 与时间戳",
+                "写块前被要求阅读整份 schema"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "@id": "bmav4ouege",
+              "type": "bulletList",
+              "items": [
+                "模型读写 DSL 工作副本",
+                "更新时脚本先把 JSON 回译成 DSL",
+                "编译器补 `@id`、时间戳与署名",
+                "模型读短手册，而不是 1850 行 schema"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "pi8c94g415",
+      "type": "section",
+      "level": 2,
+      "title": "约定中的分工",
+      "lead": "JSON 给人、校验器和渲染器；DSL 只给模型和机械脚本。",
+      "children": [
+        {
+          "@id": "6un348wsgw",
+          "type": "constraint",
+          "rule": "落盘交付物仍是恰好一份 `*.airp.json`。DSL 文件即使存在，也只是工作副本。",
+          "scope": "skill 产出",
+          "nonNegotiable": true
+        },
+        {
+          "@id": "3orv5wgjgu",
+          "type": "constraint",
+          "rule": "更新已有文档时，旧对象的 `@id` 与 `created*` 保持不变；只给新增对象发新句柄。",
+          "scope": "编译与回译",
+          "nonNegotiable": true
+        },
+        {
+          "@id": "qqfe40w5eq",
+          "type": "constraint",
+          "rule": "`/airp` 仍不渲染 HTML / Markdown；阅读继续走现有渲染器。",
+          "scope": "skill 契约",
+          "nonNegotiable": true
+        },
+        {
+          "@id": "v7u4v3wbli",
+          "type": "assumption",
+          "statement": "只要 skill 禁止模型直接阅读目标 JSON，回译由脚本完成，JSON 正文可以不进入模型上下文。",
+          "validated": false
+        },
+        {
+          "@id": "o7nykegkq5",
+          "type": "assumption",
+          "statement": "DSL 校验若覆盖协议门禁的全部约束，则校验通过后的 JSON 失败应视为编译器 bug，而不是让模型去改 JSON。",
+          "validated": false
+        },
+        {
+          "@id": "bc1yp9dx9r",
+          "type": "paragraph",
+          "text": "用户仍可使用 `/airp path/to/file.airp.json` 指定落盘真源。路径字符串本身几乎不占上下文。现行 skill 要求更新时先阅读目标文件，所以今天会把 JSON 读进去。草案要求改成：先回译，再只读 DSL。用 `@` 点名该 JSON，或编辑器自动附带已打开文件时，正文仍可能被宿主注入。"
+        },
+        {
+          "@id": "8vzi0f9sas",
+          "type": "mermaid",
+          "diagramKind": "flowchart",
+          "title": "更新时的交换路径",
+          "complexity": "simple",
+          "source": "flowchart LR\n  J1[\"disk JSON\"] --> D[\"decompile\"]\n  D --> S[\"DSL draft\"]\n  S --> A[\"model edit\"]\n  A --> C[\"DSL check\"]\n  C --> P[\"compile JSON\"]\n  P --> J2[\"disk JSON\"]\n  J2 --> R[\"validate and render\"]"
+        }
+      ]
+    },
+    {
+      "@id": "03hp5fiooo",
+      "type": "section",
+      "level": 2,
+      "title": "拟定流程",
+      "lead": "发行与使用分开；手册生成只发生在本仓库发 skill 时。",
+      "children": [
+        {
+          "@id": "bmrrx0hmrg",
+          "type": "flowSteps",
+          "steps": [
+            {
+              "@id": "0dirbfx49i",
+              "title": "发版生成手册",
+              "description": "用 schema、手写语法和块目录生成 DSL 手册，做覆盖检查后写入 skill。",
+              "status": "pending"
+            },
+            {
+              "@id": "kfgue6g7d7",
+              "title": "skill 发行",
+              "description": "打包工作流、块目录、生成后的手册，以及调用 CLI 的薄脚本。",
+              "status": "pending"
+            },
+            {
+              "@id": "nuhn0mpykc",
+              "title": "更新先回译",
+              "description": "若用户给出已有 `*.airp.json` 路径，脚本先写成 DSL，模型不读 JSON。",
+              "status": "pending"
+            },
+            {
+              "@id": "tn6jwwdn3c",
+              "title": "模型读写 DSL",
+              "description": "新建直接写 DSL；更新改回译后的 DSL。保留正式字段名。",
+              "status": "pending"
+            },
+            {
+              "@id": "ckahhtyoh2",
+              "title": "校验并编译",
+              "description": "DSL 校验按行号报错；通过后编译为 JSON，并补句柄与时间戳。",
+              "status": "pending"
+            },
+            {
+              "@id": "baw4o75v2h",
+              "title": "落盘 JSON",
+              "description": "内部再跑现有 JSON 校验作断言；成功后只留下 `*.airp.json`。",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "@id": "qvhd64qxto",
+          "type": "paragraph",
+          "text": "给模型的修复环只看 DSL 诊断。JSON 校验可以留在编译脚本内部，失败时报告内部错误，不把 JSON 路径丢回给模型。渲染仍由人或扩展在阅读阶段执行。"
+        },
+        {
+          "@id": "quhm9cavyl",
+          "type": "numberedList",
+          "items": [
+            "DSL 语法必须严，未知行直接失败，避免解析器猜测作者意图。",
+            "诊断带文件名与行号，并写明期望与实际值。",
+            "语法失败时不继续跑 JSON 校验，以免混入块 `oneOf` 噪音。",
+            "更新回译要能保住旧 `@id`；具体是写回 DSL 还是旁路映射，尚未决定。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "yjstwx07fc",
+      "type": "section",
+      "level": 2,
+      "title": "机械能力与包边界",
+      "lead": "运行时能力对齐 validate-cli；手册生成留在仓库发版工序。",
+      "children": [
+        {
+          "@id": "mvwdx95nhg",
+          "type": "paragraph",
+          "text": "讨论倾向新增 `@airp/dsl` 与 `@airp/dsl-cli`，而不是拆成多个 `packages/dsl-*`。解析、校验、编译、回译共用同一套语法。CLI 发行方式对齐已公开的 `@airp/validate-cli`。落地前需先改包边界规范中的布局、职责与依赖图。"
+        },
+        {
+          "@id": "s1g14wji0z",
+          "type": "table",
+          "caption": "能力归属（草案）",
+          "columns": [
+            {
+              "@id": "iq92c827gp",
+              "key": "cap",
+              "label": "能力",
+              "cellKind": "text"
+            },
+            {
+              "@id": "ys2jj1h5u6",
+              "key": "who",
+              "label": "谁用",
+              "cellKind": "text"
+            },
+            {
+              "@id": "047csf501a",
+              "key": "where",
+              "label": "倾向落点",
+              "cellKind": "code"
+            }
+          ],
+          "rows": [
+            {
+              "@id": "aja8ixzszr",
+              "cap": "JSON → DSL",
+              "who": "skill 更新",
+              "where": "@airp/dsl + airp-dsl"
+            },
+            {
+              "@id": "ploghexaqf",
+              "cap": "DSL 校验",
+              "who": "skill 每次撰写后",
+              "where": "@airp/dsl + airp-dsl"
+            },
+            {
+              "@id": "9v633xhjtn",
+              "cap": "DSL → JSON，含 @id 与时间戳",
+              "who": "skill 落盘前",
+              "where": "@airp/dsl + airp-dsl"
+            },
+            {
+              "@id": "lb6xpfcsve",
+              "cap": "内部 JSON 校验断言",
+              "who": "编译脚本",
+              "where": "dsl-cli 编排现有 validate"
+            },
+            {
+              "@id": "tipocq9sux",
+              "cap": "schema → DSL 手册",
+              "who": "本仓库发 skill",
+              "where": "仓库内部脚本，不进 skill 运行时"
+            }
+          ]
+        },
+        {
+          "@id": "vr15do52lt",
+          "type": "bulletList",
+          "items": [
+            "`protocol` 继续只持有 JSON Schema，不放第二套完整文档 schema。",
+            "`validate` 继续只做 JSON 门禁。",
+            "skill 运行时不生成手册，只读取发版时写好的手册。",
+            "手册生成仍应与编译器共用同一份语法和 schema 抽取，避免漂移。"
+          ]
+        },
+        {
+          "@id": "bff57ifqf6",
+          "type": "statusBoard",
+          "items": [
+            {
+              "@id": "fj36pcho8m",
+              "label": "交换格式倾向",
+              "status": "partial",
+              "detail": "新建稿倾向可读 DSL，尚未决议"
+            },
+            {
+              "@id": "ljjo7ge72c",
+              "label": "DSL 语法",
+              "status": "pending",
+              "detail": "行格式、主文案落点、转义都未定"
+            },
+            {
+              "@id": "n0te1uz4h6",
+              "label": "运行时包与 CLI",
+              "status": "pending",
+              "detail": "倾向单包加 CLI，边界规范未改"
+            },
+            {
+              "@id": "3rm25zht76",
+              "label": "手册生成",
+              "status": "pending",
+              "detail": "确认仅发版使用，脚本落点未定"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "k77j2g3ag0",
+      "type": "section",
+      "level": 2,
+      "title": "未决问题",
+      "lead": "下列问题阻塞语法冻结或开工，需要单独拍板。",
+      "children": [
+        {
+          "@id": "8j1hu6rqfx",
+          "type": "openQuestion",
+          "question": "DSL 的行式语法如何定：主文案是否跟在 `type` 后面，表格和列表用什么记号，多行代码与 Mermaid 如何围栏？",
+          "blocking": true
+        },
+        {
+          "@id": "63k1le3ee3",
+          "type": "openQuestion",
+          "question": "更新稿是把旧 `@id` 写回 DSL，还是放进旁路映射、继续对模型隐藏句柄？",
+          "blocking": true
+        },
+        {
+          "@id": "8620fep9db",
+          "type": "openQuestion",
+          "question": "DSL 校验要覆盖到哪一层，才可以宣布与现行 JSON 门禁等价？`MarkdownString` 误写列表是否纳入？",
+          "blocking": true
+        },
+        {
+          "@id": "ib2nub0uc8",
+          "type": "openQuestion",
+          "question": "手册生成脚本放在 `@airp/dsl` 内部模块、`repo-guard`，还是根目录发版脚本？",
+          "blocking": false
+        },
+        {
+          "@id": "vh3fxvs38u",
+          "type": "openQuestion",
+          "question": "CLI 名称用 `airp-dsl` 还是其它，子命令如何划分？",
+          "blocking": false
+        },
+        {
+          "@id": "5v2da65iw4",
+          "type": "openQuestion",
+          "question": "是否先做 compact JSON 过渡，再上 DSL？",
+          "blocking": false
+        },
+        {
+          "@id": "jse32o5hca",
+          "type": "risk",
+          "title": "模型把 DSL 写成普通 Markdown",
+          "severity": "high",
+          "likelihood": "possible",
+          "description": "自定义行式语法不在常见训练分布里，模型可能省略类型或改用标题列表。",
+          "mitigation": "语法收紧、提供短样例、校验失败按行号返回；必要时先走 compact JSON 过渡。",
+          "status": "open"
+        },
+        {
+          "@id": "rl12pd53cv",
+          "type": "risk",
+          "title": "更新时句柄丢失",
+          "severity": "high",
+          "likelihood": "possible",
+          "description": "若回译丢掉 `@id`，编译器可能把旧对象当成新建，破坏锚点与更新契约。",
+          "mitigation": "先规定更新稿的句柄保留策略，再写往返测试。",
+          "status": "open"
+        },
+        {
+          "@id": "g2ggupskeo",
+          "type": "risk",
+          "title": "手册或语法与 schema 漂移",
+          "severity": "medium",
+          "likelihood": "possible",
+          "description": "手册若手写字段表，schema 变更后 skill 会教出错字段。",
+          "mitigation": "发版时从 schema 生成结构表，并做覆盖检查。",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "@id": "3mvhh8cijl",
+      "type": "appendix",
+      "title": "讨论中出现过的其它数字",
+      "children": [
+        {
+          "@id": "8zazwe4inv",
+          "type": "paragraph",
+          "text": "当前 skill 材料粗算：`SKILL.md` 约 1.4k token，`block-authoring.md` 约 2.0k，schema 约 11.4k，合计约 15.7k。46 行块签名表大约 330 token。这些是启发式估算，用来比较数量级。"
+        },
+        {
+          "@id": "ubm6fkva9s",
+          "type": "paragraph",
+          "text": "skill 目录里的 `scripts/gen-airp-ids.mjs` 当前生成长度与 schema 的 10 位句柄不一致。本文 `@id` 按 schema 的 `^[a-z0-9]{10}$` 填写。该脚本问题不属于本草案范围，但后续若继续让模型取句柄，需要先对齐。"
+        }
+      ]
+    },
+    {
+      "@id": "qs7ehxtlc6",
+      "type": "agentNote",
+      "visible": false,
+      "text": "草案，禁止把文中倾向写成已实施方案。未改 skill、schema、包边界或 CLI。"
+    }
+  ]
+}

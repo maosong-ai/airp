@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "Callout extra tone and duplicate @id",
+    "kind": "generic",
+    "createdAt": "2026-09-14T12:00:00.000Z",
+    "createdBy": "AIRP"
+  },
+  "i18n": {
+    "locale": "en"
+  },
+  "blocks": [
+    {
+      "type": "callout",
+      "@id": "duphandle1",
+      "variant": "info",
+      "body": "Unknown key tone is not allowed on 1.1.0 callout.",
+      "tone": "warning"
+    },
+    {
+      "type": "paragraph",
+      "@id": "duphandle1",
+      "text": "This block reuses the callout machine handle."
+    }
+  ]
+}
