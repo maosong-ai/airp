@@ -9,6 +9,8 @@
     "check-agents-registry": "tsx check-agents-registry.mjs",
     "check-testing-surface": "tsx check-testing-surface.mjs",
     "check-runtime-entries": "tsx check-runtime-entries.mjs",
+    "check-product-version": "node product-version.mjs --check",
+    "bump-product-version": "node product-version.mjs",
     "list-testing-surface": "tsx list-testing-surface.mjs",
     "release-airp-skill": "node release-airp-skill.mjs",
     "test": "vitest run",

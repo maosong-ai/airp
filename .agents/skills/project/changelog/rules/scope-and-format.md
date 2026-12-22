@@ -56,7 +56,7 @@ git ls-files --others --exclude-standard
 | 整理进行中变更、未指定版本 | `## [Unreleased]`（文件最前的版本节） |
 | 发版 / 定版 / 给出 `x.y.z` | `## [x.y.z] - YYYY-MM-DD`（heading **不带** `v`；日期 `YYYY-MM-DD`） |
 
-发版：把 `[Unreleased]` 中对应条目移入新版本节；**保留**空的 `## [Unreleased]` 标题（无分类子节）。
+发版：把 `[Unreleased]` 中对应条目移入新版本节；**保留**空的 `## [Unreleased]` 标题（无分类子节）。用户确认 `x.y.z` 后运行 `pnpm bump-product-version <x.y.z>`，不要手改 workspace `package.json`、阅读器壳或 `/airp` `SKILL.md` 里的产品版本。
 
 再次整理 `[Unreleased]`：按基线 → 当前最终态 **整节重建**。旧草稿仅作措辞参考；禁止追加重复项；禁止把未发版周期内的修补拆成独立 `Fixed`。
 
