@@ -1,0 +1,333 @@
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { ROOT } from "../repo-root.mjs";
+
+const SKILL_ROOT = path.join(ROOT, ".agents/skills/project/airp");
+const PREPARE_SCRIPT = path.join(SKILL_ROOT, "scripts/prepare-airp.mjs");
+const FINISH_SCRIPT = path.join(SKILL_ROOT, "scripts/finish-airp.mjs");
+const WORK_DIR = path.join(ROOT, ".tmp/airp");
+const ID_RE = /^[a-z0-9]{10}$/;
+const WORK_NAME_RE = /^\d{14}\.airpwork\.json$/;
+const WORK_REL_RE = /^\.tmp\/airp\/\d{14}\.airpwork\.json$/;
+const WORK_SUFFIX_RE = /\.airpwork\.json$/;
+/** finish-airp shells out to `npx @airp/validate-cli`, which often exceeds 5s. */
+const FINISH_AIRP_TIMEOUT_MS = 30_000;
+
+const createdOfficial: string[] = [];
+const createdTempDirs: string[] = [];
+const createdWork: string[] = [];
+
+function runSkillScript(script: string, args: string[]) {
+  return spawnSync(process.execPath, [script, ...args], {
+    cwd: SKILL_ROOT,
+    encoding: "utf8",
+  });
+}
+
+function workCopyJson() {
+  return `${JSON.stringify({
+    schemaVersion: "1.1.0",
+    meta: { title: "Work copy roundtrip", kind: "generic" },
+    i18n: { locale: "zh-CN" },
+    blocks: [{ type: "paragraph", text: "Hello from a work copy." }],
+  })}\n`;
+}
+
+afterEach(() => {
+  for (const file of createdOfficial) {
+    rmSync(file, { force: true });
+  }
+  createdOfficial.length = 0;
+  for (const file of createdWork) {
+    rmSync(file, { force: true });
+    const stamp = path.basename(file).replace(WORK_SUFFIX_RE, "");
+    rmSync(path.join(path.dirname(file), `${stamp}.airpstamped.json`), {
+      force: true,
+    });
+  }
+  createdWork.length = 0;
+  for (const dir of createdTempDirs) {
+    rmSync(dir, { force: true, recursive: true });
+  }
+  createdTempDirs.length = 0;
+});
+
+describe("prepare-airp", () => {
+  it("prints help on stderr and exits 0 without creating a work dir", () => {
+    const workDir = path.join(
+      os.tmpdir(),
+      `airp-prepare-help-${Date.now()}-${process.pid}`
+    );
+    const result = runSkillScript(PREPARE_SCRIPT, [
+      "--work-dir",
+      workDir,
+      "--help",
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain(
+      "Usage: node scripts/prepare-airp.mjs [--work-dir <dir>] [path/to/file.airp.json]"
+    );
+    expect(existsSync(workDir)).toBe(false);
+  });
+
+  it("prints a work-copy path and creates .tmp/airp on create", () => {
+    const result = runSkillScript(PREPARE_SCRIPT, []);
+    expect(result.status).toBe(0);
+    const workRel = result.stdout.trim();
+    expect(workRel).toMatch(WORK_REL_RE);
+    expect(existsSync(WORK_DIR)).toBe(true);
+    expect(existsSync(path.join(ROOT, workRel))).toBe(false);
+  });
+
+  it("creates the given --work-dir and prints a work-copy path under it", () => {
+    const workDir = mkdtempSync(path.join(os.tmpdir(), "airp-work-"));
+    createdTempDirs.push(workDir);
+    const result = runSkillScript(PREPARE_SCRIPT, ["--work-dir", workDir]);
+    expect(result.status).toBe(0);
+    const workPath = result.stdout.trim();
+    expect(path.dirname(workPath)).toBe(workDir);
+    expect(path.basename(workPath)).toMatch(WORK_NAME_RE);
+    expect(existsSync(workDir)).toBe(true);
+    expect(existsSync(workPath)).toBe(false);
+  });
+
+  it("strips handles and stamp fields when updating", () => {
+    const officialDir = mkdtempSync(path.join(os.tmpdir(), "airp-prepare-"));
+    const officialPath = path.join(officialDir, "existing.airp.json");
+    createdOfficial.push(officialPath);
+    writeFileSync(
+      officialPath,
+      `${JSON.stringify(
+        {
+          schemaVersion: "1.1.0",
+          meta: {
+            title: "Existing",
+            kind: "generic",
+            createdAt: "2026-01-01T00:00:00.000Z",
+            createdBy: "Author <a@example.com>",
+            updatedAt: "2026-01-02T00:00:00.000Z",
+            updatedBy: "Editor",
+          },
+          i18n: { locale: "zh-CN" },
+          blocks: [
+            {
+              "@id": "aaaaaaaaaa",
+              type: "paragraph",
+              text: "Keep this sentence.",
+            },
+          ],
+        },
+        null,
+        2
+      )}\n`
+    );
+
+    const result = runSkillScript(PREPARE_SCRIPT, [officialPath]);
+    expect(result.status).toBe(0);
+    const workRel = result.stdout.trim();
+    const workAbs = path.join(ROOT, workRel);
+    createdWork.push(workAbs);
+    const work = JSON.parse(readFileSync(workAbs, "utf8")) as {
+      meta: Record<string, unknown>;
+      blocks: Record<string, unknown>[];
+    };
+    expect(work.meta.createdAt).toBeUndefined();
+    expect(work.meta.createdBy).toBeUndefined();
+    expect(work.meta.updatedAt).toBeUndefined();
+    expect(work.meta.updatedBy).toBeUndefined();
+    expect(work.blocks[0]?.["@id"]).toBeUndefined();
+    expect(work.blocks[0]?.text).toBe("Keep this sentence.");
+  });
+});
+
+describe("finish-airp", () => {
+  it("prints help on stderr and exits 0", () => {
+    const result = runSkillScript(FINISH_SCRIPT, ["--help"]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain(
+      "Usage: node scripts/finish-airp.mjs <airpwork.json> <path/to/file.airp.json>"
+    );
+  });
+
+  it(
+    "roundtrips a create and writes a stamped official file",
+    () => {
+      mkdirSync(WORK_DIR, { recursive: true });
+      const workAbs = path.join(WORK_DIR, "20990101000001.airpwork.json");
+      createdWork.push(workAbs);
+      writeFileSync(workAbs, workCopyJson());
+
+      const officialDir = mkdtempSync(path.join(os.tmpdir(), "airp-finish-"));
+      const officialPath = path.join(officialDir, "created.airp.json");
+      createdOfficial.push(officialPath);
+
+      const result = runSkillScript(FINISH_SCRIPT, [workAbs, officialPath]);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("OK  validate");
+      expect(existsSync(workAbs)).toBe(false);
+      expect(
+        existsSync(path.join(WORK_DIR, "20990101000001.airpstamped.json"))
+      ).toBe(false);
+
+      const officialText = readFileSync(officialPath, "utf8");
+      expect(officialText.endsWith("\n")).toBe(true);
+      const official = JSON.parse(officialText) as {
+        meta: Record<string, string>;
+        blocks: Record<string, string>[];
+      };
+      expect(official.blocks[0]?.["@id"]).toMatch(ID_RE);
+      expect(Object.keys(official.blocks[0] ?? {})[0]).toBe("@id");
+      expect(official.meta.createdAt).toBeTruthy();
+      expect(official.meta.createdBy).toBeTruthy();
+      expect(official.meta.updatedAt).toBeTruthy();
+      expect(official.meta.updatedBy).toBeTruthy();
+      expect(official.meta.title).toBe("Work copy roundtrip");
+    },
+    FINISH_AIRP_TIMEOUT_MS
+  );
+
+  it(
+    "stamps and cleans up next to a work copy outside the default work dir",
+    () => {
+      const workDir = mkdtempSync(path.join(os.tmpdir(), "airp-work-finish-"));
+      createdTempDirs.push(workDir);
+      const workAbs = path.join(workDir, "20990101000004.airpwork.json");
+      createdWork.push(workAbs);
+      writeFileSync(workAbs, workCopyJson());
+
+      const officialDir = mkdtempSync(
+        path.join(os.tmpdir(), "airp-finish-custom-")
+      );
+      createdTempDirs.push(officialDir);
+      const officialPath = path.join(officialDir, "created.airp.json");
+      createdOfficial.push(officialPath);
+
+      const result = runSkillScript(FINISH_SCRIPT, [workAbs, officialPath]);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("OK  validate");
+      expect(existsSync(workAbs)).toBe(false);
+      expect(
+        existsSync(path.join(workDir, "20990101000004.airpstamped.json"))
+      ).toBe(false);
+      expect(existsSync(officialPath)).toBe(true);
+    },
+    FINISH_AIRP_TIMEOUT_MS
+  );
+
+  it(
+    "keeps original createdAt and createdBy on update",
+    () => {
+      mkdirSync(WORK_DIR, { recursive: true });
+      const workAbs = path.join(WORK_DIR, "20990101000002.airpwork.json");
+      createdWork.push(workAbs);
+      writeFileSync(workAbs, workCopyJson());
+
+      const officialDir = mkdtempSync(path.join(os.tmpdir(), "airp-update-"));
+      const officialPath = path.join(officialDir, "existing.airp.json");
+      createdOfficial.push(officialPath);
+      writeFileSync(
+        officialPath,
+        `${JSON.stringify(
+          {
+            schemaVersion: "1.1.0",
+            meta: {
+              title: "Old title",
+              kind: "generic",
+              createdAt: "2026-01-01T00:00:00.000Z",
+              createdBy: "Original Author <orig@example.com>",
+              updatedAt: "2026-01-02T00:00:00.000Z",
+              updatedBy: "Old Editor",
+            },
+            i18n: { locale: "zh-CN" },
+            blocks: [
+              {
+                "@id": "bbbbbbbbbb",
+                type: "paragraph",
+                text: "Old text.",
+              },
+            ],
+          },
+          null,
+          2
+        )}\n`
+      );
+
+      const result = runSkillScript(FINISH_SCRIPT, [workAbs, officialPath]);
+      expect(result.status).toBe(0);
+      const official = JSON.parse(readFileSync(officialPath, "utf8")) as {
+        meta: Record<string, string>;
+        blocks: Record<string, string>[];
+      };
+      expect(official.meta.createdAt).toBe("2026-01-01T00:00:00.000Z");
+      expect(official.meta.createdBy).toBe(
+        "Original Author <orig@example.com>"
+      );
+      expect(official.meta.updatedAt).not.toBe("2026-01-02T00:00:00.000Z");
+      expect(official.meta.title).toBe("Work copy roundtrip");
+      expect(official.blocks[0]?.["@id"]).not.toBe("bbbbbbbbbb");
+    },
+    FINISH_AIRP_TIMEOUT_MS
+  );
+
+  it(
+    "does not overwrite the official file when validation fails",
+    () => {
+      mkdirSync(WORK_DIR, { recursive: true });
+      const workAbs = path.join(WORK_DIR, "20990101000003.airpwork.json");
+      createdWork.push(workAbs);
+      writeFileSync(
+        workAbs,
+        `${JSON.stringify({
+          schemaVersion: "1.1.0",
+          meta: { title: "Broken", kind: "generic" },
+          i18n: { locale: "zh-CN" },
+          blocks: [{ type: "paragraph" }],
+        })}\n`
+      );
+
+      const officialDir = mkdtempSync(path.join(os.tmpdir(), "airp-fail-"));
+      const officialPath = path.join(officialDir, "keep.airp.json");
+      createdOfficial.push(officialPath);
+      const original = `${JSON.stringify(
+        {
+          schemaVersion: "1.1.0",
+          meta: {
+            title: "Keep me",
+            kind: "generic",
+            createdAt: "2026-01-01T00:00:00.000Z",
+            createdBy: "Keeper",
+          },
+          i18n: { locale: "zh-CN" },
+          blocks: [
+            {
+              "@id": "cccccccccc",
+              type: "paragraph",
+              text: "Stay.",
+            },
+          ],
+        },
+        null,
+        2
+      )}\n`;
+      writeFileSync(officialPath, original);
+
+      const result = runSkillScript(FINISH_SCRIPT, [workAbs, officialPath]);
+      expect(result.status).not.toBe(0);
+      expect(readFileSync(officialPath, "utf8")).toBe(original);
+      expect(existsSync(workAbs)).toBe(true);
+    },
+    FINISH_AIRP_TIMEOUT_MS
+  );
+});

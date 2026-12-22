@@ -1,8 +1,8 @@
 # 积木块撰写
 
-按内容形状选 **`type`**，再写对应**积木块**（`blocks` / 嵌套 `children`）。字段、枚举与嵌套以 `../schemas/document.schema.json` 为准；冲突时跟 schema。写块前先读 schema 里对应的 `*Block` def。
+按内容形状选 **`type`**，再写对应**积木块**（`blocks` / 嵌套 `children`）。字段、枚举与嵌套以 `../schemas/compact.schema.json` 为准；冲突时跟 schema。写块前按需查阅 schema 里对应的 `*Block` def，不通读整份说明书。
 
-v1.1.0 共有 **46** 个 `type`（见 **积木块目录**）。选最贴近的；禁止发明 `type`。用布局块排阅读顺序；短文档可保持扁平——不要硬套固定章节模板。常见顺序：开篇（`hero`? → `lead`）→ 正文（按需 `section`）→ 收尾（`appendix` / `agentNote`）。各 `type` 何时用见下方目录。工作流、`@id`、文档语言、路径与校验 → `../SKILL.md`。
+v1.1.0 共有 **46** 个 `type`（见 **积木块目录**）。选最贴近的；禁止发明 `type`。用布局块排阅读顺序；短文档可保持扁平——不要硬套固定章节模板。常见顺序：开篇（`hero`? → `lead`）→ 正文（按需 `section`）→ 收尾（`appendix` / `agentNote`）。各 `type` 何时用见下方目录。
 
 ---
 

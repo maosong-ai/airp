@@ -1,6 +1,6 @@
 # Mermaid 撰写（AIRP）
 
-`mermaid` 与 `architectureOverview.overview` 的源码必须是合法 Mermaid，读者才能看到图。`validate-airp.mjs` / `airp-validate` **不**解析 Mermaid——源码不合法仍可能打印 `OK  validate`；HTML 导出（`airp-render`）会在该图位置显示页内错误块。
+`mermaid` 与 `architectureOverview.overview` 的源码必须是合法 Mermaid，读者才能看到图。收尾脚本**不**解析 Mermaid——源码不合法仍可能打印 `OK  validate`；HTML 导出（`airp-render`）会在该图位置显示页内错误块。
 
 ## 官方参考
 

@@ -406,9 +406,15 @@ importers:
 
   packages/repo-guard:
     devDependencies:
+      '@airp/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       tsx:
         specifier: ^4.22.4
         version: 4.23.13
+      vitest:
+        specifier: 4.1.11
+        version: 4.1.11(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5)(jsdom@26.1.0)(vite@8.3.0(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13))
 
   packages/test-kit:
     devDependencies:
@@ -444,12 +450,6 @@ importers:
       '@airp/utils':
         specifier: workspace:*
         version: link:../utils
-      jsdom:
-        specifier: ^26.1.0
-        version: 26.1.0
-      mermaid:
-        specifier: 11.12.0
-        version: 11.12.0
       zod:
         specifier: 4.4.3
         version: 4.4.3
@@ -460,9 +460,6 @@ importers:
       '@airp/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
-      '@types/jsdom':
-        specifier: ^21.1.7
-        version: 21.1.7
       vitest:
         specifier: 4.1.11
         version: 4.1.11(@types/node@20.19.43)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5)(jsdom@26.1.0)(vite@8.3.0(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13))
@@ -2634,6 +2631,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globby@14.1.0:
     resolution: {integrity: sha512-0Ia46fDOaT7k4og1PDW4YbodWWr3scS2vAr2lTbsplOt2WkKp0vQbkI9wKis/T5LV/dqPjO3bpS/z6GTJB82LA==}

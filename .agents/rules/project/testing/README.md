@@ -22,6 +22,7 @@
 4. **行为优先断言**：测可观察结果与稳定契约，不钉 CSS class / 精确 HTML / SVG path（详见 [assertion-style](./rules/assertion-style.md)）。
 5. **机械门禁**：各 owner 包 `diagnostic-code-coverage.test.ts`、`schema-coverage.test.ts` 等；各包 `test/surface.json` 由 `check-testing-surface` 在根 `pnpm check` / `pnpm fix` 中校验。
 6. **同轮交付**：实现与测试在同一变更中完成；不得先合 src 再补测。
+7. **`@airp/repo-guard` 必测**：该包必须具备 `test` script、Unit 与 Package 测试，以及 `test/surface.json`。
 
 ## 交付前
 
@@ -32,6 +33,6 @@
 ## 维护
 
 - **禁止**在索引页复制 `rules/*` 长文；改规则只改 `rules/*`。
-- **禁止**在 `.agents` 文档中列举具体包名与 case 文件路径；可变事实只登记在 `test/surface.json`，用 `pnpm list-testing-surface` 查询。
+- **禁止**在 `.agents` 文档中列举 case 文件路径；可变事实只登记在 `test/surface.json`，用 `pnpm list-testing-surface` 查询。包名仅在本规范写明测试义务时出现。
 - 新增带 `test` script 的包须新增 `test/surface.json`（含 `tiers`；case-driven 时含 `cases`）。
 - pipeline / schema / load case 变更在 **owner 包** 与 `fixtures/airp/` 同步，不在 test-kit 集中维护 case 数据。

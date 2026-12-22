@@ -6,6 +6,10 @@
       "includes": ["**/test/fixtures/invalid/**", "**/fixtures/airp/documents/invalid/**"],
       "formatter": { "enabled": false },
       "linter": { "enabled": false }
+    },
+    {
+      "includes": [".agents/skills/project/airp/schemas/compact.schema.json"],
+      "formatter": { "enabled": false }
     }
   ]
 }

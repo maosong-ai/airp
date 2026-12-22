@@ -10,10 +10,14 @@
     "check-testing-surface": "tsx check-testing-surface.mjs",
     "check-runtime-entries": "tsx check-runtime-entries.mjs",
     "list-testing-surface": "tsx list-testing-surface.mjs",
+    "release-airp-skill": "node release-airp-skill.mjs",
+    "test": "vitest run",
     "check": "pnpm dlx ultracite@7.4.2 check",
     "fix": "pnpm dlx ultracite@7.4.2 fix"
   },
   "devDependencies": {
-    "tsx": "^4.22.4"
+    "@airp/typescript-config": "workspace:*",
+    "tsx": "^4.22.4",
+    "vitest": "4.1.11"
   }
 }
