@@ -6,7 +6,8 @@
  * Relative input paths resolve from the project root; absolute paths are used as-is.
  *
  * No official path: create mode. Mkdir the work dir and print a new
- * `YYYYMMDDHHmmss.airpwork.json` path. The work file is not written yet.
+ * `YYYYMMDDHHmmss.airpwork.json` path. The work file is not written yet;
+ * write it with write-airpwork.mjs.
  * One official `*.airp.json` path: update mode. Copy business fields into the
  * work file (strip `@id` and stamp meta fields), then print the path.
  *
@@ -88,7 +89,7 @@ function printUsage() {
       "absolute paths are used as-is.",
       "",
       "No official path: create mode. Mkdir the work dir. The work file is not",
-      "written yet; write business JSON to the printed path.",
+      "written yet; write business JSON with write-airpwork.mjs.",
       "One official *.airp.json path: update mode. Copy business fields into the",
       "work file, stripping @id and stamp meta fields.",
       "",
