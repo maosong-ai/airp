@@ -2,14 +2,15 @@
 name: airp
 description: >-
   skill 1.1.5 · schema 1.1.0 — 创建或更新恰好一份 AIRP `*.airp.json` 文档。
-  用户提到 /airp、AIRP、airp.json 时使用。
+  用户要求写或改 AIRP 文档、提到 /airp 或 airp.json，或其它 Skill 需要落盘时使用。
 license: MIT
-disable-model-invocation: true
 ---
 
 # /airp
 
 创建或更新恰好一份 `*.airp.json`（`schemaVersion`：`"1.1.0"`）。模型只读写工作副本。字段与枚举以 `schemas/compact.schema.json` 为准；按需查阅对应定义，不通读。本文件只覆盖工作流与硬规则。
+
+其它 Skill 调用本 Skill 时：调用方决定写什么、新建还是更新、正式路径落在哪；本 Skill 只做准备草稿、选积木块、校验和收尾。
 
 ## 契约
 
@@ -22,13 +23,13 @@ disable-model-invocation: true
 ## 工作流（按序检查）
 
 ```
-- [ ] 判定新建还是更新（用户点名已有 `*.airp.json` 或明确要求改某份 → 更新；否则新建）
+- [ ] 判定新建还是更新（用户或调用方点名已有 `*.airp.json` 或明确要求改某份 → 更新；否则新建）
 - [ ] 从 skill 根运行准备脚本；更新时传入正式文件路径（相对项目根或绝对路径）。工作目录未指定时用默认目录
 - [ ] 只改脚本打印的工作副本路径。内容尽量写成单行 JSON
 - [ ] 撰写或改写积木块（选 type）— references/block-authoring.md
 - [ ] 若含 mermaid / architectureOverview — references/mermaid-authoring.md
 - [ ] 新建：在正式目录下决定 `YYYYMMDD-<slug>.airp.json`（目录与日期戳见「路径与文件名」）
-- [ ] 更新：正式路径保持用户点名的原路径与文件名
+- [ ] 更新：正式路径保持用户或调用方点名的原路径与文件名
 - [ ] 运行收尾脚本，传入工作副本路径与正式文件路径
 - [ ] 成功：stdout 含 `OK  validate`。业务字段失败：按诊断改同一工作副本后再收尾
 ```
@@ -116,7 +117,7 @@ node scripts/create-datetime.mjs
 
 ## Anti-patterns（必须避免）
 
-- 新建时把输出目录里其它 `*.airp.json` 当模板（用户**明确**点名要跟随或更新的文档除外）
+- 新建时把输出目录里其它 `*.airp.json` 当模板（用户或调用方**明确**点名要跟随或更新的文档除外）
 - 丢下半成品工作副本，或在收尾失败后改正式文件
 - 发明 schema 里没有的 `type`
 

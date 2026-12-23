@@ -2,58 +2,58 @@
   "schemaVersion": "1.1.0",
   "meta": {
     "title": "把讨论写成方案，再按方案落地",
-    "subtitle": "草案：保留原想法，并给出说明书怎么分工、怎么互相调用",
+    "subtitle": "阶段 1 已落地：airp 可被其它 Skill 调用；A、B 与方案结构仍待设计",
     "kind": "plan-review",
     "tags": [
-      "草案",
-      "说明书",
+      "进行中",
+      "Skill",
       "方案文档"
     ],
     "sourceRefs": [
       {
-        "@id": "4xg9hy0b8x",
+        "@id": "99hs5wrd1h",
         "type": "path",
         "value": ".agents/skills/project/airp",
         "label": "airp 说明书目录"
       },
       {
-        "@id": "f4rsqllz4m",
+        "@id": "zut4jmlz20",
         "type": "path",
         "value": ".agents/skills/project/airp/SKILL.md",
         "label": "airp 说明书正文"
       },
       {
-        "@id": "5g35irpjds",
+        "@id": "6gf5ibkuru",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/grill-me",
         "label": "grill-me 说明书目录"
       },
       {
-        "@id": "ken6ropdmq",
+        "@id": "s86cbi5o9b",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/grill-me/SKILL.md",
         "label": "grill-me 说明书正文"
       },
       {
-        "@id": "m49lk4hgmy",
+        "@id": "tsubutisav",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/grilling",
         "label": "grilling 说明书目录"
       },
       {
-        "@id": "3yn1orh0mw",
+        "@id": "bc84cn8khv",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/grilling/SKILL.md",
         "label": "grilling 说明书正文"
       },
       {
-        "@id": "r9z0u52dek",
+        "@id": "1gep2ys1bh",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/code-review",
         "label": "code-review 说明书目录"
       },
       {
-        "@id": "n1r6e6vun4",
+        "@id": "k99pao3ps7",
         "type": "path",
         "value": "/Users/maosong/.agents/skills/code-review/SKILL.md",
         "label": "code-review 说明书正文"
@@ -61,7 +61,7 @@
     ],
     "createdAt": "2026-12-22T16:28:17.654Z",
     "createdBy": "毛松 <maosong-life@outlook.com>",
-    "updatedAt": "2026-12-22T16:53:11.748Z",
+    "updatedAt": "2026-12-23T02:25:15.068Z",
     "updatedBy": "毛松 <maosong-life@outlook.com>"
   },
   "i18n": {
@@ -69,43 +69,43 @@
   },
   "blocks": [
     {
-      "@id": "ue6q4ikqcu",
+      "@id": "tq9qa7k0xn",
       "type": "hero",
       "importance": "hero",
       "badges": [
         {
-          "@id": "nnbelb0pdp",
-          "label": "草案",
+          "@id": "073kq1xmyq",
+          "label": "进行中",
           "tone": "accent"
         },
         {
-          "@id": "53ebg12va9",
-          "label": "待确认",
-          "tone": "warning"
+          "@id": "esc0uku0j8",
+          "label": "阶段 1 完成",
+          "tone": "positive"
         }
       ],
       "metrics": [
         {
-          "@id": "upxc782bzq",
-          "title": "新增说明书",
+          "@id": "poqyanexkn",
+          "title": "新增 Skill",
           "value": 2,
           "unit": "份",
           "tone": "accent"
         },
         {
-          "@id": "dkne49zim0",
-          "title": "现有写文档说明书",
-          "value": "要小改",
-          "tone": "warning"
+          "@id": "w300347xio",
+          "title": "现有写文档 Skill",
+          "value": "已可调用",
+          "tone": "positive"
         },
         {
-          "@id": "jbzrsoinsy",
+          "@id": "44r05kwv45",
           "title": "方案文档",
           "value": "给人看",
           "tone": "positive"
         },
         {
-          "@id": "wabxna8k1g",
+          "@id": "c4muilznjj",
           "title": "落地节奏",
           "value": "一次一段",
           "tone": "neutral"
@@ -113,93 +113,93 @@
       ]
     },
     {
-      "@id": "hrrfirqoov",
+      "@id": "ktu2jejt0m",
       "type": "lead",
-      "text": "先把已经谈妥的软件方案写成一份完整、好读的文档；再让助手按文档一段一段做完。写文档的规则只留一份，新说明书去调用它，不要各抄一份。"
+      "text": "先把已经谈妥的软件方案写成一份完整、好读的文档；再让助手按文档一段一段做完。写文档的规则只留一份，新 Skill 去调用它，不要各抄一份。"
     },
     {
-      "@id": "pu2warlhaz",
+      "@id": "2zymaki5ez",
       "type": "paragraph",
-      "text": "这份是草案，用来对齐想法和设计，还没有改仓库。你原先的要求都保留了，只是把话说短、说直。后面的设计方案是在这些要求上补齐：三份说明书各管什么、现在卡在哪里、建议怎么改。"
+      "text": "阶段 1 已经改完仓库：`airp` 现在可以被其它 Skill 调用。你原先的要求都保留了。后面还没做完的是：两份新 Skill 怎么写、方案文档怎么排，以及其余待拍板的事。"
     },
     {
-      "@id": "rmvqf3hiwm",
+      "@id": "22rzgn9qff",
       "type": "glossary",
       "terms": [
         {
-          "@id": "9ecd6qdtlo",
+          "@id": "sx1mvjaezf",
           "term": "操作说明书",
           "definition": "写给助手看的步骤说明。助手按它做事。下文也会把它叫做 skill，意思相同。"
         },
         {
-          "@id": "y4q7aowqem",
+          "@id": "17dtnrgaq3",
           "term": "AIRP 文档",
           "definition": "一份给人阅读的方案或报告文件，扩展名是 `.airp.json`。阅读器打开后，人看到的是排好版的内容。"
         },
         {
-          "@id": "b6kiz8nc66",
+          "@id": "by053zvukw",
           "term": "调用",
           "definition": "一份说明书让助手转去按另一份说明书做事。自己不把对方的全文再抄一遍。"
         },
         {
-          "@id": "hdc1taggko",
+          "@id": "gcoh4zmwfj",
           "term": "阶段",
           "definition": "把一次大改动拆成的一段完整工作。这一段做完后，检查和测试都要通过，再停下来等人看。"
         },
         {
-          "@id": "b5letbqne9",
+          "@id": "ddq3erfa2y",
           "term": "阶段完成标记",
           "definition": "写在方案文档里的进度记号，用来标明哪一段已经做完、哪一段还没做。"
         },
         {
-          "@id": "87oi5s3ewq",
+          "@id": "2302s82vf5",
           "term": "先测后写",
           "definition": "先补一条会失败的测试，再写刚好能让它通过的实现。一次只推进这一小步。"
         },
         {
-          "@id": "9us0ti3cw8",
+          "@id": "lp0q7vh411",
           "term": "双轨校验",
           "definition": "做完一段后，分两路检查：一路看有没有按仓库写法来，一路看有没有按方案来。两路都过，并且问题修好，这一段才算完成。"
         },
         {
-          "@id": "5nd3x3gny7",
+          "@id": "0nwznc2od4",
           "term": "工作副本",
           "definition": "写 AIRP 文档时用的草稿。正式文件由收尾步骤生成，草稿本身不是交付物。"
         },
         {
-          "@id": "ewde6wlb8w",
+          "@id": "7w9cc1kvjh",
           "term": "参考来源",
           "definition": "方案里点名要去对照的原处。可以是网址、本地文件路径，或其它能找回原文的位置。文档里要写下这个位置，不能只写名称。"
         }
       ]
     },
     {
-      "@id": "32m1lqh10j",
+      "@id": "l0pltvsjnv",
       "type": "section",
       "title": "你要达成的事",
       "lead": "两份新说明书，一份负责写方案，一份负责按方案做。",
       "children": [
         {
-          "@id": "unsi3ey2hd",
+          "@id": "15ea4i4yn4",
           "type": "paragraph",
           "text": "人和助手把软件产品怎么做、或软件与智能助手相关文档怎么写谈清楚之后，需要一份不丢内容、人能看懂、还能指导后续动手的方案文档。方案往往很大，一次做完会把对话撑满，所以文档里要先拆好步骤。真正动手时，助手按步骤做，做完一段就停。"
         },
         {
-          "@id": "ya52o958fv",
+          "@id": "c3pilb259p",
           "type": "definitionList",
           "items": [
             {
-              "@id": "5b2cbtjxkf",
+              "@id": "dy13reuwtp",
               "term": "说明书 A",
               "definition": "把已经谈妥的方案总结成 AIRP 文档。材料可以来自当前对话、你给的其它文件、你指定的网址，以及其它你点名的来源。来源里提到的参考，要把具体位置一并写进文档。"
             },
             {
-              "@id": "ncnyl1nob9",
+              "@id": "wu6r8y6spo",
               "term": "说明书 B",
               "definition": "拿着你给出的方案文档，从第一段还没做完的步骤开始落地。实施时按文档里记下的参考来源去对照原处，不靠猜测。"
             },
             {
-              "@id": "65wrawmy9v",
+              "@id": "k34p64by3a",
               "term": "现有的 airp 说明书",
               "definition": "现在专门负责创建或更新恰好一份 AIRP 文档。A 和 B 在需要写文档、改文档时去调用它，不把它的原文复制进自己里面。"
             }
@@ -208,59 +208,59 @@
       ]
     },
     {
-      "@id": "zon9j637i3",
+      "@id": "1ldf4ni7b9",
       "type": "section",
       "title": "这次点名要参考的说明书",
       "lead": "下面四份都是你指定或由指定例子带出来的材料。名称和路径按原样写出，后面跟上它在这件事里干什么。",
       "children": [
         {
-          "@id": "boe5f37073",
+          "@id": "fag1cs3p0n",
           "type": "paragraph",
           "text": "说明书就是给助手看的步骤文件，英文常叫 skill。每份说明书通常有一个目录，目录里的 `SKILL.md` 是正文入口。"
         },
         {
-          "@id": "75xi26xfrm",
+          "@id": "0dnhyx1pr9",
           "type": "table",
           "caption": "参考说明书与路径",
           "columns": [
             {
-              "@id": "oo5m8324uz",
+              "@id": "ps0q3vxtfn",
               "key": "name",
               "label": "名称"
             },
             {
-              "@id": "7zrdisexic",
+              "@id": "hjqp0hpuo0",
               "key": "path",
               "label": "路径",
               "cellKind": "code"
             },
             {
-              "@id": "xm6m4zblg9",
+              "@id": "l45mylitlv",
               "key": "why",
               "label": "这次为什么看它"
             }
           ],
           "rows": [
             {
-              "@id": "loofscwxiu",
+              "@id": "hxcdv1lm8c",
               "name": "airp",
               "path": ".agents/skills/project/airp",
               "why": "现有写 AIRP 文档的说明书。A 和 B 要直接引用它，不要复制它的原文。"
             },
             {
-              "@id": "h5r81fmsa9",
+              "@id": "3e033tun1u",
               "name": "grill-me",
               "path": "/Users/maosong/.agents/skills/grill-me",
               "why": "你指定的对照例子。它自己几乎不写步骤，只转去调用另一份说明书。"
             },
             {
-              "@id": "xnyh6lguh5",
+              "@id": "isfexyq8u8",
               "name": "grilling",
               "path": "/Users/maosong/.agents/skills/grilling",
               "why": "grill-me 实际调用的那一份。用来看“入口转交、另一份真正干活”是怎么写成的。"
             },
             {
-              "@id": "bzbhoj2ung",
+              "@id": "whks3mpl2d",
               "name": "code-review",
               "path": "/Users/maosong/.agents/skills/code-review",
               "why": "B 做双轨校验时要学习的复查方法：一路看仓库写法，一路看方案是否做到。"
@@ -268,30 +268,30 @@
           ]
         },
         {
-          "@id": "doy1jjq6xc",
+          "@id": "ab3qqw6pbg",
           "type": "linkList",
           "title": "说明书正文入口",
           "links": [
             {
-              "@id": "a5ak69b55x",
+              "@id": "fvnqootnkx",
               "href": ".agents/skills/project/airp/SKILL.md",
               "label": "airp",
               "description": "路径：`.agents/skills/project/airp/SKILL.md`"
             },
             {
-              "@id": "q3tkf6u3fh",
+              "@id": "vzakig2s67",
               "href": "/Users/maosong/.agents/skills/grill-me/SKILL.md",
               "label": "grill-me",
               "description": "路径：`/Users/maosong/.agents/skills/grill-me/SKILL.md`"
             },
             {
-              "@id": "l2adnqmjme",
+              "@id": "dnpive7d7g",
               "href": "/Users/maosong/.agents/skills/grilling/SKILL.md",
               "label": "grilling",
               "description": "路径：`/Users/maosong/.agents/skills/grilling/SKILL.md`"
             },
             {
-              "@id": "sx75yvdx6g",
+              "@id": "3i2z7joyw4",
               "href": "/Users/maosong/.agents/skills/code-review/SKILL.md",
               "label": "code-review",
               "description": "路径：`/Users/maosong/.agents/skills/code-review/SKILL.md`"
@@ -299,26 +299,26 @@
           ]
         },
         {
-          "@id": "jh5kw0y9kj",
+          "@id": "xzam9yq4n3",
           "type": "paragraph",
           "text": "`grilling` 的路径是根据 `grill-me` 的转交关系补上的。你上次点名的是 `grill-me` 目录，并要求看它怎样引用 `grilling`。"
         }
       ]
     },
     {
-      "@id": "olo3dxu5zz",
+      "@id": "lenecqdiae",
       "type": "section",
       "title": "你的想法（保留原意）",
       "lead": "下面按你上次说的内容整理，条目没有删。",
       "children": [
         {
-          "@id": "255zq5wbbm",
+          "@id": "lkyfh8bw9o",
           "type": "heading",
           "level": 3,
           "text": "说明书 A：把方案写成文档"
         },
         {
-          "@id": "wmf7q1d6db",
+          "@id": "86hoymm77e",
           "type": "numberedList",
           "items": [
             "总结来源不限：对话上下文、你给的其它文件、你指定的网址，都可以。总结时内容不能有遗漏。",
@@ -334,13 +334,13 @@
           ]
         },
         {
-          "@id": "avrt649ddr",
+          "@id": "3s8chqzopw",
           "type": "heading",
           "level": 3,
           "text": "说明书 B：按方案文档落地"
         },
         {
-          "@id": "uykfoikwh7",
+          "@id": "8zgqmficcb",
           "type": "numberedList",
           "items": [
             "从第一段还没做完的阶段开始实施。",
@@ -354,13 +354,13 @@
           ]
         },
         {
-          "@id": "njlepem3i5",
+          "@id": "glyj6tzolt",
           "type": "heading",
           "level": 3,
           "text": "两份新说明书怎么对待现有写文档说明书"
         },
         {
-          "@id": "tdtirp1jzy",
+          "@id": "kmuyxd0n19",
           "type": "bulletList",
           "items": [
             "A 和 B 直接引用现有的 airp 说明书，目录是 `.agents/skills/project/airp`。不要把它的原文复制到自己里面。",
@@ -369,20 +369,20 @@
           ]
         },
         {
-          "@id": "8nc77yj2sa",
+          "@id": "gf4ms2kctw",
           "type": "callout",
           "variant": "info",
           "title": "哪些话不进方案文档",
           "body": "A 在总结方案时遵守的写法、拆步和用语规则，留在 A 自己的说明书里。方案文档只写方案本身：要做什么、改哪里、为什么改、分几步、每步怎么验收。参考来源的具体位置属于方案本身，必须写进文档；“必须记录参考来源”这条规矩本身不写进文档。"
         },
         {
-          "@id": "oa0dtwudmg",
+          "@id": "023m4m30rh",
           "type": "heading",
           "level": 3,
           "text": "下一步设计要点"
         },
         {
-          "@id": "s56bt1cgn0",
+          "@id": "rlclnnot3x",
           "type": "bulletList",
           "items": [
             "airp 说明书的改动很简单。",
@@ -395,62 +395,62 @@
       ]
     },
     {
-      "@id": "wqv4jlnv7z",
+      "@id": "9vl8napkl4",
       "type": "section",
-      "title": "现在卡在哪里",
-      "lead": "想法本身清楚。真正卡住的是：现有写文档说明书还不让别人来调用。",
+      "title": "现在进展到哪里",
+      "lead": "写文档 Skill 已经能被调用。还没做完的是另外两份 Skill，以及方案文档怎么排。",
       "children": [
         {
-          "@id": "6c6cgxcwh9",
+          "@id": "kelk46kt1i",
           "type": "paragraph",
-          "text": "你希望 A 和 B 像 grill-me 引用 grilling 那样，需要写文档时就去调用 airp。对照之后，结论是：airp 需要改，但只改“能不能被别的说明书叫起来”这一层。写文档的格式、脚本和积木块规则不用为这件事重写。"
+          "text": "你希望 A 和 B 像 grill-me 引用 grilling 那样，需要写文档时就去调用 airp。阶段 1 已经按这个结论改完：airp 可以别人来调用。写文档的格式、脚本和积木块规则没有为这件事重写。"
         },
         {
-          "@id": "y5xb9xz7na",
+          "@id": "6636jwm1rp",
           "type": "paragraph",
           "text": "`/Users/maosong/.agents/skills/grill-me` 能转交成功，是因为被调用的 `/Users/maosong/.agents/skills/grilling` 允许助手主动打开。grill-me 自己几乎不写步骤，只说去调用 grilling。grilling 才是完整流程。"
         },
         {
-          "@id": "3rqgf1bbi2",
+          "@id": "usnksolgc9",
           "type": "paragraph",
-          "text": "现在的 `.agents/skills/project/airp` 被设成：只有人亲手点名时才会打开，别的说明书叫不醒它。所以 A 或 B 就算写了“去调用 airp”，也走不成 grill-me 引用 grilling 的那种用法。"
+          "text": "现在的 `.agents/skills/project/airp` 已经去掉“只有人亲手点名才能打开”的限制。A 或 B 以后写了“去调用 airp”，可以走成 grill-me 引用 grilling 的那种用法。人仍然可以继续亲手使用原来的写文档入口。"
         },
         {
-          "@id": "4tjp79brfs",
+          "@id": "zkk42xnd58",
           "type": "table",
           "caption": "三种引用办法，现在各自能不能用",
           "columns": [
             {
-              "@id": "skbdno1gmk",
+              "@id": "kyc0twvidh",
               "key": "way",
               "label": "办法"
             },
             {
-              "@id": "wa03b7zs17",
+              "@id": "ltfupwmn51",
               "key": "now",
               "label": "现在"
             },
             {
-              "@id": "l2cpl48y9a",
+              "@id": "dq5t7ggmex",
               "key": "note",
               "label": "说明"
             }
           ],
           "rows": [
             {
-              "@id": "fbr9irxrx4",
+              "@id": "svnv8w4pje",
               "way": "像 grill-me 调用 grilling 那样，让 A 或 B 去调用 airp",
-              "now": "走不通",
-              "note": "airp 目前只接受人亲手点名，不接受其它说明书转交"
+              "now": "已打通",
+              "note": "airp 已允许其它 Skill 转交；A、B 还没写出来，转交还没实测"
             },
             {
-              "@id": "3bl9gsm31a",
+              "@id": "7f32cvp71y",
               "way": "把 airp 的原文复制进 A 和 B",
               "now": "能跑但不该用",
               "note": "同一套写文档规则会变成三份，以后改一处容易漏两处"
             },
             {
-              "@id": "108da1kygb",
+              "@id": "llp1xdjj52",
               "way": "让 A 或 B 自己去打开 airp 的文件照着做",
               "now": "勉强能绕过去",
               "note": "不是你要的转交方式，而且写文档的整套约束会一直留在 A 或 B 的对话里"
@@ -458,12 +458,12 @@
           ]
         },
         {
-          "@id": "bhyze1cvrl",
+          "@id": "0prcs0xgyv",
           "type": "paragraph",
-          "text": "另外，这个仓库要求说明书之间互相提到对方时，使用仓库登记过的名字，不要写一层层相对路径。A 和 B 如果放进这个仓库，调用语句也要遵守这一点。"
+          "text": "另外，这个仓库要求 Skill 之间互相提到对方时，使用仓库登记过的名字，不要写一层层相对路径。A 和 B 如果放进这个仓库，调用语句也要遵守这一点。"
         },
         {
-          "@id": "is41y1hz6y",
+          "@id": "suwsy8ymj9",
           "type": "callout",
           "variant": "warning",
           "title": "不要把 A 的章节规矩写进 airp",
@@ -472,19 +472,19 @@
       ]
     },
     {
-      "@id": "nc40thsb7v",
+      "@id": "55quyte9y2",
       "type": "section",
       "title": "设计方案",
       "lead": "三份说明书分工，airp 只做小改，A 和 B 各自保留你的规矩。",
       "children": [
         {
-          "@id": "loo1i0lr3d",
+          "@id": "0gzjmdw1ob",
           "type": "heading",
           "level": 3,
           "text": "总原则"
         },
         {
-          "@id": "wbbexxprfb",
+          "@id": "uqx91pcsl1",
           "type": "bulletList",
           "items": [
             "airp 继续只负责一件事：按现有步骤，创建或更新恰好一份校验通过的 AIRP 文档。",
@@ -496,7 +496,7 @@
           ]
         },
         {
-          "@id": "v8dp9l6s3u",
+          "@id": "utm7cpofm5",
           "type": "mermaid",
           "diagramKind": "flowchart",
           "title": "三份说明书怎么交接",
@@ -504,61 +504,61 @@
           "source": "flowchart TD\n  Human[\"人\"]\n  PlanA[\"说明书 A：写成方案文档\"]\n  BuildB[\"说明书 B：按方案落地\"]\n  WriteDoc[\"airp：写成或改好一份文档\"]\n  Human --> PlanA\n  Human --> BuildB\n  PlanA --> WriteDoc\n  BuildB --> WriteDoc"
         },
         {
-          "@id": "cocjxthecg",
+          "@id": "4kc2rsryq6",
           "type": "heading",
           "level": 3,
           "text": "建议先用的名字"
         },
         {
-          "@id": "x3bfnhffu1",
+          "@id": "pdcnedtqlc",
           "type": "paragraph",
           "text": "A 和 B 只是讨论时的代号。放进仓库后需要正式名字。下面是建议，你可以改。"
         },
         {
-          "@id": "t49390atz9",
+          "@id": "78kh8vnhh5",
           "type": "keyValueList",
           "items": [
             {
-              "@id": "1njbkqps0s",
+              "@id": "p9p2xr2n4r",
               "key": "说明书 A 的建议名",
               "value": "`airp-plan`：把谈妥的方案写成 AIRP 文档"
             },
             {
-              "@id": "64tqc04165",
+              "@id": "uhv296061w",
               "key": "说明书 B 的建议名",
               "value": "`airp-build`：按方案文档一段一段落地"
             },
             {
-              "@id": "tvc7rqwpfl",
+              "@id": "hlj31bqwc0",
               "key": "现有说明书",
               "value": "继续叫 `airp`，人和另外两份说明书都用这个名字找到它"
             }
           ]
         },
         {
-          "@id": "ouiq8ep4u9",
+          "@id": "lqfsum2cv2",
           "type": "heading",
           "level": 3,
-          "text": "airp 要改的，只有这几处"
+          "text": "airp 已经改过的，只有这几处"
         },
         {
-          "@id": "06poovguya",
+          "@id": "90hl4y5vcv",
           "type": "numberedList",
           "items": [
-            "去掉“只有人亲手点名才能打开”的限制，让 A、B 和人都可以找到它。人仍然可以继续亲手使用原来的写文档入口。",
-            "把开头那句简介改成给助手看的：什么时候该创建或更新一份 AIRP 文档，以及其它说明书需要落盘或改文档时也可以用。简介会一直占一点对话位置，所以要写短。",
-            "补一句被调用时的边界：调用方决定写什么；airp 只做准备草稿、选积木块、校验和收尾。A 要等你确认测试方案之后再调用。B 只在更新阶段完成标记时调用。",
-            "不必再拆一份空壳说明书。grill-me 和 grilling 之所以是两个名字，是因为入口名和干活名本来就不同。这里人和另外两份说明书找的都是同一个 airp，路径仍是 `.agents/skills/project/airp`。"
+            "已去掉“只有人亲手点名才能打开”的限制，让 A、B 和人都可以找到它。人仍然可以继续亲手使用原来的写文档入口。",
+            "已把开头那句简介改成给助手看的：什么时候该创建或更新一份 AIRP 文档，以及其它 Skill 需要落盘或改文档时也可以用。",
+            "已补一句被调用时的边界：调用方决定写什么；airp 只做准备草稿、选积木块、校验和收尾。A 要等你确认测试方案之后再调用。B 只在更新阶段完成标记时调用。这两条时机规矩仍写在 A、B 自己里面。",
+            "没有再拆一份空壳 Skill。人和另外两份 Skill 找的都是同一个 airp，路径仍是 `.agents/skills/project/airp`。"
           ]
         },
         {
-          "@id": "26776po1zy",
+          "@id": "cxgnbiu8u5",
           "type": "heading",
           "level": 3,
           "text": "airp 不要改的"
         },
         {
-          "@id": "fu9w16x4t4",
+          "@id": "hd5pzxgi52",
           "type": "bulletList",
           "items": [
             "不把 A 的总结规则、章节习惯、说人话要求、拆阶段原则写进去。",
@@ -568,53 +568,53 @@
           ]
         },
         {
-          "@id": "w52gphe5jr",
+          "@id": "p6iv8fwakg",
           "type": "heading",
           "level": 3,
           "text": "说明书 A 落地时怎么写"
         },
         {
-          "@id": "1o3r685z40",
+          "@id": "iev5w5u9iq",
           "type": "flowSteps",
           "steps": [
             {
-              "@id": "sa0rd4gkrg",
+              "@id": "i0tt2hxw90",
               "title": "收齐材料",
               "description": "从对话、你给的文件、你指定的网址和其它点名来源收集方案，先列清单，避免漏项。",
               "status": "pending"
             },
             {
-              "@id": "pxdrczydry",
+              "@id": "wm5hueo3yk",
               "title": "记下参考来源",
               "description": "来源内容里只要提到参考什么，就把具体位置写进方案文档。网址、本地文件路径都可以，其它能定位到原处的记号也可以。不要只留一个名称。",
               "status": "pending"
             },
             {
-              "@id": "x5ri91yhdg",
+              "@id": "wx82uop30y",
               "title": "按软件开发习惯排章节",
               "description": "按方案实际内容安排阅读顺序。涉及改文件时，写清目录树、改动原因，以及人做决定需要看到的其它事实。",
               "status": "pending"
             },
             {
-              "@id": "e4jq8vb1hk",
+              "@id": "9md53e2y5c",
               "title": "说人话",
               "description": "正文写给没有仓库背景的人看。必须出现的名词或符号，后面立刻解释。",
               "status": "pending"
             },
             {
-              "@id": "gx0ntkxqvu",
+              "@id": "7rduis5267",
               "title": "判断要不要拆阶段",
               "description": "小改动不拆。大改动按可连续落地的阶段拆开，并写进文档。需要改助手规范时，把这类改动单独放在阶段 0。",
               "status": "pending"
             },
             {
-              "@id": "tnm1rox3yk",
+              "@id": "xgaz0w87ut",
               "title": "写出每阶段测试方案并请你确认",
               "description": "你确认之前，不把文档当成可以开工的定稿。",
               "status": "pending"
             },
             {
-              "@id": "3p3vr1huk0",
+              "@id": "0pfxwvqemi",
               "title": "调用 airp 落盘",
               "description": "内容、章节和阶段都谈妥后，再让 airp 写成恰好一份 AIRP 文档。A 自己不复制 airp 的写盘步骤。",
               "status": "pending"
@@ -622,58 +622,58 @@
           ]
         },
         {
-          "@id": "b20a4n53lt",
+          "@id": "uhgcsyzoui",
           "type": "paragraph",
           "text": "A 写出来的方案文档里，建议固定留下一块阶段进度，方便 B 以后改标记。进度可以用阶段一览，也可以用带完成状态的清单。具体用哪一种，定稿时选一种并一直沿用。文档里还要留下参考来源清单：每条写清参考什么、具体位置在哪。"
         },
         {
-          "@id": "h14h851su0",
+          "@id": "7j4o89tg7v",
           "type": "heading",
           "level": 3,
           "text": "说明书 B 落地时怎么写"
         },
         {
-          "@id": "ue9jht6dqc",
+          "@id": "ncbxy8pmvh",
           "type": "flowSteps",
           "steps": [
             {
-              "@id": "q5trsonwjv",
+              "@id": "hm6h8yu3rh",
               "title": "找到第一段未完成阶段",
               "description": "打开你给的方案文档，从最早还没完成的阶段开始。已经完成的阶段不再重做。",
               "status": "pending"
             },
             {
-              "@id": "b0jetjo735",
+              "@id": "akx3zboflk",
               "title": "按文档里的参考来源对照原处",
               "description": "实施前打开方案里记下的网址、路径或其它定位信息。位置缺失时先补文档，再继续做，避免凭印象偏离原方案。",
               "status": "pending"
             },
             {
-              "@id": "ahg2jghbov",
+              "@id": "0atdcofumv",
               "title": "调查交给分身",
               "description": "查代码、查资料、对现状，都另开分身，主对话只收结论。",
               "status": "pending"
             },
             {
-              "@id": "d8cdjhysxv",
+              "@id": "w41l12yk9f",
               "title": "按先测后写推进本阶段",
               "description": "一次一个观察入口、一条测试、一段刚好够用的实现。测试和实现同一批交付。",
               "status": "pending"
             },
             {
-              "@id": "k87zhyj0lp",
+              "@id": "x35c05iw09",
               "title": "本阶段检查和测试通过",
               "description": "只做本阶段需要的格式整理、检查和测试。不提前做下一阶段才用得上的能力。",
               "status": "pending"
             },
             {
-              "@id": "xpbzfdmywm",
+              "@id": "7qk97vuvty",
               "title": "双轨校验并修问题",
               "description": "按 `/Users/maosong/.agents/skills/code-review` 的做法，一路对照仓库写法，一路对照本阶段方案。问题修完，本阶段才算做完。",
               "status": "pending"
             },
             {
-              "@id": "juvmt5oz26",
+              "@id": "ndl18etsbg",
               "title": "更新阶段完成标记后停下",
               "description": "调用 airp，只改文档里的进度标记。然后停下等你确认。除非你要求，否则不提交版本，也不开始下一阶段。",
               "status": "pending"
@@ -681,60 +681,60 @@
           ]
         },
         {
-          "@id": "uvxmwg1ojl",
+          "@id": "gvvqz6dv64",
           "type": "paragraph",
           "text": "全部阶段都完成后，如果仓库有全仓格式整理、检查和测试，再跑一遍。仍然不代为提交，除非你要求。"
         },
         {
-          "@id": "hjlf6xmi5q",
+          "@id": "hm906nsd77",
           "type": "heading",
           "level": 3,
           "text": "调用时各自说什么"
         },
         {
-          "@id": "1ytjmc45km",
+          "@id": "88bl95q442",
           "type": "paragraph",
           "text": "A 和 B 都由人亲手打开。它们自己的正文写你的规矩，写到需要动 AIRP 文档时，再用一句话转交。"
         },
         {
-          "@id": "iu5apf52k9",
+          "@id": "vl8jvhf1nr",
           "type": "code",
           "language": "markdown",
           "filename": "A 或 B 里建议出现的转交写法",
           "code": "写或更新方案文档时，去调用 airp。\n文档格式、脚本、校验和保存位置，都以 airp 那份说明书为准。\n不要把 airp 的原文复制到这里。\n这里只追加：文档写什么、章节怎么排、阶段完成怎么标记。"
         },
         {
-          "@id": "k8wmsu8qrc",
+          "@id": "4h4bkldn4p",
           "type": "heading",
           "level": 3,
           "text": "阶段完成标记怎么选"
         },
         {
-          "@id": "bfrpbffjb7",
+          "@id": "jshqgyhha0",
           "type": "paragraph",
           "text": "现有文档已经能表达“还没做、正在做、做完了”。建议方案文档用阶段一览展示每段进度；需要更细的验收项时，再配一份可勾选清单。B 每做完一段，只更新这些标记，不重写整份方案。"
         },
         {
-          "@id": "yexm955l42",
+          "@id": "hta9vlugtx",
           "type": "decision",
           "title": "airp 要不要改",
-          "status": "proposed",
+          "status": "accepted",
           "context": "A 和 B 要直接调用 airp，而不是复制它的原文。",
           "options": [
             {
-              "@id": "0x7f8rrvbz",
+              "@id": "76org2j5w1",
               "label": "只改调用方式和简介",
               "pros": "改动小，airp 仍是唯一的写文档流程，A 和 B 可以按 grill-me 调用 grilling 的方式来用。",
               "cons": "简介会一直占一点对话位置；助手也可能在人没点名时看到 airp。"
             },
             {
-              "@id": "5wnp1xabv8",
+              "@id": "nji0mjsilu",
               "label": "不改 airp，让 A 和 B 自己去读它的文件",
               "pros": "airp 继续只有人亲手点名才打开。",
               "cons": "不是你要的转交方式，主对话更容易被写文档细节撑满。"
             },
             {
-              "@id": "dafzr29pp4",
+              "@id": "hj4k5gusg8",
               "label": "把 airp 原文复制进 A 和 B",
               "pros": "不改现有 airp。",
               "cons": "规则变成三份，以后难保持一致。"
@@ -744,20 +744,20 @@
           "rationale": "这是能满足“直接引用、不要复制”，又最接近 grill-me 引用 grilling 的做法。"
         },
         {
-          "@id": "9r3x9jm0qy",
+          "@id": "qw3ld6lqns",
           "type": "decision",
           "title": "要不要再拆一个只能人手打开的空壳入口",
-          "status": "proposed",
+          "status": "accepted",
           "context": "grill-me 和 grilling 有两个名字：一个给人点，一个给别人调用。",
           "options": [
             {
-              "@id": "gg77kjzeu4",
+              "@id": "4xl9lhjld1",
               "label": "不拆，继续只用 airp 这一个名字",
               "pros": "人和 A、B 找的是同一份说明书，少记一个名字。",
               "cons": "打开调用之后，助手更容易在对话里发现 airp。"
             },
             {
-              "@id": "nx1jpesrgc",
+              "@id": "vjzrj0mn1v",
               "label": "另做一个只给人点的空壳入口",
               "pros": "更像grill-me / grilling，人手入口和可调用流程分开。",
               "cons": "多一份说明书，而你已经习惯用现在的名字写文档。"
@@ -769,59 +769,59 @@
       ]
     },
     {
-      "@id": "zqqc5yi11w",
+      "@id": "4gm1aa7ctj",
       "type": "section",
       "title": "建议改哪些位置",
-      "lead": "下面是设计落地时预计会动到的地方。真正改之前，还要按阶段再核对一遍。",
+      "lead": "阶段 1 已经改完 airp。下面其余位置还没动。新增名字仍以最终确认为准。",
       "children": [
         {
-          "@id": "22g5oewn9u",
+          "@id": "afu2xam960",
           "type": "fileTree",
-          "caption": "预计改动。新增名字以最终确认为准。",
+          "caption": "改动位置。airp 已改；新增名字以最终确认为准。",
           "root": {
-            "@id": "ij5wic1d05",
+            "@id": "ymokh5ww3h",
             "name": "仓库根目录",
             "children": [
               {
-                "@id": "xijinap7zz",
+                "@id": "f0xyyoty2b",
                 "name": ".agents",
                 "children": [
                   {
-                    "@id": "4a2w4lgupo",
+                    "@id": "weisudwo1x",
                     "name": "registry.yaml",
                     "change": "modified",
                     "annotation": "登记两份新说明书"
                   },
                   {
-                    "@id": "pdmot2l07v",
+                    "@id": "zh2prk2n3k",
                     "name": "skills",
                     "children": [
                       {
-                        "@id": "bmfxvt1685",
+                        "@id": "xzt41qvr34",
                         "name": "project",
                         "children": [
                           {
-                            "@id": "q5exy99ga3",
+                            "@id": "zfv4upzigb",
                             "name": "airp",
                             "change": "modified",
-                            "annotation": "只改能否被调用、简介和被调用时的边界",
+                            "annotation": "已改：可被调用、简介和被调用时的边界",
                             "children": [
                               {
-                                "@id": "x7xw8lsi4x",
+                                "@id": "rm92u5i2cl",
                                 "name": "SKILL.md",
                                 "change": "modified",
-                                "annotation": "写文档步骤本身保持原样"
+                                "annotation": "写文档步骤本身保持原样；阶段 1 已改完"
                               }
                             ]
                           },
                           {
-                            "@id": "uefb4sxw3l",
+                            "@id": "t4moyhsetz",
                             "name": "airp-plan",
                             "change": "added",
                             "annotation": "说明书 A，总结方案并调用 airp 落盘"
                           },
                           {
-                            "@id": "dab82vvggw",
+                            "@id": "k8iew88l6v",
                             "name": "airp-build",
                             "change": "added",
                             "annotation": "说明书 B，按文档分段落地并回写进度"
@@ -836,42 +836,42 @@
           }
         },
         {
-          "@id": "6tpxucfmfq",
+          "@id": "fqqvnpekkv",
           "type": "bulletList",
           "items": [
-            "改 airp：让它能被 A 和 B 调用，并写清被调用时谁决定内容、谁负责落盘。",
+            "airp 已改：它能被 A 和 B 调用，并写清了被调用时谁决定内容、谁负责落盘。",
             "新增 A：收材料、记下参考来源的具体位置、排章节、说人话、拆阶段、请你确认测试方案，然后调用 airp。",
             "新增 B：按未完成阶段实施，先按文档里的参考来源对照原处，再先测后写，双轨校验，回写进度，然后停下。",
             "如果这两份新说明书放进本仓库，还要在登记册里写上它们的位置。这是新增文件后的例行登记，不是先改助手规范，因此不必单列阶段 0。"
           ]
         },
         {
-          "@id": "cm6nixl0kc",
+          "@id": "rox5yza3he",
           "type": "paragraph",
           "text": "这次不改阅读器，不改文档格式版本，也不改现有演示文档。个人文件夹里如果还留着一份旧的 airp 说明书，和本仓库这份不是同一版；A 和 B 应以本仓库这份为准。"
         }
       ]
     },
     {
-      "@id": "fiywezjqun",
+      "@id": "ax918vxey3",
       "type": "section",
       "title": "建议怎么分段落地",
-      "lead": "这是把本草案做成实物时的拆法。每一段的测试方案需要你确认后才能开工。",
+      "lead": "阶段 1 已实施。后面每一段的测试方案仍需要你确认后才能开工。",
       "children": [
         {
-          "@id": "jieyuyi2lq",
+          "@id": "3vtq7t1gfi",
           "type": "paragraph",
-          "text": "整件事可以拆，但不要拆碎。先让 airp 能被调用，再写 A，最后写 B。后一段依赖前一段已经可用。阶段之间不留“先复制一份、以后再改成调用”的过渡写法。"
+          "text": "整件事可以拆，但不要拆碎。阶段 1 已让 airp 能被调用。接下来写 A，最后写 B。后一段依赖前一段已经可用。阶段之间不留“先复制一份、以后再改成调用”的过渡写法。"
         },
         {
-          "@id": "ktqz0v4hrx",
+          "@id": "lvwshezt4p",
           "type": "roadmap",
           "phases": [
             {
-              "@id": "dqvnr40bu1",
+              "@id": "vefr8bci3k",
               "title": "阶段 1：让 airp 能被调用",
-              "timeframe": "先做",
-              "status": "pending",
+              "timeframe": "已完成",
+              "status": "done",
               "goals": [
                 "去掉仅人手打开的限制",
                 "把简介改成助手也能判断何时使用",
@@ -880,7 +880,7 @@
               ]
             },
             {
-              "@id": "7btq0pt2rb",
+              "@id": "fnqbxzpxj6",
               "title": "阶段 2：新增说明书 A",
               "timeframe": "其次",
               "status": "pending",
@@ -893,7 +893,7 @@
               ]
             },
             {
-              "@id": "ui4fmlxsfh",
+              "@id": "d1jdzzo3kc",
               "title": "阶段 3：新增说明书 B",
               "timeframe": "再次",
               "status": "pending",
@@ -906,7 +906,7 @@
               ]
             },
             {
-              "@id": "j6fqkfsniw",
+              "@id": "ckor5r5m37",
               "title": "收尾：全仓检查",
               "timeframe": "三段都完成后",
               "status": "pending",
@@ -918,112 +918,115 @@
           ]
         },
         {
-          "@id": "3foqf55etg",
+          "@id": "vbulosy3wd",
           "type": "heading",
           "level": 3,
           "text": "各阶段建议的测试方案"
         },
         {
-          "@id": "2gvfz5z9lt",
+          "@id": "8mwsp8t245",
           "type": "paragraph",
-          "text": "下面是草案里的测试方案，还不是你已经确认的版本。请直接改、删或补。"
+          "text": "下面仍是建议的测试方案。阶段 1 里已经核对过的条目勾上了；其余条目还不是你已经确认的版本。请直接改、删或补。"
         },
         {
-          "@id": "mu31jdaas9",
+          "@id": "u3p9l63qpr",
           "type": "checklist",
           "items": [
             {
-              "@id": "svn9lh179n",
+              "@id": "th4ruool94",
               "label": "阶段 1：人亲手要求写一份文档时，airp 仍能新建或更新恰好一份正式文档",
-              "checked": false,
-              "status": "pending"
+              "checked": true,
+              "status": "done",
+              "note": "这次按 `/airp` 更新本方案文档，说明人仍可亲手改文档。"
             },
             {
-              "@id": "xjsoesxznd",
-              "label": "阶段 1：另一份说明书要求写文档时，助手能转到 airp，而不是自己另写一套保存步骤",
+              "@id": "pgia6ltxmd",
+              "label": "阶段 1：另一份 Skill 要求写文档时，助手能转到 airp，而不是自己另写一套保存步骤",
               "checked": false,
-              "status": "pending"
+              "status": "pending",
+              "note": "airp 已允许被其它 Skill 调用；A、B 尚未新增，转交还没实测。"
             },
             {
-              "@id": "23qrabu59d",
+              "@id": "ltptzmqb8r",
               "label": "阶段 1：写文档失败时，正式文件保持原样",
               "checked": false,
-              "status": "pending"
+              "status": "pending",
+              "note": "阶段 1 改 Skill 时没有专门再测这条失败路径。"
             },
             {
-              "@id": "lv7bhsxkhp",
+              "@id": "7q0wfl6mqk",
               "label": "阶段 2：A 能从对话、附件和指定网址收齐要点，总结里没有明显漏项",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "ffrklezmzp",
+              "@id": "wisf8zkmzt",
               "label": "阶段 2：来源里提到的参考都写进了文档，并且带有网址、路径或其它可定位信息，而不只是一个名称",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "jjwpxu31zw",
+              "@id": "zitkicirwn",
               "label": "阶段 2：产出文档说人话；必须出现的名词后面有解释",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "8h46iq69aa",
+              "@id": "hdl14mspu0",
               "label": "阶段 2：涉及改文件时，文档里有目录树和修改原因",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "tp5it4dpea",
+              "@id": "sy6uapkdpa",
               "label": "阶段 2：大方案写有阶段和每段测试方案；小方案不强行拆段",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "x49q07w6xp",
+              "@id": "e3v4wxqt7j",
               "label": "阶段 2：A 的写法规则没有被写进产出文档",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "tk488v3opm",
+              "@id": "k051uezlt9",
               "label": "阶段 2：你确认测试方案之前，A 不把文档当成可开工定稿",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "t41kbi4h4r",
+              "@id": "lucobmcdy4",
               "label": "阶段 3：B 从第一段未完成阶段开始，一次只做一段，做完就停",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "mhjyxzwrgo",
+              "@id": "n5r510oqn7",
               "label": "阶段 3：B 实施时按文档里记下的参考来源打开原处；位置缺失时先补文档，不凭印象继续",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "20lusm0s8d",
+              "@id": "c200bnuvd9",
               "label": "阶段 3：本阶段按先测后写推进，测试和实现一起交付",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "1yqiaun7cy",
+              "@id": "ismcnytd7k",
               "label": "阶段 3：测试通过后做双轨校验，问题修完才更新完成标记",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "6c2faxmycc",
+              "@id": "jpc9l08tj2",
               "label": "阶段 3：阶段完成后不自动做版本提交",
               "checked": false,
               "status": "pending"
             },
             {
-              "@id": "vheqgljw7t",
+              "@id": "9x9x3zumff",
               "label": "收尾：全部阶段结束后，按仓库现有命令再跑一遍全仓检查和测试",
               "checked": false,
               "status": "pending"
@@ -1031,45 +1034,45 @@
           ]
         },
         {
-          "@id": "d9v12y5bqm",
+          "@id": "2xqkewfxlr",
           "type": "callout",
           "variant": "warning",
-          "title": "测试方案确认之前不开工",
-          "body": "按你给 A 定的规矩，每阶段测试方案都要你点头。这份草案把建议方案列出来，就是为了先请你确认。"
+          "title": "后面阶段的测试方案确认之前不开工",
+          "body": "按你给 A 定的规矩，每阶段测试方案都要你点头。阶段 1 已经落地。阶段 2、阶段 3 和收尾的建议方案仍列在上面，等你确认。"
         }
       ]
     },
     {
-      "@id": "uwdg1pmgif",
+      "@id": "nyow5k8dz8",
       "type": "section",
       "title": "下一步要设计的要点",
-      "lead": "airp 说明书本身改动很简单。接下来要设计的，是另外两份说明书怎么做，以及方案文档怎么排。",
+      "lead": "airp 的小改已经做完。接下来要设计的，是另外两份 Skill 怎么做，以及方案文档怎么排。",
       "children": [
         {
-          "@id": "agp9izhxhw",
+          "@id": "zorpn68r11",
           "type": "paragraph",
           "text": "下面只记下这次补充的想法，还没有展开成具体设计。话术做了缩短，原意保留。"
         },
         {
-          "@id": "2wbw97w5nb",
+          "@id": "14q19b4qe5",
           "type": "callout",
           "variant": "info",
-          "title": "airp 的改动很简单",
-          "body": "现有 airp 说明书只需要做很小的改动。真正还没设计完的，是后面三方面。"
+          "title": "airp 的改动已经做完",
+          "body": "现有 airp Skill 的小改已经落地。真正还没设计完的，是后面三方面。"
         },
         {
-          "@id": "e1uqgeyaba",
+          "@id": "1uj4no6yos",
           "type": "heading",
           "level": 3,
           "text": "三方面分别是什么"
         },
         {
-          "@id": "74uzvnw4tc",
+          "@id": "sbplwiyrla",
           "type": "paragraph",
           "text": "你这次说下一步设计要点分三方面，并点明了其中这些内容。"
         },
         {
-          "@id": "b4cty1ilun",
+          "@id": "qm5jm71s2q",
           "type": "numberedList",
           "items": [
             "`airp-plan` 和 `airp-build` 各自具体怎么实施，流程细则是什么。`airp-plan` 负责把方案写成文档，`airp-build` 负责按文档落地。",
@@ -1077,13 +1080,13 @@
           ]
         },
         {
-          "@id": "sv2mq0xx9f",
+          "@id": "o7zn5dsxig",
           "type": "heading",
           "level": 3,
           "text": "文档布局要达到的效果"
         },
         {
-          "@id": "p3z33cz129",
+          "@id": "yzgpali7e7",
           "type": "bulletList",
           "items": [
             "按场景选用积木块或组合，而不是每次自由乱排。",
@@ -1093,7 +1096,7 @@
           ]
         },
         {
-          "@id": "ecg4hq2hkg",
+          "@id": "j1yxq42c7b",
           "type": "callout",
           "variant": "warning",
           "title": "这一段还不是设计方案",
@@ -1102,70 +1105,64 @@
       ]
     },
     {
-      "@id": "86rsly782d",
+      "@id": "r3h2zb0tx9",
       "type": "section",
       "title": "还需要你拍板的事",
       "children": [
         {
-          "@id": "7s38eivbcd",
+          "@id": "8abqlkgpyv",
           "type": "openQuestion",
           "blocking": true,
           "question": "下一步设计要点你说分三方面，目前点明的是 `airp-plan` / `airp-build` 的流程细则，以及按场景推荐积木块布局。第三方面具体指什么？"
         },
         {
-          "@id": "n6s49uuheg",
+          "@id": "1p5cg9yyfp",
           "type": "openQuestion",
           "blocking": true,
           "question": "两份新说明书的正式名字，是否就用 `airp-plan` 和 `airp-build`？"
         },
         {
-          "@id": "ngm8456wii",
+          "@id": "t6pf5j24oc",
           "type": "openQuestion",
           "blocking": true,
           "question": "这两份新说明书是放进本仓库，还是放进你个人的说明书目录？"
         },
         {
-          "@id": "ziixzylpib",
-          "type": "openQuestion",
-          "blocking": true,
-          "question": "是否同意：airp 改为可被调用，并且不再另做一个人手空壳入口？"
-        },
-        {
-          "@id": "ec1xe27tng",
+          "@id": "8itzrxan6l",
           "type": "openQuestion",
           "blocking": true,
           "question": "阶段完成标记，是用阶段一览、可勾选清单，还是两种一起用？"
         },
         {
-          "@id": "bmfxj0n274",
+          "@id": "w83fl6e1hg",
           "type": "openQuestion",
           "blocking": false,
           "question": "上面各阶段的测试方案，有没有要增删的条目？"
         },
         {
-          "@id": "wy0rv4ojcn",
+          "@id": "cleo8av6mm",
           "type": "assumption",
           "statement": "A 和 B 都以本仓库里现在这份 airp 说明书为准，不以个人目录里较旧的那份为准。",
           "validated": false
         },
         {
-          "@id": "g4uiujikg0",
+          "@id": "fxzxf3ijep",
           "type": "assumption",
           "statement": "这次新增说明书时，只做登记册例行更新，不修改仓库里给助手看的规范正文，因此不加阶段 0。",
           "validated": false
         },
         {
-          "@id": "9grjjb71qf",
+          "@id": "96jtpgxc12",
           "type": "risk",
           "title": "打开调用后，助手可能更常主动去写文档",
           "severity": "medium",
           "likelihood": "possible",
-          "status": "open",
-          "description": "airp 一旦允许被发现，对话里出现写文档相关字样时，助手可能比现在更主动。",
-          "mitigation": "简介写短、写准，只在确实要创建或更新一份 AIRP 文档时使用。"
+          "status": "mitigated",
+          "description": "airp 已经允许被发现。对话里出现写文档相关字样时，助手可能比以前更主动。",
+          "mitigation": "简介已写短、写准：只在确实要创建或更新一份 AIRP 文档，或其它 Skill 需要落盘时使用。"
         },
         {
-          "@id": "9w7qr26adm",
+          "@id": "iptj9krmeq",
           "type": "risk",
           "title": "方案文档如果漏了阶段进度，B 无法判断从哪一段继续",
           "severity": "high",
@@ -1175,7 +1172,7 @@
           "mitigation": "A 落盘时必须写入统一的阶段进度；B 每完成一段只更新这些标记。"
         },
         {
-          "@id": "t0xod90qy3",
+          "@id": "5ihhpuy7cv",
           "type": "risk",
           "title": "方案只写了参考名称，没写具体位置",
           "severity": "high",
@@ -1185,21 +1182,21 @@
           "mitigation": "A 总结时把每条参考的具体位置写进文档。B 发现位置缺失时先停下来补齐。"
         },
         {
-          "@id": "7vmfi4hg24",
+          "@id": "hw085jece0",
           "type": "constraint",
           "scope": "本草案到落地全过程",
           "nonNegotiable": true,
           "rule": "A 和 B 引用 airp，不复制 airp 的原文。"
         },
         {
-          "@id": "cmil2ahrxv",
+          "@id": "6gfp3r7vyc",
           "type": "constraint",
           "scope": "说明书 B",
           "nonNegotiable": true,
           "rule": "一次只实施一个阶段；阶段完成后停下等你确认；不代为提交版本，除非你明确要求。"
         },
         {
-          "@id": "s2e4tlxosv",
+          "@id": "n22g865hlc",
           "type": "constraint",
           "scope": "说明书 A 写出的方案文档",
           "nonNegotiable": true,
@@ -1208,17 +1205,17 @@
       ]
     },
     {
-      "@id": "zjul9gjht3",
+      "@id": "5f19kqunoz",
       "type": "appendix",
       "title": "对照：你上次点名要保留的要求",
       "children": [
         {
-          "@id": "951ugh75p1",
+          "@id": "zm0u1ynfug",
           "type": "paragraph",
           "text": "附录只方便核对有没有漏。正文已经按同一批要求写过一遍。"
         },
         {
-          "@id": "i8mqmy9g4u",
+          "@id": "dduy8wncde",
           "type": "bulletList",
           "items": [
             "A 可从对话、文件、网址等任意来源总结，内容不能遗漏。",
