@@ -204,6 +204,11 @@
               {
                 "name": "emit-handlers.ts",
                 "annotation": { "en": "handlers", "zh-CN": "处理器" }
+              },
+              {
+                "name": "emit-block.ts",
+                "change": "modified",
+                "annotation": { "en": "block emit", "zh-CN": "块输出" }
               }
             ]
           }

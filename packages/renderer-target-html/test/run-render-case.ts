@@ -208,6 +208,43 @@ function assertAgentNoteChrome(caseId: string, body: string): void {
   }
 }
 
+function assertFileTreeAnnotationThenBadge(caseId: string, body: string): void {
+  const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
+  const tree = dom.window.document.querySelector(
+    '[data-block-type="fileTree"] [data-file-tree]'
+  );
+  const nodes = tree ? [...tree.querySelectorAll("[data-file-tree-node]")] : [];
+  const changed = nodes.find((node) => {
+    const change = node.getAttribute("data-change");
+    return typeof change === "string" && change !== "unchanged";
+  });
+  const annotation = changed?.querySelector("[data-file-tree-annotation]");
+  const badge = changed?.querySelector("[data-status]");
+  const annotationText = annotation?.textContent?.trim() ?? "";
+  const trailing = annotation?.parentElement;
+  const trailingItems = trailing ? [...trailing.children] : [];
+  const annotationIndex = annotation ? trailingItems.indexOf(annotation) : -1;
+  const badgeIndex = badge ? trailingItems.indexOf(badge) : -1;
+  const orderOk = annotationIndex >= 0 && badgeIndex > annotationIndex;
+  const unchangedKeepsNote = nodes.some((node) => {
+    return (
+      node.getAttribute("data-change") === "unchanged" &&
+      Boolean(node.querySelector("[data-file-tree-annotation]"))
+    );
+  });
+  dom.window.close();
+  if (!(changed && annotation && badge && annotationText && orderOk)) {
+    throw new Error(
+      `${caseId}: expected fileTree change node to show annotation then badge`
+    );
+  }
+  if (!unchangedKeepsNote) {
+    throw new Error(
+      `${caseId}: expected unchanged fileTree node to keep annotation`
+    );
+  }
+}
+
 function assertAppendixTitleOnly(caseId: string, body: string): void {
   const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
   const header = dom.window.document.querySelector("[data-appendix-header]");
@@ -270,6 +307,9 @@ function assertOkBody(
   }
   if (expect.hasAppendixTitleOnly) {
     assertAppendixTitleOnly(caseId, body);
+  }
+  if (expect.hasFileTreeAnnotationThenBadge) {
+    assertFileTreeAnnotationThenBadge(caseId, body);
   }
 }
 

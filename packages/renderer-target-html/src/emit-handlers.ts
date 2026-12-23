@@ -595,7 +595,6 @@ const emitSection: EmitHandler = (block, ctx, levelOffset) => {
   const leadHtml = block.lead
     ? `<p class="mt-2 text-sm sm:text-base leading-relaxed" data-lead="true" style="color: var(--text-secondary)">${formatRichHtml(ctx, block.lead)}</p>`
     : "";
-
   const titlePad = sectionLevel <= 1 ? "pb-3" : "pb-2";
   const header = `<div data-section-header="true"><div class="flex items-center gap-2 border-b ${titlePad}" data-section-underline="true" style="border-color: var(--border-color)">${titleHtml}</div>${leadHtml}</div>`;
 
@@ -1184,12 +1183,19 @@ function emitFileTreeNodeRow(
   const icon = renderIcon(isDir ? "folders" : "file-text", {
     className: "w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]",
   });
-  let trailing = "";
-  if (change !== "unchanged") {
-    trailing = fileChangeBadge(change);
-  } else if (node.annotation) {
-    trailing = `<span class="text-[11px]" style="color: var(--text-muted)" data-file-tree-annotation="true">${formatPlain(ctx, node.annotation)}</span>`;
+  const trailingParts: string[] = [];
+  if (node.annotation) {
+    trailingParts.push(
+      `<span class="text-[11px]" style="color: var(--text-muted)" data-file-tree-annotation="true">${formatPlain(ctx, node.annotation)}</span>`
+    );
   }
+  if (change !== "unchanged") {
+    trailingParts.push(fileChangeBadge(change));
+  }
+  const trailing =
+    trailingParts.length > 0
+      ? `<span class="flex items-center gap-2 shrink-0">${trailingParts.join("")}</span>`
+      : "";
   const row = `<div class="flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/40 py-0.5 px-1 rounded ${indent}" data-file-tree-node="true" data-change="${attr(change)}"><span class="flex items-center gap-2 ${nameClass}"${fileTreeNameStyle(deleted, isDir)}>${icon}<span data-file-tree-name="true">${escapeHtml(nameText)}</span></span>${trailing}</div>`;
   const nested =
     kids && kids.length > 0 ? emitFileTreeRows(kids, ctx, depth + 1) : "";

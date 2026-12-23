@@ -71,7 +71,7 @@ Notion 式右侧浮动大纲：默认隐喻短横列；桌面悬停展开，触�
 | `callout` / `blockquote` / 列表 | 根即带 utility 的可视框（callout 不套多余 aside；variant 仅 `data-variant`） |
 | `collection` | 按 `variant`：`metric` 度量卡；`chip` 徽标行；`panel` 嵌套块；`compact`/`card`/`stat` 各形态表面卡；卡片按手机 1 列、平板 2 列、宽屏 3 列渐进；`metric` value 与 `hero` metrics 共用 tone/status 色彩与 value 行 helper |
 | `keyValueList` | 按 `layout`：`inline` / `stacked` 均为 flex 换行，**每行最多 3 项且等宽均分**（`flex-1` + ~1/3 basis）；`auto` 少条目紧凑行 / 多条目回落 stacked |
-| `fileTree` | 圆角边框 mono 卡：chrome（folders 图标 + caption/根名）+ 缩进行（目录/文件图标、`change` 徽标或 annotation） |
+| `fileTree` | 圆角边框 mono 卡：chrome（folders 图标 + caption/根名）+ 缩进行（目录/文件图标；右侧 annotation 在前、`change` 徽标在后，二者可同时出现） |
 | `fileChangeList` | 四列表格：路径 / 变更徽标 / 说明 / 尺寸差量 |
 | `apiInventory` | 圆角分隔列表行：方法色标 + path + summary + status 徽标 |
 | `linkList` | 圆角分隔外链行：天蓝标签 + `external-link` 图标 + 次要描述 |

@@ -153,6 +153,8 @@ export const renderCases: HtmlRenderCase[] = [
         "Rigid",
         "Scope: html-target",
         "Evidence",
+        "handlers",
+        "block emit",
       ],
       notContains: [
         "Hidden agent note.",
@@ -174,6 +176,7 @@ export const renderCases: HtmlRenderCase[] = [
       hasInteractiveTabs: true,
       hasAgentNoteChrome: true,
       hasAppendixTitleOnly: true,
+      hasFileTreeAnnotationThenBadge: true,
     },
   },
   {
