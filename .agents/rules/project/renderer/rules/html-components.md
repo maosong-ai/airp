@@ -38,9 +38,9 @@
 
 | `level` | 根 class / 标题 |
 |---------|-----------------|
-| 1 | 首个：`space-y-8 pt-4`；其后：`space-y-8 pt-6 border-t`。标题区 `border-b pb-3` → `h2`（`text-2xl sm:text-3xl font-bold`）+ 可选 lead |
-| 2–3 | `space-y-6 pl-0 border-transparent`；标题行 `flex` → `h3`（L2：`text-xl sm:text-2xl`；L3：`text-lg sm:text-xl`） |
-| 4 | `p-3.5 rounded-lg border border-dashed` + subtle 面；`h5`（`text-sm font-semibold`） |
+| 1 | 首个：`space-y-8 pt-4`；其后：`space-y-8 pt-6 border-t`。标题行 `border-b pb-3` → `h2`（`text-2xl sm:text-3xl font-bold`）；可选 lead 在下划线下方。标题行 `data-section-underline="true"` |
+| 2–3 | `space-y-6 pl-0 border-transparent`；标题行 `flex border-b pb-2` → `h3`（L2：`text-xl sm:text-2xl`；L3：`text-lg sm:text-xl`）。可选 lead 在下划线下方。标题行 `data-section-underline="true"` |
+| 4 | `p-3.5 rounded-lg border border-dashed` + subtle 面；标题行 `flex border-b pb-2` → `h5`（`text-sm font-semibold`）。可选 lead 在下划线下方。标题行 `data-section-underline="true"` |
 
 `section.level` 驱动大纲深度；文档唯一 `h1` 仅在文档头。标题全文输出（不拆序数 span）。须有锚点 `id`。
 

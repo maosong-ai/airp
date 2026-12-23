@@ -89,6 +89,33 @@ function assertSectionAnchors(caseId: string, body: string): void {
   }
 }
 
+function assertSectionUnderline(caseId: string, body: string): void {
+  const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
+  const sections = [
+    ...dom.window.document.querySelectorAll('[data-block-type="section"]'),
+  ];
+  const missing = sections.filter((section) => {
+    if (section.getAttribute("data-section-underline") === "true") {
+      return true;
+    }
+    const header = section.querySelector(":scope > [data-section-header]");
+    const underline = header?.querySelector(
+      ":scope > [data-section-underline='true']"
+    );
+    const title = underline?.querySelector("h2, h3, h4, h5, h6");
+    return !(header && underline && title);
+  });
+  dom.window.close();
+  if (sections.length === 0) {
+    throw new Error(`${caseId}: expected section blocks`);
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `${caseId}: expected every section title to draw an underline`
+    );
+  }
+}
+
 function assertPageToc(caseId: string, body: string): void {
   const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
   const doc = dom.window.document;
@@ -225,6 +252,9 @@ function assertOkBody(
   }
   if (expect.hasSectionAnchors) {
     assertSectionAnchors(caseId, body);
+  }
+  if (expect.hasSectionUnderline) {
+    assertSectionUnderline(caseId, body);
   }
   if (expect.hasPageToc) {
     assertPageToc(caseId, body);

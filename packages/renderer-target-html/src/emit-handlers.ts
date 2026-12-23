@@ -596,14 +596,8 @@ const emitSection: EmitHandler = (block, ctx, levelOffset) => {
     ? `<p class="mt-2 text-sm sm:text-base leading-relaxed" data-lead="true" style="color: var(--text-secondary)">${formatRichHtml(ctx, block.lead)}</p>`
     : "";
 
-  let header: string;
-  if (sectionLevel <= 1) {
-    header = `<div class="border-b pb-3" data-section-header="true" style="border-color: var(--border-color)"><div class="flex items-center gap-2">${titleHtml}</div>${leadHtml}</div>`;
-  } else if (sectionLevel >= 4) {
-    header = `<div class="flex items-center gap-2 mb-1" data-section-header="true">${titleHtml}</div>${leadHtml}`;
-  } else {
-    header = `<div class="flex items-center gap-2" data-section-header="true">${titleHtml}</div>${leadHtml}`;
-  }
+  const titlePad = sectionLevel <= 1 ? "pb-3" : "pb-2";
+  const header = `<div data-section-header="true"><div class="flex items-center gap-2 border-b ${titlePad}" data-section-underline="true" style="border-color: var(--border-color)">${titleHtml}</div>${leadHtml}</div>`;
 
   const children = emitChildren(
     asBlocks(block.children),

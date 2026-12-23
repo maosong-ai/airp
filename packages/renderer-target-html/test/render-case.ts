@@ -17,6 +17,8 @@ export interface HtmlRenderCase {
         hasExtraHeadPre?: boolean;
         /** Assert section blocks carry anchor ids. */
         hasSectionAnchors?: boolean;
+        /** Assert every section title has an underline beneath it. */
+        hasSectionUnderline?: boolean;
         /** Assert floating page TOC lists every section 1:1. */
         hasPageToc?: boolean;
         /** Assert hero metric values retain their semantic tones. */

@@ -99,6 +99,7 @@ export const renderCases: HtmlRenderCase[] = [
       notContains: ['id="cite-', "hello-world", "section-1"],
       hasSectionAnchors: true,
       hasPageToc: true,
+      hasSectionUnderline: true,
     },
   },
   {
@@ -168,6 +169,7 @@ export const renderCases: HtmlRenderCase[] = [
       ],
       hasSvgViewer: true,
       hasSectionAnchors: true,
+      hasSectionUnderline: true,
       hasHeroMetricTones: true,
       hasInteractiveTabs: true,
       hasAgentNoteChrome: true,
@@ -195,6 +197,7 @@ export const renderCases: HtmlRenderCase[] = [
       ],
       hasSectionAnchors: true,
       hasPageToc: true,
+      hasSectionUnderline: true,
     },
   },
   {
