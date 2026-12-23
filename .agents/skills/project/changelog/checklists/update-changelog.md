@@ -30,7 +30,7 @@ depends_on:
 - [ ] 目标节为 `[Unreleased]` 或 `## [x.y.z] - YYYY-MM-DD`（与用户意图一致）
 - [ ] 若目标为 `[Unreleased]`：已按基线 → 最终态 **整节重建**（未在旧草稿上追加）
 - [ ] 若本次为发版：新版本节已写入；空的 `## [Unreleased]` 标题已保留（无分类子节）
-- [ ] 若本次为发版且用户已确认版本号：已运行 `pnpm bump-product-version <x.y.z>`，未手改各 `package.json` / `/airp` `SKILL.md` 版本号
+- [ ] 若本次为发版且用户已确认版本号：已运行 `pnpm bump-product-version <x.y.z>`，未手改各 `package.json` / `/airp`、`/airp-plan` `SKILL.md` 版本号
 - [ ] 分类顺序为 Added → Changed → Deprecated → Removed → Fixed → Security；空节已省略
 - [ ] 未改写已发布历史版本节
 - [ ] 若存在 compare footer，已按需更新

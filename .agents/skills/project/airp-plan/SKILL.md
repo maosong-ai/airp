@@ -1,6 +1,6 @@
 ---
 name: airp-plan
-description: 根据当前聊天中的讨论，或用户指定的资料，创建或更新恰好一份给人看的 AIRP 方案文档。一次只处理这一份。
+description: skill 1.1.5 · schema 1.1.0 — 根据当前聊天中的讨论，或用户指定的资料，创建或更新恰好一份给人看的 AIRP 方案文档。一次只处理这一份。
 disable-model-invocation: true
 ---
 

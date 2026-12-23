@@ -28,12 +28,14 @@ function writeRel(root: string, relativePath: string, contents: string): void {
 
 function createFixtureRoot(options?: {
   skillVersion?: string;
+  planSkillVersion?: string;
   schemaVersion?: string;
   packageVersion?: string;
 }): string {
   const root = mkdtempSync(path.join(tmpdir(), "airp-product-version-"));
   const packageVersion = options?.packageVersion ?? "1.1.5";
   const skillVersion = options?.skillVersion ?? packageVersion;
+  const planSkillVersion = options?.planSkillVersion ?? packageVersion;
   const schemaVersion = options?.schemaVersion ?? "1.1.0";
 
   writeRel(
@@ -60,6 +62,11 @@ function createFixtureRoot(options?: {
     root,
     ".agents/skills/project/airp/SKILL.md",
     `---\ndescription: >-\n  skill ${skillVersion} · schema ${schemaVersion} — demo\n---\n`
+  );
+  writeRel(
+    root,
+    ".agents/skills/project/airp-plan/SKILL.md",
+    `---\ndescription: skill ${planSkillVersion} · schema ${schemaVersion} — demo\n---\n`
   );
   writeRel(
     root,
@@ -99,8 +106,18 @@ describe("product version lockstep", () => {
     ]);
   });
 
+  it("reports a drifted /airp-plan skill version", () => {
+    const root = createFixtureRoot({ planSkillVersion: "1.2.0" });
+    expect(collectProductVersionCheckErrors(root)).toEqual([
+      ".agents/skills/project/airp-plan/SKILL.md: skill 1.2.0 != 1.1.5",
+    ]);
+  });
+
   it("bumps package, chrome, and skill versions together", () => {
-    const root = createFixtureRoot({ skillVersion: "1.2.0" });
+    const root = createFixtureRoot({
+      planSkillVersion: "1.2.0",
+      skillVersion: "1.2.0",
+    });
     bumpProductVersion("1.1.6", root);
 
     expect(readRootProductVersion(root)).toBe("1.1.6");
@@ -108,6 +125,12 @@ describe("product version lockstep", () => {
     expect(
       readFileSync(
         path.join(root, ".agents/skills/project/airp/SKILL.md"),
+        "utf8"
+      )
+    ).toContain("skill 1.1.6 · schema 1.1.0");
+    expect(
+      readFileSync(
+        path.join(root, ".agents/skills/project/airp-plan/SKILL.md"),
         "utf8"
       )
     ).toContain("skill 1.1.6 · schema 1.1.0");

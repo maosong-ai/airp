@@ -23,7 +23,7 @@ metadata:
 - [ ] ③ 读 [./rules/granularity.md](./rules/granularity.md)：筛不可见项，按净效果合并并归类
 - [ ] ④ 对照 [./references/entry-examples.md](./references/entry-examples.md) 写成 English 用户口吻条目
 - [ ] ⑤ 编辑根 `CHANGELOG.md`；勾选 [./checklists/update-changelog.md](./checklists/update-changelog.md)
-- [ ] ⑥ 若本次定版且用户已确认 `x.y.z`：运行 `pnpm bump-product-version <x.y.z>`（同步 workspace 包、阅读器壳与 `/airp` `SKILL.md` 的 skill 版本；不改 schema 版本）
+- [ ] ⑥ 若本次定版且用户已确认 `x.y.z`：运行 `pnpm bump-product-version <x.y.z>`（同步 workspace 包、阅读器壳与 `/airp`、`/airp-plan` `SKILL.md` 的 skill 版本；不改 schema 版本）
 - [ ] ⑦ 交用户审阅；**除非用户明确要求**，不 commit / tag / push / 创建 GitHub Release
 
 ## Anti-patterns（必须避免）

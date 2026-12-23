@@ -24,7 +24,10 @@ const SCHEMA_VERSION_CONST_RE =
 
 const PRODUCT_CHROME_REL =
   "packages/renderer-target-html/src/shared/product-chrome.ts";
-const SKILL_MD_REL = ".agents/skills/project/airp/SKILL.md";
+const SKILL_MD_RELS = [
+  ".agents/skills/project/airp/SKILL.md",
+  ".agents/skills/project/airp-plan/SKILL.md",
+];
 
 /**
  * @param {string} root
@@ -155,41 +158,75 @@ function collectChromeVersionErrors(root, expected, errors) {
 
 /**
  * @param {string} root
- * @param {string} expected
  * @param {string[]} errors
+ * @returns {string | undefined}
  */
-function collectSkillVersionErrors(root, expected, errors) {
-  const skillPath = abs(root, SKILL_MD_REL);
-  if (!existsSync(skillPath)) {
-    errors.push(`missing ${SKILL_MD_REL}`);
-    return;
-  }
-  const skillText = readFileSync(skillPath, "utf8");
-  const skillMatch = SKILL_DESCRIPTION_RE.exec(skillText);
-  if (!skillMatch) {
-    errors.push(
-      `${SKILL_MD_REL}: description must contain "skill x.y.z · schema a.b.c"`
-    );
-    return;
-  }
-  if (skillMatch[2] !== expected) {
-    errors.push(`${SKILL_MD_REL}: skill ${skillMatch[2]} != ${expected}`);
-  }
-
+function readExpectedSchemaVersion(root, errors) {
   const schemaPath = protocolSchemaPathForRoot(root);
   if (!existsSync(schemaPath)) {
     errors.push(`missing protocol schema: ${schemaPath}`);
-    return;
+    return undefined;
   }
   const schemaVersion = readProtocolSchemaVersion(
     readFileSync(schemaPath, "utf8")
   );
   if (schemaVersion === undefined) {
     errors.push("protocol schema is missing schemaVersion const");
+    return undefined;
+  }
+  return schemaVersion;
+}
+
+/**
+ * @param {string} root
+ * @param {string} skillRel
+ * @param {string} expected
+ * @param {string | undefined} schemaVersion
+ * @param {string[]} errors
+ */
+function collectOneSkillVersionErrors(
+  root,
+  skillRel,
+  expected,
+  schemaVersion,
+  errors
+) {
+  const skillPath = abs(root, skillRel);
+  if (!existsSync(skillPath)) {
+    errors.push(`missing ${skillRel}`);
     return;
   }
-  if (skillMatch[4] !== schemaVersion) {
-    errors.push(`${SKILL_MD_REL}: schema ${skillMatch[4]} != ${schemaVersion}`);
+  const skillText = readFileSync(skillPath, "utf8");
+  const skillMatch = SKILL_DESCRIPTION_RE.exec(skillText);
+  if (!skillMatch) {
+    errors.push(
+      `${skillRel}: description must contain "skill x.y.z · schema a.b.c"`
+    );
+    return;
+  }
+  if (skillMatch[2] !== expected) {
+    errors.push(`${skillRel}: skill ${skillMatch[2]} != ${expected}`);
+  }
+  if (schemaVersion !== undefined && skillMatch[4] !== schemaVersion) {
+    errors.push(`${skillRel}: schema ${skillMatch[4]} != ${schemaVersion}`);
+  }
+}
+
+/**
+ * @param {string} root
+ * @param {string} expected
+ * @param {string[]} errors
+ */
+function collectSkillVersionErrors(root, expected, errors) {
+  const schemaVersion = readExpectedSchemaVersion(root, errors);
+  for (const skillRel of SKILL_MD_RELS) {
+    collectOneSkillVersionErrors(
+      root,
+      skillRel,
+      expected,
+      schemaVersion,
+      errors
+    );
   }
 }
 
@@ -256,11 +293,25 @@ export function bumpProductVersion(nextVersion, root = ROOT) {
     chromeText.replace(PRODUCT_CHROME_RE, `$1${nextVersion}$3`)
   );
 
-  const skillPath = abs(root, SKILL_MD_REL);
+  for (const skillRel of SKILL_MD_RELS) {
+    writeSkillProductVersion(root, skillRel, nextVersion);
+  }
+}
+
+/**
+ * @param {string} root
+ * @param {string} skillRel
+ * @param {string} nextVersion
+ */
+function writeSkillProductVersion(root, skillRel, nextVersion) {
+  const skillPath = abs(root, skillRel);
+  if (!existsSync(skillPath)) {
+    throw new Error(`missing ${skillRel}`);
+  }
   const skillText = readFileSync(skillPath, "utf8");
   if (!SKILL_DESCRIPTION_RE.test(skillText)) {
     throw new Error(
-      `${SKILL_MD_REL}: description must contain "skill x.y.z · schema a.b.c"`
+      `${skillRel}: description must contain "skill x.y.z · schema a.b.c"`
     );
   }
   SKILL_DESCRIPTION_RE.lastIndex = 0;
