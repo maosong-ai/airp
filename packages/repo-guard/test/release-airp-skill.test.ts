@@ -19,9 +19,11 @@ const RELEASE_SCRIPT = path.join(
 );
 
 describe("toCompactSchema", () => {
-  it("drops handles, stamp fields, AtId, and $id", () => {
+  it("drops handles, stamp fields, schemaVersion, AtId, and $id", () => {
     const protocol = JSON.parse(readFileSync(PROTOCOL_SCHEMA_PATH, "utf8")) as {
       $id?: string;
+      required: string[];
+      properties: Record<string, unknown>;
       $defs: {
         AtId?: unknown;
         DocumentMeta: {
@@ -35,6 +37,8 @@ describe("toCompactSchema", () => {
 
     expect(compact.$id).toBeUndefined();
     expect(compact.$defs.AtId).toBeUndefined();
+    expect(compact.required).toEqual(["meta", "i18n", "blocks"]);
+    expect(compact.properties.schemaVersion).toBeUndefined();
     expect(compact.$defs.DocumentMeta.required).toEqual(["title", "kind"]);
     expect(compact.$defs.DocumentMeta.properties.createdAt).toBeUndefined();
     expect(compact.$defs.DocumentMeta.properties.updatedAt).toBeUndefined();
@@ -42,6 +46,7 @@ describe("toCompactSchema", () => {
     expect(compact.$defs.DocumentMeta.properties.updatedBy).toBeUndefined();
     expect(compactText.includes('"$id"')).toBe(false);
     expect(compactText.includes('"@id"')).toBe(false);
+    expect(compactText.includes('"schemaVersion"')).toBe(false);
   });
 });
 

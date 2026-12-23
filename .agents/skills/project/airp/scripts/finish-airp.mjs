@@ -9,7 +9,8 @@
  * On success: official file is written, work copy and stamped temp are removed,
  * and validator stdout includes `OK  validate`.
  * On validation failure: the official file is left unchanged and the work copy is kept.
- * Stamp fields (`@id`, createdAt / createdBy / updatedAt / updatedBy) are script-owned.
+ * Stamp fields (`schemaVersion`, `@id`, createdAt / createdBy / updatedAt / updatedBy)
+ * are script-owned. An existing official file must use this skill's Schema Version.
  *
  * Usage:
  *   node scripts/finish-airp.mjs <airpwork.json> <path/to/file.airp.json>
@@ -37,6 +38,10 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import {
+  assertDocumentSchemaVersion,
+  readSkillSchemaVersion,
+} from "./skill-schema-version.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -52,7 +57,7 @@ const META_TIMESTAMP_RE =
 const WORK_STAMP_FORMAT = "YYYYMMDDHHmmss";
 const JSON_POSITION_RE = /position\s+(\d+)/i;
 const STAMP_PATH_RE =
-  /\/@id\b|\/meta\/(?:createdAt|createdBy|updatedAt|updatedBy)\b/;
+  /\/schemaVersion\b|\/@id\b|\/meta\/(?:createdAt|createdBy|updatedAt|updatedBy)\b/;
 const ID_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
 const ID_LENGTH = 10;
 const PARSE_SNIPPET_RADIUS = 40;
@@ -91,8 +96,12 @@ function printUsage() {
       "written; the work copy and the stamped temp next to it are removed.",
       "On validation failure, the official file is left unchanged and the work copy is kept.",
       "",
-      "Stamp fields (@id, createdAt, createdBy, updatedAt, updatedBy) are script-owned.",
-      "Do not hand-write them on the work copy. Failures in those fields are script defects.",
+      "Stamp fields (schemaVersion, @id, createdAt, createdBy, updatedAt, updatedBy)",
+      "are script-owned. Do not hand-write them on the work copy. Failures in those",
+      "fields are script defects.",
+      "",
+      "If the official file already exists, it must use this skill's Schema Version.",
+      "A mismatch exits 1 and leaves the official file unchanged.",
       "",
       "Options:",
       "  -h, --help      Print this help on stderr and exit 0.",
@@ -387,6 +396,7 @@ function stampValue(value, schema, root, used) {
  * @param {Record<string, unknown>} document
  */
 function stripStampFields(document) {
+  delete document.schemaVersion;
   if (!isRecord(document.meta)) {
     return;
   }
@@ -398,13 +408,25 @@ function stripStampFields(document) {
 
 /**
  * @param {string} officialAbs
+ * @param {string} officialArg
+ * @param {string} skillSchemaVersion
  * @returns {{ createdAt: string; createdBy: string } | null}
  */
-function readCreatedStamp(officialAbs) {
+function readCreatedStamp(officialAbs, officialArg, skillSchemaVersion) {
   if (!existsSync(officialAbs)) {
     return null;
   }
   const parsed = parseJson(readFileSync(officialAbs, "utf8"), officialAbs);
+  try {
+    assertDocumentSchemaVersion(
+      parsed,
+      skillSchemaVersion,
+      `official file ${officialArg}`
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    fail(message);
+  }
   if (!(isRecord(parsed) && isRecord(parsed.meta))) {
     fail("official file is missing meta");
   }
@@ -490,6 +512,14 @@ if (!isRecord(workParsed)) {
   fail("work copy must be a JSON object");
 }
 
+let skillSchemaVersion;
+try {
+  skillSchemaVersion = readSkillSchemaVersion(SKILL_ROOT);
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  fail(message);
+}
+
 const protocolSchema = parseJson(
   readFileSync(PROTOCOL_SCHEMA_PATH, "utf8"),
   PROTOCOL_SCHEMA_PATH
@@ -499,7 +529,8 @@ if (!isRecord(protocolSchema)) {
 }
 
 stripStampFields(workParsed);
-const stamped = stampValue(workParsed, protocolSchema, protocolSchema, new Set());
+const document = { schemaVersion: skillSchemaVersion, ...workParsed };
+const stamped = stampValue(document, protocolSchema, protocolSchema, new Set());
 if (!isRecord(stamped)) {
   fail("stamped document must be a JSON object");
 }
@@ -512,7 +543,7 @@ if (!META_TIMESTAMP_RE.test(now)) {
   fail(`invalid meta timestamp: ${now}`);
 }
 const author = resolveAuthor();
-const created = readCreatedStamp(officialAbs);
+const created = readCreatedStamp(officialAbs, officialArg, skillSchemaVersion);
 stamped.meta.createdAt = created?.createdAt ?? now;
 stamped.meta.createdBy = created?.createdBy ?? author;
 stamped.meta.updatedAt = now;

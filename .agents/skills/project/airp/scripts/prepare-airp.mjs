@@ -8,8 +8,9 @@
  * No official path: create mode. Mkdir the work dir and print a new
  * `YYYYMMDDHHmmss.airpwork.json` path. The work file is not written yet;
  * write it with write-airpwork.mjs.
- * One official `*.airp.json` path: update mode. Copy business fields into the
- * work file (strip `@id` and stamp meta fields), then print the path.
+ * One official `*.airp.json` path: update mode. The official document must
+ * use this skill's Schema Version. Copy business fields into the work file
+ * (strip `schemaVersion`, `@id`, and stamp meta fields), then print the path.
  *
  * Usage:
  *   node scripts/prepare-airp.mjs [--work-dir <dir>] [path/to/file.airp.json]
@@ -33,6 +34,10 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import {
+  assertDocumentSchemaVersion,
+  readSkillSchemaVersion,
+} from "./skill-schema-version.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -90,8 +95,10 @@ function printUsage() {
       "",
       "No official path: create mode. Mkdir the work dir. The work file is not",
       "written yet; write business JSON with write-airpwork.mjs.",
-      "One official *.airp.json path: update mode. Copy business fields into the",
-      "work file, stripping @id and stamp meta fields.",
+      "One official *.airp.json path: update mode. The official document must",
+      "use this skill's Schema Version. Copy business fields into the work file,",
+      "stripping schemaVersion, @id, and stamp meta fields. A mismatched Schema",
+      "Version exits 1 and does not write a work copy.",
       "",
       "Options:",
       `  --work-dir DIR  Work directory (default ${DEFAULT_WORK_DIR}).`,
@@ -179,6 +186,7 @@ function toWorkCopy(document) {
   if (!isRecord(copy)) {
     fail("official document must be a JSON object");
   }
+  delete copy.schemaVersion;
   if (isRecord(copy.meta)) {
     delete copy.meta.createdAt;
     delete copy.meta.createdBy;
@@ -244,6 +252,18 @@ if (officialArg) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     fail(`failed to parse official file: ${message}`);
+  }
+  let skillSchemaVersion;
+  try {
+    skillSchemaVersion = readSkillSchemaVersion(SKILL_ROOT);
+    assertDocumentSchemaVersion(
+      parsed,
+      skillSchemaVersion,
+      `official file ${officialArg}`
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    fail(message);
   }
   writeFileSync(workAbs, `${JSON.stringify(toWorkCopy(parsed))}\n`);
 }

@@ -101,6 +101,12 @@ export function toCompactSchema(schema) {
   }
   const clone = omitKeys(parsed, ["$id"]);
   stripAtId(clone);
+  if (isRecord(clone.properties)) {
+    clone.properties = omitKeys(clone.properties, ["schemaVersion"]);
+  }
+  if (Array.isArray(clone.required)) {
+    clone.required = clone.required.filter((key) => key !== "schemaVersion");
+  }
   if (isRecord(clone.$defs)) {
     clone.$defs = omitKeys(clone.$defs, ["AtId"]);
     const meta = clone.$defs.DocumentMeta;

@@ -17,7 +17,7 @@
  *
  * Examples:
  *   node scripts/write-airpwork.mjs .tmp/airp/20261222190506.airpwork.json <<'AIRPWORK'
- *   {"schemaVersion":"1.1.0"}
+ *   {"meta":{"title":"Demo","kind":"generic"},"i18n":{"locale":"zh-CN"},"blocks":[]}
  *   AIRPWORK
  *
  * For the full argument table and rules, run with --help.
@@ -75,7 +75,7 @@ function printUsage() {
       "",
       "Examples:",
       "  node scripts/write-airpwork.mjs .tmp/airp/20261222190506.airpwork.json <<'AIRPWORK'",
-      '  {"schemaVersion":"1.1.0","meta":{"title":"Demo","kind":"generic"},"i18n":{"locale":"zh-CN"},"blocks":[]}',
+      '  {"meta":{"title":"Demo","kind":"generic"},"i18n":{"locale":"zh-CN"},"blocks":[]}',
       "  AIRPWORK",
       "",
     ].join("\n")

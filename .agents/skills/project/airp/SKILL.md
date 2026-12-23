@@ -8,7 +8,7 @@ license: MIT
 
 # /airp
 
-创建或更新恰好一份 `*.airp.json`（`schemaVersion`：`"1.1.0"`）。需要查看工作副本时，直接打开准备脚本打印的路径。写入工作副本只用命令行。字段与枚举以 `schemas/compact.schema.json` 为准；按需查阅对应定义，不通读。本文件只覆盖工作流与硬规则。
+创建或更新恰好一份 `*.airp.json`（`schemaVersion`：`"1.1.0"`）。本 Skill 只写这一版。字段与枚举以 `schemas/compact.schema.json` 为准；按需查阅对应定义，不通读。本文件只覆盖工作流与硬规则。
 
 其它 Skill 调用本 Skill 时：调用方决定写什么、新建还是更新、正式路径落在哪；本 Skill 只做准备草稿、选积木块、校验和收尾。
 
@@ -17,7 +17,7 @@ license: MIT
 | | |
 |---|---|
 | **做** | 先跑准备脚本；直接打开它打印的工作副本；用 `write-airpwork.mjs` 写入同一路径；再跑收尾脚本。正式交付物是恰好一份校验通过的 `*.airp.json` |
-| **不做** | 改工作区其它文件；读正式 `*.airp.json`；手写时间与署名；用文件编辑工具写工作副本 |
+| **不做** | 改工作区其它文件；读正式 `*.airp.json`；手写 `schemaVersion`、时间与署名；用文件编辑工具写工作副本 |
 | **输出** | 除工作副本路径、收尾结果与必要诊断外不输出正文 |
 
 ## 工作流（按序检查）
@@ -25,13 +25,14 @@ license: MIT
 ```
 - [ ] 判定新建还是更新（用户或调用方点名已有 `*.airp.json` 或明确要求改某份 → 更新；否则新建）
 - [ ] 从 skill 根运行准备脚本；更新时传入正式文件路径（相对项目根或绝对路径）。工作目录未指定时用默认目录
+- [ ] 准备脚本非零退出则停止，把 stderr 交给用户或调用方
 - [ ] 只改脚本打印的工作副本路径。需要查看时直接打开该路径。用 `write-airpwork.mjs` 从 stdin 整份写入，内容写成单行 JSON
 - [ ] 撰写或改写积木块（选 type）— references/block-authoring.md
 - [ ] 若含 mermaid / architectureOverview — references/mermaid-authoring.md
 - [ ] 新建：在正式目录下决定 `YYYYMMDD-<slug>.airp.json`（目录与日期戳见「路径与文件名」）
 - [ ] 更新：正式路径保持用户或调用方点名的原路径与文件名
 - [ ] 运行收尾脚本，传入工作副本路径与正式文件路径
-- [ ] 成功：stdout 含 `OK  validate`。业务字段失败：按诊断用 `write-airpwork.mjs` 重写同一工作副本后再收尾
+- [ ] 成功：stdout 含 `OK  validate`。业务字段失败：按诊断用 `write-airpwork.mjs` 重写同一工作副本后再收尾。盖章字段失败：不要改工作副本。其它非零退出：停止，把 stderr 交给用户或调用方
 ```
 
 始终从 **skill 根**（含本 `SKILL.md` 的目录）运行脚本；输入/输出路径相对**项目根**或使用绝对路径。
@@ -49,7 +50,7 @@ node scripts/create-datetime.mjs
 
 ```bash
 node scripts/write-airpwork.mjs .tmp/airp/<stamp>.airpwork.json <<'AIRPWORK'
-{"schemaVersion":"1.1.0","meta":{"title":"Demo","kind":"generic"},"i18n":{"locale":"zh-CN"},"blocks":[]}
+{"meta":{"title":"Demo","kind":"generic"},"i18n":{"locale":"zh-CN"},"blocks":[]}
 AIRPWORK
 ```
 
@@ -57,11 +58,10 @@ AIRPWORK
 
 ### 工作副本
 
-- 键名与 `1.1.0` 业务字段相同。只写业务字段
-- `schemaVersion` 与 `i18n.locale` 由模型填写
+- 键名与 compact 说明书中的业务字段相同。只写业务字段
+- `i18n.locale` 由模型按「文档语言」填写
 - 工作副本不是交付物
 - 写入只用 `write-airpwork.mjs`。每次改动整份重写。内容写成单行 JSON
-- 阅读时直接打开工作副本路径
 
 ### 文案类型
 
@@ -122,16 +122,13 @@ node scripts/create-datetime.mjs
 
 示例：`.docs/airp/20261222-airp-skill.airp.json`
 
-### 收尾
-
-时间、署名、校验与落盘由收尾脚本完成。失败时正式文件保持原样，工作副本保留。时间或脚本盖章类错误是脚本缺陷，不要改工作副本去补这些字段。
-
 ## Anti-patterns（必须避免）
 
 - 新建时把输出目录里其它 `*.airp.json` 当模板（用户或调用方**明确**点名要跟随或更新的文档除外）
 - 丢下半成品工作副本，或在收尾失败后改正式文件
 - 用文件编辑工具写或改工作副本
 - 发明 schema 里没有的 `type`
+- 把其它 `schemaVersion` 的文档改写成 `"1.1.0"`
 
 ## 索引
 
@@ -140,7 +137,3 @@ node scripts/create-datetime.mjs
 | 模型说明书 | `schemas/compact.schema.json` |
 | 积木块撰写 | `references/block-authoring.md` |
 | Mermaid 撰写 | `references/mermaid-authoring.md` |
-| 准备脚本 | `scripts/prepare-airp.mjs` |
-| 写入工作副本 | `scripts/write-airpwork.mjs` |
-| 收尾脚本 | `scripts/finish-airp.mjs` |
-| 文件名日期戳 | `scripts/create-datetime.mjs` |
