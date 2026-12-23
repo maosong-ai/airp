@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "VS Code 阅读器打开链接",
+    "subtitle": "阅读器里点网址交给系统浏览器，点本地路径在编辑器打开；HTML 仍输出普通链接。",
+    "kind": "plan-review",
+    "tags": [
+      "草案",
+      "renderer-vscode",
+      "webview",
+      "links"
+    ],
+    "sourceRefs": [
+      {
+        "@id": "6itbol8ffk",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio",
+        "label": "surge-spec-studio 仓库根"
+      },
+      {
+        "@id": "o6ecu5wuhv",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/src/webview/reader-bridge.ts",
+        "label": "surge-spec-studio webview 拦截"
+      },
+      {
+        "@id": "j9r99aplql",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/src/messages.ts",
+        "label": "surge-spec-studio 消息类型"
+      },
+      {
+        "@id": "3gjsktps25",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/src/render-session.ts",
+        "label": "surge-spec-studio 宿主打开"
+      },
+      {
+        "@id": "e3fjn6hpt2",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/src/resolve-temp-asset.ts",
+        "label": "surge-spec-studio 路径解析"
+      },
+      {
+        "@id": "5vf9azmoxl",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/test/reader-bridge.test.ts",
+        "label": "surge-spec-studio 拦截测试"
+      },
+      {
+        "@id": "7eqko9azgr",
+        "type": "path",
+        "value": "/Users/maosong/工作/Surge/surge-spec-studio/apps/renderer-vscode/test/resolve-temp-asset.test.ts",
+        "label": "surge-spec-studio 路径解析测试"
+      },
+      {
+        "@id": "rxjbig8vng",
+        "type": "url",
+        "value": "https://code.visualstudio.com/api/extension-guides/webview",
+        "label": "VS Code Webview 指南"
+      },
+      {
+        "@id": "auiktyjnbs",
+        "type": "url",
+        "value": "https://github.com/microsoft/vscode/blob/main/extensions/markdown-language-features/preview-src/index.ts",
+        "label": "Markdown 预览 click 处理"
+      }
+    ],
+    "createdAt": "2026-12-23T16:35:26.288Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "updatedAt": "2026-12-23T16:35:26.288Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>"
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "femn3tf1um",
+      "type": "hero",
+      "metrics": [
+        {
+          "@id": "zj8c9o8uds",
+          "title": "宿主打开链接",
+          "value": "0",
+          "unit": "处",
+          "tone": "negative",
+          "status": "fail"
+        },
+        {
+          "@id": "5sbkj621ue",
+          "title": "HTML 链接出口",
+          "value": "5+",
+          "unit": "类"
+        },
+        {
+          "@id": "8buq8nkvp1",
+          "title": "可复用步骤",
+          "value": "3",
+          "unit": "段",
+          "description": "对照 surge-spec-studio"
+        },
+        {
+          "@id": "i3w3urf7sv",
+          "title": "建议改动包",
+          "value": "1",
+          "unit": "个",
+          "description": "`apps/renderer-vscode`"
+        }
+      ],
+      "badges": [
+        {
+          "@id": "65brlb6ge3",
+          "label": "草案",
+          "tone": "accent"
+        },
+        {
+          "@id": "xvy3tabsw8",
+          "label": "未开工",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "@id": "pu1mkwkj4y",
+      "type": "section",
+      "level": 1,
+      "title": "背景和现状",
+      "lead": "阅读器已经把链接画成普通 `<a href>`，浏览器导出可以点；插件 webview 里同一套 HTML 点不动。",
+      "children": [
+        {
+          "@id": "nzr6niyar7",
+          "type": "paragraph",
+          "text": "VS Code 与 Cursor 的渲染视图把 HTML 放进 webview（扩展里的隔离页面）。webview 不能导航到另一页，点击必须交给宿主（扩展进程，能调 VS Code API）打开。"
+        },
+        {
+          "@id": "a5rb1g4v6p",
+          "type": "statusBoard",
+          "items": [
+            {
+              "@id": "fhjrbfr1sz",
+              "label": "http(s) 网址",
+              "status": "fail",
+              "detail": "点击无跳转；宿主没有 `env.openExternal`"
+            },
+            {
+              "@id": "jyl5w5ceki",
+              "label": "本地文件路径",
+              "status": "fail",
+              "detail": "相对路径、绝对路径、`file:` 都停在 webview 内"
+            },
+            {
+              "@id": "0n06a4qiyw",
+              "label": "页内 `#` 锚点",
+              "status": "pass",
+              "detail": "目录与章节锚点仍应留在当前文档"
+            },
+            {
+              "@id": "8y69po5kr8",
+              "label": "宿主控件 `href=\"#\"`",
+              "status": "pass",
+              "detail": "`data-airp-open-output` 已由 bridge `preventDefault` 并 `openOutput`"
+            },
+            {
+              "@id": "ywlqt7n5kt",
+              "label": "CLI / 浏览器 HTML",
+              "status": "pass",
+              "detail": "无 webview 沙箱，默认 `<a>` 即可"
+            }
+          ]
+        },
+        {
+          "@id": "j8j2viofm3",
+          "type": "section",
+          "level": 2,
+          "title": "HTML 链接出口",
+          "lead": "`packages/renderer-target-html` 在多处输出链接；无论是否 `target=\"_blank\"`，webview 都不能靠默认导航离开。",
+          "children": [
+            {
+              "@id": "i7lc9oirvm",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "tap615zp9i",
+                  "key": "outlet",
+                  "label": "出口"
+                },
+                {
+                  "@id": "r8iqcio71h",
+                  "key": "href",
+                  "label": "典型 href",
+                  "cellKind": "code"
+                },
+                {
+                  "@id": "iwh6f90vy4",
+                  "key": "blank",
+                  "label": "target=_blank"
+                },
+                {
+                  "@id": "bl9l8dyxh5",
+                  "key": "issue",
+                  "label": "webview 里的问题"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "ebehapaedm",
+                  "outlet": "markdown-lite",
+                  "href": "作者写的任意 url / 路径",
+                  "blank": "无",
+                  "issue": "最常见；无 target，导航被拦"
+                },
+                {
+                  "@id": "avkw2ckfdz",
+                  "outlet": "linkList",
+                  "href": "links[].href",
+                  "blank": "有",
+                  "issue": "即便 _blank 也不能靠 webview 打开"
+                },
+                {
+                  "@id": "7wtyiqj7ye",
+                  "outlet": "embed",
+                  "href": "block.url",
+                  "blank": "有",
+                  "issue": "卡片本身是 `<a>`"
+                },
+                {
+                  "@id": "7qqzdw9m3e",
+                  "outlet": "sourceRefs url",
+                  "href": "ref.value",
+                  "blank": "有",
+                  "issue": "仅 url 做成链接"
+                },
+                {
+                  "@id": "talsw4wygx",
+                  "outlet": "sourceRefs path",
+                  "href": "（当前不是链接）",
+                  "blank": "—",
+                  "issue": "path / commit / pr / issue 渲染为 `<div>`"
+                },
+                {
+                  "@id": "9s0sy7byjh",
+                  "outlet": "页脚 GitHub",
+                  "href": "仓库 URL",
+                  "blank": "有",
+                  "issue": "与其它外链同一问题"
+                }
+              ]
+            },
+            {
+              "@id": "s7blrq0tku",
+              "type": "paragraph",
+              "text": "markdown-lite 的锚点没有 `target=\"_blank\"`；其余多数带了。根因不在少写 `target`。"
+            }
+          ]
+        },
+        {
+          "@id": "phbmo47nzw",
+          "type": "section",
+          "level": 2,
+          "title": "宿主消息面",
+          "children": [
+            {
+              "@id": "gwiqsunnw3",
+              "type": "paragraph",
+              "text": "`WebviewToHostMessage` 只有 `ready` / `editSource` / `export` / `openOutput` / `placeholderReady`。`RenderSession` 从未调用 `env.openExternal` 或 `vscode.open`。`localResourceRoots` 只含扩展 `dist`，本地文件即便写成 `asWebviewUri` 也进不了当前阅读器。"
+            }
+          ]
+        },
+        {
+          "@id": "hmv3qk2fpd",
+          "type": "section",
+          "level": 2,
+          "title": "根因",
+          "lead": "这是 VS Code webview 的平台约束，不是 HTML 少写了 `target`。",
+          "children": [
+            {
+              "@id": "06irctqiky",
+              "type": "bulletList",
+              "items": [
+                "webview 禁止导航到另一页。点击 `<a href>` 时，开发者工具里常见 `prevented webview navigation`。",
+                "插件注入的 CSP 是 `default-src 'none'`，脚本、样式、图片被收紧；它不负责、也不能替代把链接交给宿主打开。",
+                "相对路径会相对 `vscode-webview://…` 解析，对不上工作区磁盘路径。",
+                "`file:`、工作区相对路径、绝对路径都不在 VS Code 对 http(s) 的偶发直通范围内。",
+                "Cursor 与 VS Code 共用同一 Custom Editor；查找栏已因 Cursor 宿主差异做过分支，链接打开也应按宿主代开，不依赖某一家的默认直通。"
+              ]
+            },
+            {
+              "@id": "7aso96jx8b",
+              "type": "mermaid",
+              "diagramKind": "flowchart",
+              "title": "现在点击之后发生什么",
+              "source": "flowchart LR\n  A[\"点击 a[href]\"] --> B[\"webview 默认导航\"]\n  B --> C[\"被沙箱拦住\"]\n  C --> D[\"页面不动\"]\n  E[\"宿主 RenderSession\"] --> F[\"未监听 open 消息\"]"
+            }
+          ]
+        },
+        {
+          "@id": "0k8og57fli",
+          "type": "section",
+          "level": 2,
+          "title": "对照 surge-spec-studio",
+          "lead": "对照仓库见文档头。SSP 没有依赖 webview 自己打开本地资源，而是拦截指定锚点，把 href 交给宿主。",
+          "children": [
+            {
+              "@id": "ukovtpymni",
+              "type": "paragraph",
+              "text": "SSP 阅读器的外链（例如 Figma `https://…`）仍画成带 `target=\"_blank\"` 的 `<a>`。真正走宿主的是本地临时资源：附件下载和设计稿预览。这与 AIRP 要修的本地文件打不开同类；网址一侧则应把同一消息通道扩到 http(s)。"
+            },
+            {
+              "@id": "0nlvl31msi",
+              "type": "numberedList",
+              "items": [
+                "**webview 拦截**：对 `a[download]` 与 `a.design-tile-media` 做 `preventDefault` + `stopPropagation`，取出 `href`。",
+                "**postMessage**：分别发送 `saveAsset` / `openLocalAsset`，payload 只有原始 `href` 字符串。",
+                "**宿主解析并校验**：把 webview `assetBase` URL 或相对 `assets/…` 映射到 `tempDir` 内路径，拒绝 `..`、绝对逃逸和外来 scheme。",
+                "**宿主打开**：解析成功后调用 `env.openExternal(Uri.file(src))`；失败只打 warn，不抛到 webview。"
+              ]
+            },
+            {
+              "@id": "nkktoavhby",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "sz3nng234s",
+                  "key": "ssp",
+                  "label": "SSP 已做"
+                },
+                {
+                  "@id": "pci21vhy9u",
+                  "key": "airp",
+                  "label": "AIRP 要对齐并扩展"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "govs9a7azj",
+                  "ssp": "只拦截两类资源锚点，不管普通 markdown 外链。",
+                  "airp": "拦截阅读器内所有需要离开当前文档的 `a[href]`。"
+                },
+                {
+                  "@id": "7u2m1bnjz8",
+                  "ssp": "解析范围锁在本次渲染的 `tempDir`。",
+                  "airp": "解析范围是当前 `*.airp.json` 所在目录，其次工作区，允许文档里写的仓库相对路径和绝对路径。"
+                },
+                {
+                  "@id": "bs5ohymvai",
+                  "ssp": "本地文件用系统默认应用打开（`openExternal(file)`）。",
+                  "airp": "源码类本地文件优先进 VS Code 编辑器；目录或非文本再考虑系统打开。"
+                },
+                {
+                  "@id": "klfh3d0f02",
+                  "ssp": "解析失败静默 warn。",
+                  "airp": "打不开时给用户可见提示，并写 Output。"
+                }
+              ]
+            },
+            {
+              "@id": "29u7jn5whf",
+              "type": "paragraph",
+              "text": "可原样借用的纪律：href 以字符串过消息边界；宿主再解析。解析函数独立、可单测；先拒绝穿越和非法 scheme，再碰磁盘。webview 不直接 `window.open`。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "w4jxz1g3jk",
+      "type": "section",
+      "level": 1,
+      "title": "方案说明",
+      "lead": "只改 VS Code 宿主。HTML / Markdown 渲染目标继续输出普通链接，CLI 导出行为不变。",
+      "children": [
+        {
+          "@id": "chz0c7egvy",
+          "type": "bulletList",
+          "items": [
+            "markdown-lite 外链在 VS Code 与 Cursor 阅读器中能打开系统浏览器。",
+            "`linkList` / `embed` / 页脚 GitHub / `sourceRefs` url 同样能打开。",
+            "相对路径、仓库相对路径、绝对路径能在编辑器中打开对应文件。",
+            "页内目录跳转仍然只滚动当前阅读器。",
+            "Open Output、导出、Edit Source 回归通过。",
+            "`javascript:` `command:` `vscode:` 被拒绝。",
+            "CLI 导出的 HTML 仍用普通 `<a href>`，浏览器可点。",
+            "`pnpm --filter airp-renderer-vscode test` 与约定的 fix/check 通过。"
+          ]
+        },
+        {
+          "@id": "4ldzsyzxbs",
+          "type": "paragraph",
+          "text": "测试分层按 `apps/renderer-vscode` 现有表面：bridge 与解析走 Unit（happy-dom / 纯函数）；不把系统浏览器是否弹出做进无头测试。手工验收覆盖 VS Code 与 Cursor 各点一次外链和本地文件。"
+        },
+        {
+          "@id": "iqx8qq4217",
+          "type": "section",
+          "level": 2,
+          "title": "链接由谁打开",
+          "children": [
+            {
+              "@id": "sd0ob99no1",
+              "type": "decision",
+              "title": "链接由谁打开",
+              "status": "proposed",
+              "context": "需要在 webview 沙箱下同时打开网址和本地文件，且不能让 HTML 渲染目标依赖 VS Code。AIRP 的 HTML 壳要能离线在浏览器打开。打开能力属于 `apps/renderer-vscode` 编排，与导出、Edit Source、Open Output 同一层。",
+              "chosen": "webview 拦截 + 宿主打开",
+              "rationale": "与 SSP、VS Code Markdown 预览同一模式；渲染目标保持宿主无关；可按 href 类型分流。",
+              "options": [
+                {
+                  "@id": "ys63hrgng0",
+                  "label": "webview 拦截 + 宿主打开",
+                  "pros": "与 SSP、VS Code Markdown 预览同一模式；渲染目标保持宿主无关；可按 href 类型分流。",
+                  "cons": "要补消息、bridge、解析与测试。"
+                },
+                {
+                  "@id": "1geal1ew68",
+                  "label": "把 href 改写成 command URI",
+                  "pros": "少写一层 click 拦截。",
+                  "cons": "要开 `enableCommandUris`；HTML 会绑死 VS Code；command 注入面更大。"
+                },
+                {
+                  "@id": "6ofpw8yjld",
+                  "label": "只给 http(s) 加 target=_blank，指望宿主直通",
+                  "pros": "改动小。",
+                  "cons": "本地文件仍然打不开；Cursor / 自定义 CSP 下外链也不可靠。"
+                },
+                {
+                  "@id": "m1nssakvql",
+                  "label": "在 HTML 渲染目标里按宿主改 href",
+                  "pros": "webview 拿到的已是可打开地址。",
+                  "cons": "违反渲染目标不依赖宿主；CLI 与插件产物分叉。"
+                }
+              ]
+            },
+            {
+              "@id": "ki88753qjv",
+              "type": "mermaid",
+              "diagramKind": "flowchart",
+              "title": "做完后点击怎么走",
+              "source": "flowchart TB\n  Click[\"点击 a[href]\"] --> Hash{\"href 以 # 开头?\"}\n  Hash -->|yes| Stay[\"留在页内 TOC / 锚点\"]\n  Hash -->|no| HostUi{\"已是宿主控件?\"}\n  HostUi -->|yes| Existing[\"现有 edit / export / output\"]\n  HostUi -->|no| Post[\"preventDefault 并 post openHref\"]\n  Post --> Kind{\"宿主分类\"}\n  Kind -->|\"http https mailto\"| Ext[\"env.openExternal\"]\n  Kind -->|\"本地路径或 file\"| Open[\"解析后 vscode.open\"]\n  Kind -->|\"其它 scheme\"| Deny[\"拒绝并提示\"]"
+            },
+            {
+              "@id": "fppyxrt5xt",
+              "type": "bulletList",
+              "items": [
+                "**reader-bridge**：在现有 click 处理末尾增加链接拦截。`#` 与已处理控件直接返回。对其它 `a[href]` 阻止默认导航并发送原始 href。中键 `auxclick` 与主点击同一套拦截。",
+                "**messages**：新增 webview → host：`{ type: \"openHref\", href: string }`。href 保持文档里的原文字符串，不在 webview 里 `Uri.parse`。",
+                "**open-href 解析**：纯函数。分类 scheme、拆 fragment / 行号、相对路径落盘、拒绝 `javascript:` / `command:` / `data:` / `vscode:`。",
+                "**RenderSession**：收到 `openHref` 后调用解析结果。外链 `openExternal`，本地文件 `workspace.openTextDocument` + `showTextDocument`。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "1y68dsg6z3",
+          "type": "section",
+          "level": 2,
+          "title": "href 分派",
+          "lead": "宿主按 href 种类处理；页内锚点与现有宿主控件不走 `openHref`。",
+          "children": [
+            {
+              "@id": "0k0b5kr1yz",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "gqg6nvgh1h",
+                  "key": "kind",
+                  "label": "种类"
+                },
+                {
+                  "@id": "ppcgsn2v0j",
+                  "key": "example",
+                  "label": "例子",
+                  "cellKind": "code"
+                },
+                {
+                  "@id": "znr354hp9w",
+                  "key": "action",
+                  "label": "动作"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "y3c3qwbx7a",
+                  "kind": "页内锚点",
+                  "example": "#overview",
+                  "action": "不拦截，保持 TOC 脚本与默认滚动"
+                },
+                {
+                  "@id": "jmwfq282yw",
+                  "kind": "宿主控件",
+                  "example": "href=# + data-airp-open-output",
+                  "action": "维持现有 preventDefault 分支，不发 openHref"
+                },
+                {
+                  "@id": "h8ynnztbtn",
+                  "kind": "https / http",
+                  "example": "https://example.com/a?x=1",
+                  "action": "`env.openExternal`；把原字符串交给 VS Code，避免 `Uri.parse` 重编码弄坏 query"
+                },
+                {
+                  "@id": "tcg8s33vee",
+                  "kind": "mailto",
+                  "example": "mailto:dev@example.com",
+                  "action": "列入外链 allowlist，走 `openExternal`"
+                },
+                {
+                  "@id": "lfxq9ftpcr",
+                  "kind": "相对路径",
+                  "example": "../../apps/renderer-vscode/src/extension.ts",
+                  "action": "相对当前 airp.json 目录解析；不存在再试工作区根"
+                },
+                {
+                  "@id": "ilze7w84l6",
+                  "kind": "仓库相对路径",
+                  "example": "apps/renderer-vscode/src/paths.ts",
+                  "action": "文档目录未命中时，按工作区文件夹解析"
+                },
+                {
+                  "@id": "vbas38lflk",
+                  "kind": "绝对路径",
+                  "example": "/Users/maosong/工作/AI/airp/...",
+                  "action": "按文件系统路径打开；报告里常见这种写法"
+                },
+                {
+                  "@id": "7l03243ucl",
+                  "kind": "file URI",
+                  "example": "file:///Users/maosong/...",
+                  "action": "转成 fsPath 后按本地文件打开"
+                },
+                {
+                  "@id": "wo04lzj78w",
+                  "kind": "带行号",
+                  "example": "src/foo.ts#L12 或 path:12",
+                  "action": "打开文件并 reveal 对应行（若解析得出）"
+                },
+                {
+                  "@id": "pacf2atvxw",
+                  "kind": "危险 scheme",
+                  "example": "javascript: / command: / vscode:",
+                  "action": "拒绝；不启用 command URI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "81wlgwnzb9",
+          "type": "section",
+          "level": 2,
+          "title": "本地文件怎么打开",
+          "lead": "报告里的本地路径多数是仓库源码，默认进编辑器，这样还能带行号。",
+          "children": [
+            {
+              "@id": "qrl9i9zn03",
+              "type": "paragraph",
+              "text": "SSP 对临时 png/csv 使用 `env.openExternal(Uri.file)`，交给系统默认应用，这对附件合理。AIRP 默认 `vscode.open` 进编辑器。若目标是目录，用资源管理器揭示；若是图片等编辑器打不开的类型，再回退 `openExternal(file)`。"
+            },
+            {
+              "@id": "7qydrq49ej",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "dk23lzgwnw",
+                  "key": "解析基准",
+                  "value": "第一基准是当前打开的 `*.airp.json` 所在目录；未命中再试 `workspace.getWorkspaceFolder`。"
+                },
+                {
+                  "@id": "ll3dpvhyy8",
+                  "key": "存在性",
+                  "value": "打开前确认路径存在。不存在则给出用户可见提示，并写入 Output。"
+                },
+                {
+                  "@id": "24auesyuhw",
+                  "key": "工作区外路径",
+                  "value": "允许打开文档里写明的绝对路径。第一期不做 tempDir 式目录锁。"
+                },
+                {
+                  "@id": "8e0y63eg4t",
+                  "key": "编码",
+                  "value": "路径段做 `decodeURIComponent`；失败则用原串。query/hash 从路径上剥掉后再解析。"
+                },
+                {
+                  "@id": "9szln1z9fa",
+                  "key": "失败提示文案",
+                  "value": "走现有 l10n。用 `showWarningMessage` 还是阅读器内 toast，见未决。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "nsk9d4emq6",
+      "type": "section",
+      "level": 1,
+      "title": "改动面",
+      "lead": "这次只动 `apps/renderer-vscode` 的宿主代码、测试，以及 webview 到宿主的打开消息。",
+      "children": [
+        {
+          "@id": "p761u7qrwx",
+          "type": "section",
+          "level": 2,
+          "title": "仓库文件",
+          "lead": "修改现有消息、bridge、会话与测试；新增 href 解析模块及其单测。",
+          "children": [
+            {
+              "@id": "08f30hweon",
+              "type": "fileTree",
+              "root": {
+                "@id": "cmr6ammpej",
+                "name": "apps/renderer-vscode",
+                "change": "modified",
+                "children": [
+                  {
+                    "@id": "a7ciohdyus",
+                    "name": "src",
+                    "change": "modified",
+                    "children": [
+                      {
+                        "@id": "uy9hvd2461",
+                        "name": "messages.ts",
+                        "change": "modified",
+                        "annotation": "增加 openHref 消息"
+                      },
+                      {
+                        "@id": "23becwnfk1",
+                        "name": "open-href.ts",
+                        "change": "added",
+                        "annotation": "href 分类与本地路径解析"
+                      },
+                      {
+                        "@id": "lpu81vacir",
+                        "name": "render-session.ts",
+                        "change": "modified",
+                        "annotation": "处理 openHref，调用 openExternal / vscode.open"
+                      },
+                      {
+                        "@id": "gp59l2jyb4",
+                        "name": "webview",
+                        "change": "modified",
+                        "children": [
+                          {
+                            "@id": "o0l5zuda17",
+                            "name": "reader-bridge.ts",
+                            "change": "modified",
+                            "annotation": "拦截链接点击；不抢先处理已有宿主控件"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "@id": "kxq4vx0itl",
+                    "name": "test",
+                    "change": "modified",
+                    "children": [
+                      {
+                        "@id": "8zpfimw2cq",
+                        "name": "reader-bridge.test.ts",
+                        "change": "modified",
+                        "annotation": "断言 https、相对路径会 post；# 与 Open Output 不误伤"
+                      },
+                      {
+                        "@id": "yf9rse5gut",
+                        "name": "open-href.test.ts",
+                        "change": "added",
+                        "annotation": "解析、穿越、scheme allowlist"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "@id": "zqkek11keh",
+          "type": "section",
+          "level": 2,
+          "title": "消息通道",
+          "lead": "新增一条 webview 到宿主的消息，只传文档里的原始 href。",
+          "children": [
+            {
+              "@id": "62468mq883",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "vzv4a56rse",
+                  "key": "channel",
+                  "label": "通道"
+                },
+                {
+                  "@id": "lly2qd6g56",
+                  "key": "change",
+                  "label": "变化"
+                },
+                {
+                  "@id": "s72wzg48r2",
+                  "key": "note",
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "d45f8vig77",
+                  "channel": "openHref",
+                  "change": "新增",
+                  "note": "webview → host：`{ type: \"openHref\", href: string }`。现有 ready / editSource / export / openOutput / placeholderReady 不变。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "fnwhbfts04",
+      "type": "section",
+      "level": 1,
+      "title": "限制、风险与未决",
+      "lead": "HTML 保持宿主无关；危险 scheme 一律拒绝。相对路径基准仍待确认。",
+      "children": [
+        {
+          "@id": "4ba2orpmjz",
+          "type": "section",
+          "level": 2,
+          "title": "限制",
+          "children": [
+            {
+              "@id": "rhkmbfxpuo",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "cls9900abr",
+                  "key": "rule",
+                  "label": "限制"
+                },
+                {
+                  "@id": "f0c1h04r2m",
+                  "key": "scope",
+                  "label": "范围"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "s6unrbogzj",
+                  "rule": "HTML / Markdown 渲染目标不改链接 emit，不写 `vscode://` 或 command URI，不读取 VS Code API。",
+                  "scope": "渲染目标；不可破"
+                },
+                {
+                  "@id": "yucudruaz3",
+                  "rule": "宿主不得执行文档里的 `command:` / `vscode:` URI；外链只放行 `http:` `https:` `mailto:`。",
+                  "scope": "宿主打开；不可破"
+                },
+                {
+                  "@id": "6uvjt9nl6t",
+                  "rule": "页内 `#` 锚点与现有导出菜单、Edit Source、Open Output 点击路径保持原样。",
+                  "scope": "阅读器交互；不可破"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "w2be7ukzsi",
+          "type": "section",
+          "level": 2,
+          "title": "假设",
+          "children": [
+            {
+              "@id": "0k7blb8dk0",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "nktha7v32p",
+                  "key": "assumption",
+                  "label": "假设"
+                },
+                {
+                  "@id": "9330ayguis",
+                  "key": "checked",
+                  "label": "是否已核对"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "38lubga52s",
+                  "assumption": "用户说的无法打开链接同时包括 markdown-lite 网址和本地路径，而不只是 `linkList`。",
+                  "checked": "否"
+                },
+                {
+                  "@id": "sze7apq2ha",
+                  "assumption": "本地源码应在 VS Code 编辑器打开，而不是一律交给操作系统默认应用。",
+                  "checked": "否"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "unrcn8a2kq",
+          "type": "section",
+          "level": 2,
+          "title": "风险",
+          "children": [
+            {
+              "@id": "nadmjhr0mp",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "lxw1vshe44",
+                  "key": "risk",
+                  "label": "风险"
+                },
+                {
+                  "@id": "z0djbifrha",
+                  "key": "judgment",
+                  "label": "判断"
+                },
+                {
+                  "@id": "0qw0xu5mzi",
+                  "key": "mitigation",
+                  "label": "对策"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "kvycp8exer",
+                  "risk": "拦截过宽，误伤页内交互。若对所有 `a[href]` 一律 `preventDefault`，目录 `#` 跳转和 `href=\"#\"` 的 Open Output 会坏。",
+                  "judgment": "中；可能；开放",
+                  "mitigation": "先走现有宿主控件分支，再放行 `#` 前缀，最后才 `openHref`。单测锁这三条。"
+                },
+                {
+                  "@id": "q45xf99gq0",
+                  "risk": "相对路径基准不符合作者预期。AIRP 文件多在 `.docs/airp/`。作者若按仓库根写 `apps/...`，只相对文档目录会 404；若按文档目录写 `../../apps/...`，只相对工作区根也会错。",
+                  "judgment": "中；可能；开放",
+                  "mitigation": "文档目录优先，未命中再试工作区根。仍失败则提示解析过的绝对路径。"
+                },
+                {
+                  "@id": "tgug424z9m",
+                  "risk": "文档内链接触发打开工作区外文件。Agent 生成的报告可能带绝对路径。这与用户在编辑器里点击路径的能力同级，但仍应拒绝非文件 scheme。",
+                  "judgment": "低；可能；开放",
+                  "mitigation": "只打开解析后的 `file` 路径；不跟随 `command:`；扩展已声明不支持不受信任工作区。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "b0dtgxmlho",
+          "type": "section",
+          "level": 2,
+          "title": "未决",
+          "children": [
+            {
+              "@id": "afpewjvg0f",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "mbaelbssde",
+                  "key": "question",
+                  "label": "问题"
+                },
+                {
+                  "@id": "3tlmvgn05z",
+                  "key": "blocking",
+                  "label": "是否阻塞"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "ns5z705vse",
+                  "question": "相对路径是否采用文档目录 → 工作区根两级回退，还是只认其中一种？",
+                  "blocking": "是"
+                },
+                {
+                  "@id": "m6qt0sim0t",
+                  "question": "`sourceRefs` 的 path 是否在第一期就改成可点击链接？当前它们不是 `<a>`，拦截方案覆盖不到。",
+                  "blocking": "否"
+                },
+                {
+                  "@id": "lehi7hdw9o",
+                  "question": "本地图片是否纳入同一期？那是 CSP 与 `localResourceRoots` 问题，和点击打开不是同一条通路。",
+                  "blocking": "否"
+                },
+                {
+                  "@id": "f9yy8v7ehu",
+                  "question": "打不开时用 `showWarningMessage` 还是阅读器内现有 toast？",
+                  "blocking": "否"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "hbggr14qh1",
+      "type": "section",
+      "level": 1,
+      "title": "后续",
+      "lead": "第一期让网址和本地文件都能打开之后，材料里还点过这些。",
+      "children": [
+        {
+          "@id": "lmw2f0pzbx",
+          "type": "bulletList",
+          "items": [
+            "`sourceRefs` 的 path 从纯展示改成可点。",
+            "`fileTree` / `fileChangeList` 路径可点。",
+            "本地 `image.src`：需同时扩 CSP `img-src` 与 `localResourceRoots`，单独立项。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "luu348szhf",
+      "type": "section",
+      "level": 1,
+      "title": "附录",
+      "lead": "事后核对用的对照文件与当前落点。参考位置以文档头为准。",
+      "children": [
+        {
+          "@id": "8th5iibi8b",
+          "type": "section",
+          "level": 2,
+          "title": "SSP 对照文件",
+          "children": [
+            {
+              "@id": "0ozva384q6",
+              "type": "fileTree",
+              "root": {
+                "@id": "tj8d45hw11",
+                "name": "surge-spec-studio/apps/renderer-vscode",
+                "children": [
+                  {
+                    "@id": "4nuipjmbuj",
+                    "name": "src",
+                    "children": [
+                      {
+                        "@id": "x84x1vfpa2",
+                        "name": "messages.ts",
+                        "annotation": "saveAsset / openLocalAsset"
+                      },
+                      {
+                        "@id": "tvevt92025",
+                        "name": "render-session.ts",
+                        "annotation": "openLocalAsset → env.openExternal"
+                      },
+                      {
+                        "@id": "9movi26idb",
+                        "name": "resolve-temp-asset.ts",
+                        "annotation": "href → tempDir 内路径"
+                      },
+                      {
+                        "@id": "64327a6xk6",
+                        "name": "webview",
+                        "children": [
+                          {
+                            "@id": "dgwgknd1fa",
+                            "name": "reader-bridge.ts",
+                            "annotation": "拦截 a[download] 与 a.design-tile-media"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "@id": "d5w9lbd421",
+                    "name": "test",
+                    "children": [
+                      {
+                        "@id": "d6lqmabq3z",
+                        "name": "reader-bridge.test.ts"
+                      },
+                      {
+                        "@id": "orof7k84r7",
+                        "name": "resolve-temp-asset.test.ts"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "@id": "7rto0kp07u",
+          "type": "section",
+          "level": 2,
+          "title": "对照摘记",
+          "children": [
+            {
+              "@id": "lbabd32hl9",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "f9nvn5huh5",
+                  "key": "key",
+                  "label": "项"
+                },
+                {
+                  "@id": "s4lg9l6y5x",
+                  "key": "value",
+                  "label": "值"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "mg6ryryvon",
+                  "key": "AIRP 拦截点",
+                  "value": "`apps/renderer-vscode/src/webview/reader-bridge.ts` 目前只处理导出、Edit Source、Open Output"
+                },
+                {
+                  "@id": "faogad0vfe",
+                  "key": "AIRP CSP",
+                  "value": "`target-options-build.ts`：`default-src 'none'`，`img-src` 仅 `cspSource` 与 `data:`"
+                },
+                {
+                  "@id": "e28z6uvggs",
+                  "key": "SSP 拦截点",
+                  "value": "`a[download]` → `saveAsset`；`a.design-tile-media` → `openLocalAsset`"
+                },
+                {
+                  "@id": "u5iwt6bu18",
+                  "key": "SSP 打开",
+                  "value": "`env.openExternal(Uri.file(src))`，路径必须落在 `tempDir`"
+                },
+                {
+                  "@id": "fb83aoocei",
+                  "key": "SSP 解析",
+                  "value": "`resolveTempAssetFsPath`：assetBase 或 `assets/…`，拒绝逃逸"
+                },
+                {
+                  "@id": "cmoeuxliu6",
+                  "key": "VS Code 预览旁证",
+                  "value": "Markdown 预览对非直通 scheme 也是 webview `openLink` + 宿主解析，页内 `#` 不走这条消息"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
