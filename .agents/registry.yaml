@@ -86,7 +86,16 @@ skills:
     path: .agents/skills/project/airp-plan/SKILL.md
     references:
       ready-to-implement: .agents/skills/project/airp-plan/references/ready-to-implement.md
-      writing: .agents/skills/project/airp-plan/references/writing.md
+      writing:
+        README: .agents/skills/project/airp-plan/references/writing/README.md
+        appendix: .agents/skills/project/airp-plan/references/writing/appendix.md
+        background: .agents/skills/project/airp-plan/references/writing/background.md
+        change-surface: .agents/skills/project/airp-plan/references/writing/change-surface.md
+        constraints: .agents/skills/project/airp-plan/references/writing/constraints.md
+        follow-up: .agents/skills/project/airp-plan/references/writing/follow-up.md
+        implementation: .agents/skills/project/airp-plan/references/writing/implementation.md
+        references: .agents/skills/project/airp-plan/references/writing/references.md
+        solution: .agents/skills/project/airp-plan/references/writing/solution.md
       tdd:
         README: .agents/skills/project/airp-plan/references/tdd/README.md
         mocking: .agents/skills/project/airp-plan/references/tdd/mocking.md
