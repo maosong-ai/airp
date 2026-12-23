@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `/airp-plan` Skill writes a human-readable AIRP plan document
+- Other Skills can invoke `/airp` to persist an AIRP document
+
+### Changed
+
+- `/airp` Skill creates and updates Schema Version `1.1.0` AIRP documents only; a document with another Schema Version is left unchanged
+- HTML section titles are underlined at every level
+- HTML file trees show annotations next to change badges
+
 ## [1.1.5] - 2026-12-22
 
 ### Changed
