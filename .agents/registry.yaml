@@ -100,6 +100,16 @@ skills:
         README: .agents/skills/project/airp-plan/references/tdd/README.md
         mocking: .agents/skills/project/airp-plan/references/tdd/mocking.md
         tests: .agents/skills/project/airp-plan/references/tdd/tests.md
+  airp-build:
+    path: .agents/skills/project/airp-build/SKILL.md
+    references:
+      start: .agents/skills/project/airp-build/references/start.md
+      review: .agents/skills/project/airp-build/references/review.md
+      commit: .agents/skills/project/airp-build/references/commit.md
+      tdd:
+        README: .agents/skills/project/airp-build/references/tdd/README.md
+        mocking: .agents/skills/project/airp-build/references/tdd/mocking.md
+        tests: .agents/skills/project/airp-build/references/tdd/tests.md
   changelog:
     checklists:
       update-changelog: .agents/skills/project/changelog/checklists/update-changelog.md
