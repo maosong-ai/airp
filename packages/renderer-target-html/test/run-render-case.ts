@@ -245,6 +245,33 @@ function assertFileTreeAnnotationThenBadge(caseId: string, body: string): void {
   }
 }
 
+function assertHtmlBlocksSourceRefLinks(caseId: string, body: string): void {
+  const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
+  const document = dom.window.document;
+  const schema = document.querySelector(
+    '[data-doc-source-ref][data-source-type="path"][href="schema.json"]'
+  );
+  const renderer = document.querySelector(
+    '[data-doc-source-ref][data-source-type="path"][href="renderer.ts"]'
+  );
+  const spec = document.querySelector(
+    '[data-doc-source-ref][href="https://example.com/spec"]'
+  );
+  const commit = document.querySelector(
+    '[data-doc-source-ref][data-source-type="commit"]'
+  );
+  const isPathLink = schema?.tagName === "A" && renderer?.tagName === "A";
+  const isUrlLink = spec?.tagName === "A";
+  const isCommitDisplayOnly =
+    commit != null && commit.tagName !== "A" && !commit.hasAttribute("href");
+  dom.window.close();
+  if (!(isPathLink && isUrlLink && isCommitDisplayOnly)) {
+    throw new Error(
+      `${caseId}: expected html-blocks path/url sourceRefs as links and commit display-only`
+    );
+  }
+}
+
 function assertAppendixTitleOnly(caseId: string, body: string): void {
   const dom = new JSDOM(body.replace(STYLE_ELEMENT_RE, ""));
   const header = dom.window.document.querySelector("[data-appendix-header]");
@@ -310,6 +337,9 @@ function assertOkBody(
   }
   if (expect.hasFileTreeAnnotationThenBadge) {
     assertFileTreeAnnotationThenBadge(caseId, body);
+  }
+  if (expect.hasHtmlBlocksSourceRefLinks) {
+    assertHtmlBlocksSourceRefLinks(caseId, body);
   }
 }
 

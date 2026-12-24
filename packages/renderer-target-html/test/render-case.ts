@@ -31,6 +31,8 @@ export interface HtmlRenderCase {
         hasAppendixTitleOnly?: boolean;
         /** Assert fileTree can show annotation then change badge together. */
         hasFileTreeAnnotationThenBadge?: boolean;
+        /** Assert html-blocks sourceRefs: path/url are links, commit is not. */
+        hasHtmlBlocksSourceRefLinks?: boolean;
         /** Assert TargetRenderOutput diagnostics (code + severity). */
         diagnostics?: readonly { code: string; severity: string }[];
       }

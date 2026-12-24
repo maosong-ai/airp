@@ -177,6 +177,7 @@ export const renderCases: HtmlRenderCase[] = [
       hasAgentNoteChrome: true,
       hasAppendixTitleOnly: true,
       hasFileTreeAnnotationThenBadge: true,
+      hasHtmlBlocksSourceRefLinks: true,
     },
   },
   {

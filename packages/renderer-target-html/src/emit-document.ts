@@ -45,13 +45,19 @@ function emitSourceRefs(
     );
     const iconBox = `<span class="flex size-8 shrink-0 items-center justify-center rounded-lg text-sky-600 dark:text-sky-400" style="background-color: var(--bg-subtle)">${icon}</span>`;
     const copy = `<span class="min-w-0 flex-1"><span class="block truncate text-xs font-medium" style="color: var(--text-main)">${label}</span>${value}</span>`;
+    const rowClass =
+      "flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 transition hover:bg-slate-50 dark:hover:bg-slate-800/60";
+    const linkRowClass = `${rowClass} no-underline`;
     if (ref.type === "url") {
       const external = renderIcon("external-link", {
         className: "size-3.5 shrink-0 text-[var(--text-muted)]",
       });
-      return `<a class="flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 no-underline transition hover:bg-slate-50 dark:hover:bg-slate-800/60" data-doc-source-ref="true" href="${escapeHtml(ref.value)}" rel="noopener noreferrer" target="_blank">${iconBox}${copy}${external}</a>`;
+      return `<a class="${linkRowClass}" data-doc-source-ref="true" href="${escapeHtml(ref.value)}" rel="noopener noreferrer" target="_blank">${iconBox}${copy}${external}</a>`;
     }
-    return `<div class="flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 transition hover:bg-slate-50 dark:hover:bg-slate-800/60" data-doc-source-ref="true" data-source-type="${escapeHtml(ref.type)}">${iconBox}${copy}</div>`;
+    if (ref.type === "path") {
+      return `<a class="${linkRowClass}" data-doc-source-ref="true" data-source-type="path" href="${escapeHtml(ref.value)}">${iconBox}${copy}</a>`;
+    }
+    return `<div class="${rowClass}" data-doc-source-ref="true" data-source-type="${escapeHtml(ref.type)}">${iconBox}${copy}</div>`;
   };
 
   const items = refs.map(renderMenuRef).join("");
