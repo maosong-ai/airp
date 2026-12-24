@@ -29,4 +29,27 @@ describe("l10n bundles", () => {
       expect(Object.keys(localized).sort(), fileName).toEqual(fallbackKeys);
     }
   });
+
+  it("keeps open-href failure placeholders in every locale bundle", () => {
+    const keys = [
+      "This link uses a blocked URI scheme: {0}",
+      "Could not find the file or folder: {0}",
+      "Could not open the link: {0}",
+    ];
+    const files = readdirSync(l10nDir).filter((name) =>
+      name.startsWith("bundle.l10n")
+    );
+    for (const fileName of files) {
+      const bundle = JSON.parse(
+        readFileSync(path.join(l10nDir, fileName), "utf8")
+      ) as Record<string, string>;
+      for (const key of keys) {
+        expect(bundle[key], `${fileName} ${key}`).toContain("{0}");
+        expect(
+          bundle[key]?.replace("{0}", "https://example.com"),
+          `${fileName} ${key}`
+        ).toContain("https://example.com");
+      }
+    }
+  });
 });

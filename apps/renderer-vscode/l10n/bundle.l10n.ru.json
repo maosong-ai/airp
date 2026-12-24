@@ -16,5 +16,8 @@
   "Find": "Найти",
   "Previous match": "Предыдущее совпадение",
   "Next match": "Следующее совпадение",
-  "Close": "Закрыть"
+  "Close": "Закрыть",
+  "This link uses a blocked URI scheme: {0}": "Эта ссылка использует запрещённую URI-схему: {0}",
+  "Could not find the file or folder: {0}": "Не удалось найти файл или папку: {0}",
+  "Could not open the link: {0}": "Не удалось открыть ссылку: {0}"
 }

@@ -42,3 +42,16 @@ export function hostErrorMessage(
 ): string {
   return l10n.t(key);
 }
+
+export function hostOpenHrefErrorMessage(
+  reason: "not-found" | "open-failed" | "rejected-scheme",
+  href: string
+): string {
+  if (reason === "rejected-scheme") {
+    return l10n.t("This link uses a blocked URI scheme: {0}", href);
+  }
+  if (reason === "not-found") {
+    return l10n.t("Could not find the file or folder: {0}", href);
+  }
+  return l10n.t("Could not open the link: {0}", href);
+}

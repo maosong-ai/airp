@@ -16,5 +16,8 @@
   "Find": "検索",
   "Previous match": "前の一致",
   "Next match": "次の一致",
-  "Close": "閉じる"
+  "Close": "閉じる",
+  "This link uses a blocked URI scheme: {0}": "このリンクは許可されていない URI スキームを使っています: {0}",
+  "Could not find the file or folder: {0}": "ファイルまたはフォルダーが見つかりません: {0}",
+  "Could not open the link: {0}": "リンクを開けませんでした: {0}"
 }

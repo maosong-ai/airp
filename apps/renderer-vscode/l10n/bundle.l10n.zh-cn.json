@@ -16,5 +16,8 @@
   "Find": "查找",
   "Previous match": "上一个匹配",
   "Next match": "下一个匹配",
-  "Close": "关闭"
+  "Close": "关闭",
+  "This link uses a blocked URI scheme: {0}": "此链接使用了被拒绝的 URI scheme：{0}",
+  "Could not find the file or folder: {0}": "找不到文件或目录：{0}",
+  "Could not open the link: {0}": "无法打开链接：{0}"
 }

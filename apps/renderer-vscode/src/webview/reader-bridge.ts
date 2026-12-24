@@ -91,6 +91,39 @@ function dispatchColorScheme(doc: Document, value: ColorSchemePref): void {
   doc.dispatchEvent(new CustomEvent(COLOR_SCHEME_EVENT, { detail: value }));
 }
 
+function eventElement(event: Event): Element | undefined {
+  const target = event.target;
+  if (!target) {
+    return;
+  }
+  if ((target as Node).nodeType === 1) {
+    return target as Element;
+  }
+  return (target as Node).parentElement ?? undefined;
+}
+
+/** Intercept links that leave the current document; keep `#` in-page. */
+function interceptOpenHref(
+  event: Event,
+  el: Element,
+  post: (message: WebviewToHostMessage) => void
+): void {
+  const anchor = el.closest("a[href]");
+  if (!anchor) {
+    return;
+  }
+  const href = anchor.getAttribute("href");
+  if (href === null) {
+    return;
+  }
+  const trimmed = href.trim();
+  if (trimmed === "" || trimmed.startsWith("#")) {
+    return;
+  }
+  event.preventDefault();
+  post({ type: "openHref", href });
+}
+
 interface ExportRootState {
   cancelClose: () => void;
   dispose: () => void;
@@ -176,11 +209,10 @@ export function mountReaderBridge(
   }
 
   const onClick = (event: Event) => {
-    const target = event.target;
-    if (!(target && (target as Node).nodeType === 1)) {
+    const el = eventElement(event);
+    if (!el) {
       return;
     }
-    const el = target as Element;
 
     if (el.closest("[data-airp-edit-source]")) {
       event.preventDefault();
@@ -218,7 +250,18 @@ export function mountReaderBridge(
     if (el.closest("[data-airp-open-output]")) {
       event.preventDefault();
       post({ type: "openOutput" });
+      return;
     }
+
+    interceptOpenHref(event, el, post);
+  };
+
+  const onAuxClick = (event: Event) => {
+    const mouse = event as MouseEvent;
+    if (mouse.button !== 1) {
+      return;
+    }
+    onClick(event);
   };
 
   const onKeydown = (event: Event): void => {
@@ -239,6 +282,7 @@ export function mountReaderBridge(
   };
 
   doc.addEventListener("click", onClick);
+  doc.addEventListener("auxclick", onAuxClick);
   doc.addEventListener("keydown", onKeydown);
   post({ type: "ready" });
 
@@ -285,6 +329,7 @@ export function mountReaderBridge(
     exportBindings.clear();
     findBar.dispose();
     doc.removeEventListener("click", onClick);
+    doc.removeEventListener("auxclick", onAuxClick);
     doc.removeEventListener("keydown", onKeydown);
   }
 

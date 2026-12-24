@@ -18,7 +18,11 @@ import {
 } from "vscode";
 import { colorSchemeFromThemeKind } from "./color-scheme";
 import { toDiagnosticLines } from "./diagnostic-lines";
-import { hostErrorMessage, hostUiCopy } from "./host-copy";
+import {
+  hostErrorMessage,
+  hostOpenHrefErrorMessage,
+  hostUiCopy,
+} from "./host-copy";
 import { isCursorHost } from "./host-env";
 import { buildHostShellHtml } from "./host-shell";
 import {
@@ -30,6 +34,7 @@ import type {
   HostToWebviewMessage,
   WebviewToHostMessage,
 } from "./messages";
+import { externalUriParts, openHref } from "./open-href";
 import { isAirpJsonFsPath, resolveExportDefaultPath } from "./paths";
 import type { RenderJobHandle, RenderWorkerPool } from "./render-worker-pool";
 import { buildTargetOptions } from "./target-options-build";
@@ -214,7 +219,45 @@ export class RenderSession {
     }
     if (message.type === "export") {
       await this.runExport(message.format);
+      return;
     }
+    if (message.type === "openHref") {
+      if (typeof message.href !== "string") {
+        return;
+      }
+      await this.handleOpenHref(message.href);
+    }
+  }
+
+  private async handleOpenHref(href: string): Promise<void> {
+    const documentUri = Uri.file(this.inputFsPath);
+    const owning = workspace.getWorkspaceFolder(documentUri)?.uri.fsPath;
+    const workspaceFolders = (workspace.workspaceFolders ?? []).map(
+      (folder) => folder.uri.fsPath
+    );
+    const result = await openHref(href, {
+      documentDir: path.dirname(this.inputFsPath),
+      owningWorkspaceFolder: owning,
+      workspaceFolders,
+      openExternal: async (target) => {
+        if (target.kind === "external") {
+          const parts = externalUriParts(target.href);
+          if (!parts) {
+            return false;
+          }
+          return await env.openExternal(Uri.from(parts));
+        }
+        return await env.openExternal(Uri.file(target.fsPath));
+      },
+    });
+    if (result.ok) {
+      return;
+    }
+    this.host.log.error(openHrefOutputMessage(result.reason, href));
+    window.showErrorMessage(hostOpenHrefErrorMessage(result.reason, href)).then(
+      () => undefined,
+      () => undefined
+    );
   }
 
   private async currentTargetOptions(): Promise<
@@ -413,4 +456,17 @@ export function isRenderableUri(uri: {
   fsPath: string;
 }): boolean {
   return uri.scheme === "file" && isAirpJsonFsPath(uri.fsPath);
+}
+
+function openHrefOutputMessage(
+  reason: "not-found" | "open-failed" | "rejected-scheme",
+  href: string
+): string {
+  if (reason === "rejected-scheme") {
+    return `Blocked link scheme: ${href}`;
+  }
+  if (reason === "not-found") {
+    return `Link target not found: ${href}`;
+  }
+  return `Failed to open link: ${href}`;
 }

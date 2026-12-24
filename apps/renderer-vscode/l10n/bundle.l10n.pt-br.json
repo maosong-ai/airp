@@ -16,5 +16,8 @@
   "Find": "Localizar",
   "Previous match": "Ocorrência anterior",
   "Next match": "Próxima ocorrência",
-  "Close": "Fechar"
+  "Close": "Fechar",
+  "This link uses a blocked URI scheme: {0}": "Este link usa um esquema de URI bloqueado: {0}",
+  "Could not find the file or folder: {0}": "Não foi possível encontrar o arquivo ou a pasta: {0}",
+  "Could not open the link: {0}": "Não foi possível abrir o link: {0}"
 }

@@ -16,5 +16,8 @@
   "Find": "Find",
   "Previous match": "Previous match",
   "Next match": "Next match",
-  "Close": "Close"
+  "Close": "Close",
+  "This link uses a blocked URI scheme: {0}": "This link uses a blocked URI scheme: {0}",
+  "Could not find the file or folder: {0}": "Could not find the file or folder: {0}",
+  "Could not open the link: {0}": "Could not open the link: {0}"
 }

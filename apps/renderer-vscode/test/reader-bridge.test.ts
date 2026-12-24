@@ -233,6 +233,160 @@ describe("reader-bridge", () => {
     bridge.dispose();
   });
 
+  it("posts openHref for https, relative, and sourceRefs path clicks", () => {
+    const window = new Window();
+    const { document } = window;
+    document.body.innerHTML = `
+      <a href="https://example.com/a?x=1">web</a>
+      <a href="../../apps/renderer-vscode/src/extension.ts"><span>rel</span></a>
+      <a href="schema.json">schema</a>
+    `;
+    (globalThis as { document: Document }).document =
+      document as unknown as Document;
+
+    const posted: unknown[] = [];
+    const bridge = mountReaderBridge({
+      postMessage: (message) => {
+        posted.push(message);
+      },
+    });
+    posted.length = 0;
+
+    const web = document.querySelector(
+      'a[href="https://example.com/a?x=1"]'
+    ) as unknown as HTMLAnchorElement;
+    const webClick = new window.MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+    });
+    web.dispatchEvent(webClick as unknown as Event);
+    expect(webClick.defaultPrevented).toBe(true);
+
+    const child = document.querySelector("span") as unknown as HTMLElement;
+    child.click();
+    (
+      document.querySelector('a[href="schema.json"]') as unknown as HTMLElement
+    ).click();
+
+    expect(posted).toEqual([
+      { type: "openHref", href: "https://example.com/a?x=1" },
+      {
+        type: "openHref",
+        href: "../../apps/renderer-vscode/src/extension.ts",
+      },
+      { type: "openHref", href: "schema.json" },
+    ]);
+    bridge.dispose();
+  });
+
+  it("does not post openHref for hash, empty href, or host controls", () => {
+    const window = new Window();
+    const { document } = window;
+    document.body.innerHTML = `
+      <a href="#overview">toc</a>
+      <a href="">empty</a>
+      <a href="   ">blank</a>
+      <a href="#" data-airp-open-output>Open Output</a>
+      <button type="button" data-airp-edit-source>Edit Source</button>
+      <div data-airp-export>
+        <button type="button" data-airp-export-trigger aria-expanded="false">Export</button>
+        <div data-airp-export-menu>
+          <button type="button" data-airp-export-format="html">HTML</button>
+        </div>
+      </div>
+    `;
+    (globalThis as { document: Document }).document =
+      document as unknown as Document;
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: window,
+    });
+    Object.defineProperty(globalThis, "matchMedia", {
+      configurable: true,
+      value: () => ({ matches: false }),
+    });
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: () => ({ matches: false }),
+    });
+
+    const posted: unknown[] = [];
+    const bridge = mountReaderBridge({
+      postMessage: (message) => {
+        posted.push(message);
+      },
+    });
+    posted.length = 0;
+
+    const hash = document.querySelector(
+      'a[href="#overview"]'
+    ) as unknown as HTMLAnchorElement;
+    const hashClick = new window.MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+    });
+    hash.dispatchEvent(hashClick as unknown as Event);
+    expect(hashClick.defaultPrevented).toBe(false);
+
+    (document.querySelector('a[href=""]') as unknown as HTMLElement).click();
+    (document.querySelector('a[href="   "]') as unknown as HTMLElement).click();
+    (
+      document.querySelector(
+        "[data-airp-open-output]"
+      ) as unknown as HTMLElement
+    ).click();
+    (
+      document.querySelector(
+        "[data-airp-edit-source]"
+      ) as unknown as HTMLElement
+    ).click();
+    (
+      document.querySelector(
+        "[data-airp-export-trigger]"
+      ) as unknown as HTMLElement
+    ).click();
+    (
+      document.querySelector(
+        "[data-airp-export-format]"
+      ) as unknown as HTMLElement
+    ).click();
+
+    expect(posted.some((message) => isOpenHref(message))).toBe(false);
+    expect(posted).toContainEqual({ type: "openOutput" });
+    expect(posted).toContainEqual({ type: "editSource" });
+    expect(posted).toContainEqual({ type: "export", format: "html" });
+    bridge.dispose();
+  });
+
+  it("posts openHref on middle click the same way as primary click", () => {
+    const window = new Window();
+    const { document } = window;
+    document.body.innerHTML = `<a href="https://example.com/mid">mid</a>`;
+    (globalThis as { document: Document }).document =
+      document as unknown as Document;
+
+    const posted: unknown[] = [];
+    const bridge = mountReaderBridge({
+      postMessage: (message) => {
+        posted.push(message);
+      },
+    });
+    posted.length = 0;
+
+    const link = document.querySelector("a") as unknown as HTMLAnchorElement;
+    const aux = new window.MouseEvent("auxclick", {
+      bubbles: true,
+      button: 1,
+      cancelable: true,
+    });
+    link.dispatchEvent(aux as unknown as Event);
+    expect(aux.defaultPrevented).toBe(true);
+    expect(posted).toEqual([
+      { type: "openHref", href: "https://example.com/mid" },
+    ]);
+    bridge.dispose();
+  });
+
   it("posts editSource when Edit Source is clicked", () => {
     const window = new Window();
     const { document } = window;
@@ -277,3 +431,12 @@ describe("reader-bridge", () => {
     bridge.dispose();
   });
 });
+
+function isOpenHref(message: unknown): boolean {
+  return (
+    typeof message === "object" &&
+    message !== null &&
+    "type" in message &&
+    (message as { type: unknown }).type === "openHref"
+  );
+}

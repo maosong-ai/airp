@@ -16,5 +16,8 @@
   "Find": "찾기",
   "Previous match": "이전 일치",
   "Next match": "다음 일치",
-  "Close": "닫기"
+  "Close": "닫기",
+  "This link uses a blocked URI scheme: {0}": "이 링크는 차단된 URI 스키마를 사용합니다: {0}",
+  "Could not find the file or folder: {0}": "파일 또는 폴더를 찾을 수 없습니다: {0}",
+  "Could not open the link: {0}": "링크를 열 수 없습니다: {0}"
 }

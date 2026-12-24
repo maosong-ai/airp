@@ -15,4 +15,5 @@ export type WebviewToHostMessage =
   | { type: "editSource" }
   | { type: "export"; format: ExportFormat }
   | { type: "openOutput" }
+  | { type: "openHref"; href: string }
   | { type: "placeholderReady" };
