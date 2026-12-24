@@ -68,6 +68,10 @@ rules:
       mermaid-svg: .agents/rules/project/renderer/rules/mermaid-svg.md
       missing-object-hard-fail: .agents/rules/project/renderer/rules/missing-object-hard-fail.md
       target-options: .agents/rules/project/renderer/rules/target-options.md
+  renderer-vscode:
+    path: .agents/rules/project/renderer-vscode/README.md
+    rules:
+      ui-locale: .agents/rules/project/renderer-vscode/rules/ui-locale.md
   testing:
     path: .agents/rules/project/testing/README.md
     rules:

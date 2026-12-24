@@ -28,6 +28,7 @@
 | `registry://rules.protocol` | AIRP 协议文档命名规范（SSOT） | 新增或修改 `*.airp.json`、schema 字段或协议 fixture 时，应优先遵循对应规范文档 | — |
 | `registry://rules.schema-version-routing` | Schema 版本路由规范（SSOT） | 新增/修改按 `schemaVersion` 分派的实现与 registry、判断代码应进版本文件还是 unversioned、或改协议形状 / 已有 schema 目录时，应优先遵循对应规范文档 | — |
 | `registry://rules.renderer` | Renderer 规范（SSOT） | 改 `packages/renderer*`、HTML/Markdown target、locale 敲定、Mermaid→SVG、缺物件硬失败或阅读器壳样式时，应优先遵循对应规范文档 | — |
+| `registry://rules.renderer-vscode` | VS Code 渲染器规范（SSOT） | 改 `apps/renderer-vscode` 的用户可见文案、`package.nls*`、`l10n/`、webview 注入控件，或 VS Code Output 日志时，应优先遵循对应规范文档 | — |
 | `registry://rules.rules-meta` | AGENTS.md 与 `.agents` 结构规范（SSOT） | 任何对 `AGENTS.md` 或 `.agents/**` 文件内容的新增或修改，都应优先遵循对应规范文档 | — |
 | `registry://rules.code-styles` | 通用编码规范 | 任何对本项目文件内容的新增或修改，都应优先遵循对应规范文档 | `registry://skills.code-fix` |
 | `registry://rules.testing` | 测试分层与同步规范 | 改 packages/apps 源码、fixtures、校验或 CLI 行为时，应同步 Unit/Package/E2E 测试与 case | `registry://skills.test-sync` |
