@@ -108,6 +108,7 @@ skills:
     path: .agents/skills/project/airp-build/SKILL.md
     references:
       start: .agents/skills/project/airp-build/references/start.md
+      writing: .agents/skills/project/airp-build/references/writing.md
       review: .agents/skills/project/airp-build/references/review.md
       commit: .agents/skills/project/airp-build/references/commit.md
       tdd:
