@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-25
+
+### Added
+
+- AIRP Renderer can open links
+- Sources entries can be opened as links
+
+### Changed
+
+- AIRP Renderer plugin chrome follows the editor display language (commands, settings, loading, find, toasts, and error messages)
+- Render-failure toasts stay at the top of the Renderer view and include Open Output
+- `/airp-build` asks whether to continue on a dirty worktree, lets you choose how many dual-track review rounds to run, and marks the plan implemented only after every stage is sealed
+- `/airp-plan` writes ready-to-implement plans with every implementation checklist item left unchecked
+- Project and AIRP Renderer READMEs introduce `/airp`, `/airp-plan`, `/airp-build`, and Cursor install from Open VSX
+
+### Fixed
+
+- Marketplace and Open VSX listings can open README language links (they now point at the GitHub copies)
+
 ## [1.2.0] - 2026-12-24
 
 ### Added
@@ -80,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTML and Markdown render targets with locale selection, themes, and Mermaid diagrams
 - Multilingual project READMEs
 
+[1.3.0]: https://github.com/maosong-ai/airp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/maosong-ai/airp/compare/v1.1.5...v1.2.0
 [1.1.5]: https://github.com/maosong-ai/airp/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/maosong-ai/airp/compare/v1.1.3...v1.1.4
