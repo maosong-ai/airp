@@ -11,5 +11,10 @@
   "Edit Source": "Editar origen",
   "Export": "Exportar",
   "HTML": "HTML",
-  "Markdown": "Markdown"
+  "Markdown": "Markdown",
+  "Rendering…": "Renderizando…",
+  "Find": "Buscar",
+  "Previous match": "Coincidencia anterior",
+  "Next match": "Coincidencia siguiente",
+  "Close": "Cerrar"
 }

@@ -11,5 +11,10 @@
   "Edit Source": "ソースを編集",
   "Export": "エクスポート",
   "HTML": "HTML",
-  "Markdown": "Markdown"
+  "Markdown": "Markdown",
+  "Rendering…": "レンダリング中…",
+  "Find": "検索",
+  "Previous match": "前の一致",
+  "Next match": "次の一致",
+  "Close": "閉じる"
 }

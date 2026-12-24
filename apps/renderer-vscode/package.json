@@ -55,7 +55,7 @@
     "customEditors": [
       {
         "viewType": "airp.renderer",
-        "displayName": "AIRP Renderer",
+        "displayName": "%airp.renderer.customEditor.displayName%",
         "selector": [
           {
             "filenamePattern": "*.airp.json"
@@ -67,24 +67,24 @@
     "commands": [
       {
         "command": "airp.renderer.open",
-        "title": "Open Renderer",
+        "title": "%airp.renderer.command.open%",
         "category": "AIRP"
       },
       {
         "command": "airp.renderer.editSource",
-        "title": "Edit Source",
+        "title": "%airp.renderer.command.editSource%",
         "category": "AIRP"
       }
     ],
     "configuration": {
-      "title": "AIRP Renderer",
+      "title": "%airp.renderer.configuration.title%",
       "properties": {
         "airp.renderer.rerenderDelay": {
           "type": "integer",
           "default": 1000,
           "minimum": 0,
           "scope": "resource",
-          "description": "Delay in milliseconds after an AIRP document changes before it is rendered again."
+          "description": "%airp.renderer.configuration.rerenderDelay%"
         }
       }
     },

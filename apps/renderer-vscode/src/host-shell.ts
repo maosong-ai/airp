@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { Uri, type Webview } from "vscode";
-import { customFindMarkerHtml } from "./custom-find-marker";
+import {
+  type CustomFindCopy,
+  customFindMarkerHtml,
+} from "./custom-find-marker";
 import type { DiagnosticLine } from "./diagnostic-lines";
 import { escapeHtml } from "./escape-html";
 import {
@@ -8,10 +11,13 @@ import {
   WEBVIEW_REMOVE_DEFAULT_STYLES_JS,
 } from "./webview-code-reset";
 
-export interface BuildHostShellHtmlInput {
+export interface BuildHostShellHtmlInput extends CustomFindCopy {
   diagnostics?: readonly DiagnosticLine[];
   extensionUri: Uri;
+  openOutput: string;
+  panelTitle: string;
   renderFailed: string;
+  renderFailedDetail: string;
   renderSucceeded: string;
   useCustomFind: boolean;
   webview: Webview;
@@ -43,7 +49,7 @@ export async function buildHostShellHtml(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}" />
-<title>AIRP Renderer</title>
+<title>${escapeHtml(input.panelTitle)}</title>
 <style>
 ${WEBVIEW_HOST_CSS}
 [data-airp-host-shell]{max-width:40rem;margin:3rem auto;padding:0 1.25rem}
@@ -55,14 +61,12 @@ ${WEBVIEW_HOST_CSS}
 </head>
 <body>
 <main data-airp-host-shell data-mode="error">
-<p data-airp-host-status>${escapeHtml(
-    "Render failed. See diagnostics below or open the Output channel."
-  )}</p>
+<p data-airp-host-status>${escapeHtml(input.renderFailedDetail)}</p>
 ${diagnosticsHtml}
-<a href="#" data-airp-open-output>Open Output</a>
+<a href="#" data-airp-open-output>${escapeHtml(input.openOutput)}</a>
 </main>
 <div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}"></div>
-${customFindMarkerHtml(input.useCustomFind)}
+${customFindMarkerHtml(input.useCustomFind, input)}
 <div id="toaster" class="airp-toaster"></div>
 <script>${webviewJs}</script>
 </body>

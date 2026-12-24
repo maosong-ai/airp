@@ -14,6 +14,19 @@ describe("customFindMarker", () => {
     );
   });
 
+  it("embeds host-translated find labels on the marker", () => {
+    const html = customFindMarkerHtml(true, {
+      close: "关闭",
+      find: "查找",
+      nextMatch: "下一个匹配",
+      previousMatch: "上一个匹配",
+    });
+    expect(html).toContain('data-airp-find-copy-label="查找"');
+    expect(html).toContain('data-airp-find-copy-prev="上一个匹配"');
+    expect(html).toContain('data-airp-find-copy-next="下一个匹配"');
+    expect(html).toContain('data-airp-find-copy-close="关闭"');
+  });
+
   it("reads useCustomFind from the document marker", () => {
     const window = new Window();
     const { document } = window;

@@ -4,12 +4,17 @@ import {
   buildColorSchemePrefillScript,
   type ColorSchemePref,
 } from "./color-scheme";
-import { customFindMarkerHtml } from "./custom-find-marker";
+import {
+  type CustomFindCopy,
+  customFindMarkerHtml,
+} from "./custom-find-marker";
 import { escapeHtml } from "./escape-html";
-import { buildAppHeader } from "./reader-header";
+import { buildAppHeader, type ReaderHeaderCopy } from "./reader-header";
 import { webviewHostHeadExtras } from "./webview-code-reset";
 
-export interface BuildTargetOptionsInput {
+export interface BuildTargetOptionsInput
+  extends CustomFindCopy,
+    ReaderHeaderCopy {
   colorScheme: ColorSchemePref;
   extensionUri: Uri;
   renderFailed: string;
@@ -35,12 +40,12 @@ export async function buildTargetOptions(
     "utf8"
   );
   const toastCopy = `<div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}"></div>`;
-  const customFind = customFindMarkerHtml(input.useCustomFind);
+  const customFind = customFindMarkerHtml(input.useCustomFind, input);
   return {
     extraHeadPre: buildColorSchemePrefillScript(input.colorScheme),
     extraHead: `<meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}" />\n${webviewHostHeadExtras()}`,
     extraBody: `${toastCopy}\n${customFind}\n<div id="toaster" class="airp-toaster"></div>\n<script>${webviewJs}</script>`,
-    extraAppHeader: buildAppHeader(),
+    extraAppHeader: buildAppHeader(input),
   };
 }
 

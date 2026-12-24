@@ -12,6 +12,7 @@ import {
   type WebviewPanel,
   window,
 } from "vscode";
+import { hostErrorMessage, hostUiCopy } from "./host-copy";
 import { isCursorHost } from "./host-env";
 import { panelKey } from "./paths";
 import {
@@ -23,12 +24,11 @@ import { RenderWorkerPool } from "./render-worker-pool";
 import { createVscodeLogger } from "./vscode-logger";
 
 export const VIEW_TYPE = "airp.renderer";
-const PANEL_TITLE = "AIRP Renderer";
 const TEXT_EDITOR = "default";
 const sessions = new Map<string, RenderSession>();
 
 export function activate(context: ExtensionContext): void {
-  const output = window.createOutputChannel(PANEL_TITLE);
+  const output = window.createOutputChannel(hostUiCopy().panelTitle);
   const log: Logger = createVscodeLogger(output);
   const workerPath = Uri.joinPath(
     context.extensionUri,
@@ -136,7 +136,9 @@ async function openRenderer(
   const target = uri ?? window.activeTextEditor?.document.uri;
   if (!(target && isRenderableUri(target))) {
     host.log.error("Open a *.airp.json file to render");
-    await window.showErrorMessage("Open a *.airp.json file to render");
+    await window.showErrorMessage(
+      hostErrorMessage("Open a *.airp.json file to render")
+    );
     return;
   }
   await commands.executeCommand("vscode.openWith", target, VIEW_TYPE);
@@ -151,7 +153,7 @@ async function editSource(
   if (!(target && isRenderableUri(target))) {
     host.log.error("Open a *.airp.json Renderer view to edit source");
     await window.showErrorMessage(
-      "Open a *.airp.json Renderer view to edit source"
+      hostErrorMessage("Open a *.airp.json Renderer view to edit source")
     );
     return;
   }

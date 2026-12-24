@@ -10,25 +10,33 @@ const TOGGLE_BUTTON_CLASS =
 const TOGGLE_BUTTON_STYLE =
   "border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--text-secondary)";
 
-/** App-header trailing: Edit Source + export menu. */
-export function buildAppHeader(): string {
-  return `${buildEditSourceButton()}${buildExportHeader()}`;
+export interface ReaderHeaderCopy {
+  readonly editSource: string;
+  readonly exportLabel: string;
+  readonly html: string;
+  readonly markdown: string;
 }
 
-function buildEditSourceButton(): string {
-  return `<button type="button" class="${TOGGLE_BUTTON_CLASS}" data-airp-edit-source aria-label="${escapeHtml("Edit Source")}" style="${TOGGLE_BUTTON_STYLE}">${FILE_TEXT_ICON}<span class="sr-only">${escapeHtml("Edit Source")}</span></button>`;
+/** App-header trailing: Edit Source + export menu. */
+export function buildAppHeader(copy: ReaderHeaderCopy): string {
+  return `${buildEditSourceButton(copy.editSource)}${buildExportHeader(copy)}`;
+}
+
+function buildEditSourceButton(editSource: string): string {
+  const label = escapeHtml(editSource);
+  return `<button type="button" class="${TOGGLE_BUTTON_CLASS}" data-airp-edit-source aria-label="${label}" style="${TOGGLE_BUTTON_STYLE}">${FILE_TEXT_ICON}<span class="sr-only">${label}</span></button>`;
 }
 
 /** Export icon with hover/click HTML / Markdown menu (sources-popover chrome). */
-export function buildExportHeader(): string {
-  const label = escapeHtml("Export");
+export function buildExportHeader(copy: ReaderHeaderCopy): string {
+  const label = escapeHtml(copy.exportLabel);
   return `<div data-airp-export>
   <button type="button" class="${TOGGLE_BUTTON_CLASS}" data-airp-export-trigger aria-haspopup="menu" aria-expanded="false" aria-label="${label}" style="${TOGGLE_BUTTON_STYLE}">${DOWNLOAD_ICON}<span class="sr-only">${label}</span></button>
   <div class="airp-float-panel" data-airp-export-menu role="menu" aria-hidden="true">
     <div data-airp-export-menu-header>${MENU_DOWNLOAD_ICON}<span>${label}</span></div>
     <div data-airp-export-menu-items>
-      <button type="button" role="menuitem" data-airp-export-format="html">${escapeHtml("HTML")}</button>
-      <button type="button" role="menuitem" data-airp-export-format="markdown">${escapeHtml("Markdown")}</button>
+      <button type="button" role="menuitem" data-airp-export-format="html">${escapeHtml(copy.html)}</button>
+      <button type="button" role="menuitem" data-airp-export-format="markdown">${escapeHtml(copy.markdown)}</button>
     </div>
   </div>
 </div>`;

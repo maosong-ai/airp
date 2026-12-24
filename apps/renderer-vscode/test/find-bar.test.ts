@@ -101,6 +101,11 @@ describe("mountFindBar", () => {
     expect(bar).not.toBeNull();
     expect(overlay).not.toBeNull();
     expect(bar?.hidden).toBe(true);
+    expect(
+      document
+        .querySelector("[data-airp-find-input]")
+        ?.getAttribute("aria-label")
+    ).toBe("Find");
 
     document.dispatchEvent(
       new KeyboardEvent("keydown", {
@@ -141,6 +146,29 @@ describe("mountFindBar", () => {
     expect(document.querySelector("[data-airp-find-bar]")).toBeNull();
     expect(document.querySelector("[data-airp-find-overlay]")).toBeNull();
     restoreRects();
+  });
+
+  it("uses host-injected find labels", () => {
+    const { document } = setupDoc(
+      customFindMarkerHtml(true, {
+        close: "关闭",
+        find: "查找",
+        nextMatch: "下一个匹配",
+        previousMatch: "上一个匹配",
+      })
+    );
+    const handle = mountFindBar(document);
+    expect(
+      document
+        .querySelector("[data-airp-find-input]")
+        ?.getAttribute("aria-label")
+    ).toBe("查找");
+    expect(
+      document
+        .querySelector("[data-airp-find-close]")
+        ?.getAttribute("aria-label")
+    ).toBe("关闭");
+    handle.dispose();
   });
 
   it("does not count hidden text in the match total", () => {

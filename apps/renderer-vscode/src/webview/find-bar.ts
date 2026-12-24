@@ -1,4 +1,4 @@
-import { readUseCustomFind } from "../custom-find-marker";
+import { readCustomFindCopy, readUseCustomFind } from "../custom-find-marker";
 
 export interface MountFindBarHandle {
   dispose: () => void;
@@ -142,16 +142,35 @@ export function mountFindBar(doc: Document = document): MountFindBarHandle {
   overlay.setAttribute("aria-hidden", "true");
   doc.body.appendChild(overlay);
 
+  const copy = readCustomFindCopy(doc);
   const root = doc.createElement("div");
   root.setAttribute("data-airp-find-bar", "");
   root.hidden = true;
-  root.innerHTML = `
-<input type="search" data-airp-find-input aria-label="Find" autocomplete="off" spellcheck="false" />
-<span data-airp-find-count aria-live="polite"></span>
-<button type="button" data-airp-find-prev aria-label="Previous match">↑</button>
-<button type="button" data-airp-find-next aria-label="Next match">↓</button>
-<button type="button" data-airp-find-close aria-label="Close">✕</button>
-`.trim();
+  const inputEl = doc.createElement("input");
+  inputEl.type = "search";
+  inputEl.setAttribute("data-airp-find-input", "");
+  inputEl.setAttribute("aria-label", copy.find);
+  inputEl.autocomplete = "off";
+  inputEl.spellcheck = false;
+  const countElNode = doc.createElement("span");
+  countElNode.setAttribute("data-airp-find-count", "");
+  countElNode.setAttribute("aria-live", "polite");
+  const prevEl = doc.createElement("button");
+  prevEl.type = "button";
+  prevEl.setAttribute("data-airp-find-prev", "");
+  prevEl.setAttribute("aria-label", copy.previousMatch);
+  prevEl.textContent = "↑";
+  const nextEl = doc.createElement("button");
+  nextEl.type = "button";
+  nextEl.setAttribute("data-airp-find-next", "");
+  nextEl.setAttribute("aria-label", copy.nextMatch);
+  nextEl.textContent = "↓";
+  const closeEl = doc.createElement("button");
+  closeEl.type = "button";
+  closeEl.setAttribute("data-airp-find-close", "");
+  closeEl.setAttribute("aria-label", copy.close);
+  closeEl.textContent = "✕";
+  root.append(inputEl, countElNode, prevEl, nextEl, closeEl);
   doc.body.appendChild(root);
 
   const input = root.querySelector(

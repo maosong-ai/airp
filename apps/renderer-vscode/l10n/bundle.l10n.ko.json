@@ -11,5 +11,10 @@
   "Edit Source": "소스 편집",
   "Export": "내보내기",
   "HTML": "HTML",
-  "Markdown": "Markdown"
+  "Markdown": "Markdown",
+  "Rendering…": "렌더링 중…",
+  "Find": "찾기",
+  "Previous match": "이전 일치",
+  "Next match": "다음 일치",
+  "Close": "닫기"
 }

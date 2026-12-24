@@ -18,6 +18,7 @@ import {
 } from "vscode";
 import { colorSchemeFromThemeKind } from "./color-scheme";
 import { toDiagnosticLines } from "./diagnostic-lines";
+import { hostErrorMessage, hostUiCopy } from "./host-copy";
 import { isCursorHost } from "./host-env";
 import { buildHostShellHtml } from "./host-shell";
 import {
@@ -40,11 +41,8 @@ import {
   type WatchEventKind,
 } from "./watch";
 
-const RENDER_FAILED = "Render failed";
-const RENDER_SUCCEEDED = "Render succeeded";
 const SOURCE_DELETED = "AIRP document was deleted";
 const EXPORT_FAILED = "Export failed";
-const PANEL_TITLE = "AIRP Renderer";
 const LAST_EXPORT_DIR_KEY = "airp.renderer.lastExportDir";
 const RENDERER_CONFIGURATION_SECTION = "airp.renderer";
 const RERENDER_DELAY_SETTING = "rerenderDelay";
@@ -132,11 +130,12 @@ export class RenderSession {
    * time out and then pay the ~1s iframe tax on the real HTML.
    */
   start(): void {
-    this.panel.title = PANEL_TITLE;
+    const copy = hostUiCopy();
+    this.panel.title = copy.panelTitle;
     this.placeholderTimer = setTimeout(() => {
       this.settlePlaceholder();
     }, PLACEHOLDER_READY_TIMEOUT_MS);
-    this.panel.webview.html = buildLoadingShellHtml();
+    this.panel.webview.html = buildLoadingShellHtml(copy.rendering);
     this.startWatching();
     this.runRender().catch((error: unknown) => {
       const text = error instanceof Error ? error.message : String(error);
@@ -221,11 +220,11 @@ export class RenderSession {
   private async currentTargetOptions(): Promise<
     Awaited<ReturnType<typeof buildTargetOptions>>
   > {
+    const copy = hostUiCopy();
     return await buildTargetOptions({
+      ...copy,
       colorScheme: colorSchemeFromThemeKind(window.activeColorTheme.kind),
       extensionUri: this.host.extensionUri,
-      renderFailed: RENDER_FAILED,
-      renderSucceeded: RENDER_SUCCEEDED,
       useCustomFind: isCursorHost(env.appName),
       webview: this.panel.webview,
     });
@@ -270,10 +269,9 @@ export class RenderSession {
       }
       await this.commitWebviewHtml(
         await buildHostShellHtml({
+          ...hostUiCopy(),
           extensionUri: this.host.extensionUri,
           diagnostics: lines,
-          renderFailed: RENDER_FAILED,
-          renderSucceeded: RENDER_SUCCEEDED,
           useCustomFind: isCursorHost(env.appName),
           webview: this.panel.webview,
         })
@@ -289,8 +287,11 @@ export class RenderSession {
   }
 
   private async runExport(format: ExportFormat): Promise<void> {
+    const copy = hostUiCopy();
     const filters: { [name: string]: string[] } =
-      format === "html" ? { HTML: ["html"] } : { Markdown: ["md"] };
+      format === "html"
+        ? { [copy.html]: ["html"] }
+        : { [copy.markdown]: ["md"] };
     const lastExportDir =
       this.host.context.globalState.get<string>(LAST_EXPORT_DIR_KEY);
     const uri = await window.showSaveDialog({
@@ -380,7 +381,7 @@ export class RenderSession {
     }
     if (kind === "delete") {
       this.host.log.error(SOURCE_DELETED);
-      window.showErrorMessage(SOURCE_DELETED).then(
+      window.showErrorMessage(hostErrorMessage(SOURCE_DELETED)).then(
         () => undefined,
         () => undefined
       );
