@@ -1,6 +1,6 @@
 import type { ColorSchemePref } from "./color-scheme";
 
-export type ToastKind = "failed" | "succeeded";
+export type ToastKind = "exportFailed" | "exportSucceeded" | "renderFailed";
 
 export type ExportFormat = "html" | "markdown";
 

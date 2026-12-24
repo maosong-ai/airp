@@ -264,7 +264,7 @@ export class RenderSession {
       this.logDiagnostics(result.diagnostics);
       const lines = toDiagnosticLines(result.diagnostics);
       if (keepPreviousHtml) {
-        this.post({ type: "toast", kind: "failed" });
+        this.post({ type: "toast", kind: "renderFailed" });
         return;
       }
       await this.commitWebviewHtml(
@@ -320,7 +320,7 @@ export class RenderSession {
     if (!result.ok) {
       this.logDiagnostics(result.diagnostics);
       this.host.log.error(EXPORT_FAILED);
-      this.post({ type: "toast", kind: "failed" });
+      this.post({ type: "toast", kind: "exportFailed" });
       return;
     }
     this.logDiagnostics(result.diagnostics);
@@ -330,7 +330,7 @@ export class RenderSession {
       path.dirname(uri.fsPath)
     );
     this.host.log.info(`Exported ${uri.fsPath}`);
-    this.post({ type: "toast", kind: "succeeded" });
+    this.post({ type: "toast", kind: "exportSucceeded" });
   }
 
   private startWatching(): void {

@@ -13,7 +13,7 @@ describe("reader-bridge", () => {
           <button type="button" data-airp-export-format="markdown">Markdown</button>
         </div>
       </div>
-      <div hidden data-airp-host-toast-copy data-succeeded="ok" data-failed="bad"></div>
+      <div hidden data-airp-host-toast-copy data-succeeded="ok" data-failed="bad" data-open-output="Open Output"></div>
       <div id="toaster" class="airp-toaster"></div>
     `;
     (globalThis as { document: Document }).document =
@@ -91,9 +91,10 @@ describe("reader-bridge", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(menu.getAttribute("aria-hidden")).toBe("true");
 
-    bridge.receive({ type: "toast", kind: "failed" });
+    bridge.receive({ type: "toast", kind: "exportFailed" });
     const toast = document.querySelector(".airp-toast");
     expect(toast?.textContent).toBe("bad");
+    expect(toast?.querySelector("[data-airp-open-output]")).toBeNull();
 
     bridge.dispose();
   });
@@ -178,7 +179,7 @@ describe("reader-bridge", () => {
       <main data-airp-host-shell data-mode="error">
         <a href="#" data-airp-open-output>Open Output</a>
       </main>
-      <div hidden data-airp-host-toast-copy data-succeeded="ok" data-failed="bad"></div>
+      <div hidden data-airp-host-toast-copy data-succeeded="ok" data-failed="bad" data-open-output="Open Output"></div>
       <div id="toaster" class="airp-toaster"></div>
     `;
     (globalThis as { document: Document }).document =
@@ -190,10 +191,45 @@ describe("reader-bridge", () => {
         posted.push(message);
       },
     });
-    expect(document.querySelector(".airp-toast")?.textContent).toBe("bad");
-    const link = document.querySelector("[data-airp-open-output]");
+    const toast = document.querySelector(".airp-toast");
+    expect(toast?.querySelector("h2")?.textContent).toBe("bad");
+    const toastLink = toast?.querySelector("[data-airp-open-output]");
+    expect(toastLink?.textContent).toBe("Open Output");
+    (toastLink as unknown as { click: () => void }).click();
+    expect(posted).toContainEqual({ type: "openOutput" });
+    bridge.dispose();
+  });
+
+  it("adds Open Output only on render-failed toasts", () => {
+    const window = new Window();
+    const { document } = window;
+    document.body.innerHTML = `
+      <div hidden data-airp-host-toast-copy data-succeeded="ok" data-failed="bad" data-open-output="Open Output"></div>
+      <div id="toaster" class="airp-toaster"></div>
+    `;
+    (globalThis as { document: Document }).document =
+      document as unknown as Document;
+
+    const posted: unknown[] = [];
+    const bridge = mountReaderBridge({
+      postMessage: (message) => {
+        posted.push(message);
+      },
+    });
+
+    bridge.receive({ type: "toast", kind: "renderFailed" });
+    const toast = document.querySelector(".airp-toast");
+    expect(toast?.querySelector("h2")?.textContent).toBe("bad");
+    const link = toast?.querySelector("[data-airp-open-output]");
+    expect(link?.textContent).toBe("Open Output");
     (link as unknown as { click: () => void }).click();
     expect(posted).toContainEqual({ type: "openOutput" });
+
+    bridge.receive({ type: "toast", kind: "exportSucceeded" });
+    const toasts = document.querySelectorAll(".airp-toast");
+    expect(toasts).toHaveLength(2);
+    expect(toasts[1]?.querySelector("[data-airp-open-output]")).toBeNull();
+    expect(toasts[1]?.textContent).toBe("ok");
     bridge.dispose();
   });
 

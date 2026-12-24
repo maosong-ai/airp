@@ -17,6 +17,7 @@ export interface BuildTargetOptionsInput
     ReaderHeaderCopy {
   colorScheme: ColorSchemePref;
   extensionUri: Uri;
+  openOutput: string;
   renderFailed: string;
   renderSucceeded: string;
   useCustomFind: boolean;
@@ -39,7 +40,7 @@ export async function buildTargetOptions(
     Uri.joinPath(input.extensionUri, "dist", "webview.js").fsPath,
     "utf8"
   );
-  const toastCopy = `<div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}"></div>`;
+  const toastCopy = `<div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}" data-open-output="${escapeHtml(input.openOutput)}"></div>`;
   const customFind = customFindMarkerHtml(input.useCustomFind, input);
   return {
     extraHeadPre: buildColorSchemePrefillScript(input.colorScheme),

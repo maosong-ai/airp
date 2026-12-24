@@ -2,6 +2,7 @@ import { COLOR_SCHEME_EVENT, type ColorSchemePref } from "../color-scheme";
 import type {
   ExportFormat,
   HostToWebviewMessage,
+  ToastKind,
   WebviewToHostMessage,
 } from "../messages";
 import { mountFindBar } from "./find-bar";
@@ -164,8 +165,9 @@ export function mountReaderBridge(
   const findBar = mountFindBar(doc);
   const toastCopyEl = doc.querySelector("[data-airp-host-toast-copy]");
   const toastCopy = {
-    renderSucceeded: toastCopyEl?.getAttribute("data-succeeded")?.trim() ?? "",
+    openOutput: toastCopyEl?.getAttribute("data-open-output")?.trim() ?? "",
     renderFailed: toastCopyEl?.getAttribute("data-failed")?.trim() ?? "",
+    renderSucceeded: toastCopyEl?.getAttribute("data-succeeded")?.trim() ?? "",
   };
 
   for (const node of doc.querySelectorAll("[data-airp-export]")) {
@@ -240,10 +242,16 @@ export function mountReaderBridge(
   doc.addEventListener("keydown", onKeydown);
   post({ type: "ready" });
 
-  function showToast(kind: "succeeded" | "failed"): void {
+  function showToast(kind: ToastKind): void {
     const title =
-      kind === "succeeded" ? toastCopy.renderSucceeded : toastCopy.renderFailed;
-    const timer = showHostToast(doc, { kind, title });
+      kind === "exportSucceeded"
+        ? toastCopy.renderSucceeded
+        : toastCopy.renderFailed;
+    const timer = showHostToast(doc, {
+      kind,
+      openOutput: kind === "renderFailed" ? toastCopy.openOutput : undefined,
+      title,
+    });
     if (timer !== undefined) {
       toastTimers.push(timer);
     }
@@ -253,7 +261,7 @@ export function mountReaderBridge(
     "[data-airp-host-shell]"
   ) as HTMLElement | null;
   if (hostShell?.dataset.mode === "error") {
-    showToast("failed");
+    showToast("renderFailed");
   }
 
   function receive(message: HostToWebviewMessage): void {

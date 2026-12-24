@@ -32,4 +32,18 @@ describe("hostInjectedCss", () => {
     expect(css).not.toContain("::highlight(");
     expect(css).not.toContain("mark[data-airp-find-mark]");
   });
+
+  it("places the toaster at the top center and keeps toast clicks", () => {
+    const css = hostInjectedCss();
+    const toasterRule = css
+      .split("\n")
+      .find((line) => line.startsWith(".airp-toaster{"));
+    expect(toasterRule).toContain("top:0.75rem");
+    expect(toasterRule).toContain("left:50%");
+    expect(toasterRule).toContain("translateX(-50%)");
+    expect(toasterRule).toContain("z-index:100");
+    expect(toasterRule).not.toContain("pointer-events");
+    expect(toasterRule).not.toContain("bottom:");
+    expect(css).toContain(".airp-toast a{");
+  });
 });

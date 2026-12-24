@@ -65,7 +65,7 @@ ${WEBVIEW_HOST_CSS}
 ${diagnosticsHtml}
 <a href="#" data-airp-open-output>${escapeHtml(input.openOutput)}</a>
 </main>
-<div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}"></div>
+<div hidden data-airp-host-toast-copy data-succeeded="${escapeHtml(input.renderSucceeded)}" data-failed="${escapeHtml(input.renderFailed)}" data-open-output="${escapeHtml(input.openOutput)}"></div>
 ${customFindMarkerHtml(input.useCustomFind, input)}
 <div id="toaster" class="airp-toaster"></div>
 <script>${webviewJs}</script>

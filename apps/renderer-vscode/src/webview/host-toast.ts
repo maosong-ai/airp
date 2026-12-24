@@ -1,8 +1,9 @@
 import type { ToastKind } from "../messages";
 
 const DURATION_MS: Record<ToastKind, number> = {
-  failed: 5000,
-  succeeded: 3000,
+  exportFailed: 8000,
+  exportSucceeded: 3000,
+  renderFailed: 8000,
 };
 
 /** Remove a toast node after its duration. */
@@ -15,25 +16,36 @@ export function dismissHostToast(toastEl: HTMLElement): void {
 /** Host toast in `#toaster` / `.airp-toaster`. */
 export function showHostToast(
   doc: Document,
-  options: { kind: ToastKind; title: string }
+  options: { kind: ToastKind; openOutput?: string; title: string }
 ): ReturnType<typeof setTimeout> | undefined {
   const title = options.title.trim();
   if (!title) {
     return undefined;
   }
   const toaster = ensureToaster(doc);
-  const category = options.kind === "succeeded" ? "success" : "error";
+  const succeeded = options.kind === "exportSucceeded";
+  const category = succeeded ? "success" : "error";
   const durationMs = DURATION_MS[options.kind];
 
   const toastEl = doc.createElement("div");
   toastEl.className = "airp-toast";
-  toastEl.setAttribute("role", category === "error" ? "alert" : "status");
+  toastEl.setAttribute("role", succeeded ? "status" : "alert");
   toastEl.setAttribute("aria-atomic", "true");
   toastEl.dataset.category = category;
 
   const heading = doc.createElement("h2");
   heading.textContent = title;
   toastEl.append(heading);
+
+  const openOutput = options.openOutput?.trim() ?? "";
+  if (options.kind === "renderFailed" && openOutput) {
+    const link = doc.createElement("a");
+    link.href = "#";
+    link.setAttribute("data-airp-open-output", "");
+    link.textContent = openOutput;
+    toastEl.append(link);
+  }
+
   toaster.append(toastEl);
 
   return globalThis.setTimeout(() => {

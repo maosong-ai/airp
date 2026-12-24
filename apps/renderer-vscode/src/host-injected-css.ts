@@ -29,10 +29,11 @@ html.dark [data-airp-find-prev]:hover,html.dark [data-airp-find-next]:hover,html
 [data-airp-find-overlay]{position:fixed;inset:0;z-index:75;pointer-events:none;overflow:hidden}
 [data-airp-find-hit]{position:absolute;box-sizing:border-box;border:2px solid #ca8a04;border-radius:2px;background:transparent;box-shadow:0 0 0 1px color-mix(in oklab,#ca8a04 55%,transparent)}
 [data-airp-find-hit][data-current]{border-width:2.5px;border-color:#ea580c;box-shadow:0 0 0 2px color-mix(in oklab,#ea580c 50%,transparent)}
-.airp-toaster{position:fixed;right:1rem;bottom:1rem;z-index:100;display:flex;flex-direction:column;gap:0.5rem;pointer-events:none}
-.airp-toast{pointer-events:auto;display:flex;align-items:flex-start;gap:0.5rem;min-width:12rem;max-width:20rem;padding:0.75rem 0.9rem;border-radius:0.75rem;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-shadow:var(--shadow-float)}
+.airp-toaster{position:fixed;top:0.75rem;left:50%;z-index:100;display:flex;flex-direction:column;align-items:center;gap:0.5rem;transform:translateX(-50%)}
+.airp-toast{display:flex;align-items:center;gap:0.75rem;min-width:12rem;max-width:20rem;padding:0.75rem 0.9rem;border-radius:0.75rem;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-shadow:var(--shadow-float)}
 .airp-toast[data-category="error"]{border-color:#ef4444}
 .airp-toast[data-category="success"]{border-color:#22c55e}
 .airp-toast h2{margin:0;font-size:0.875rem;font-weight:600}
+.airp-toast a{color:#0ea5e9;font-size:0.875rem;font-weight:500;white-space:nowrap}
 `.trim();
 }
