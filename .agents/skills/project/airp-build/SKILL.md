@@ -1,6 +1,6 @@
 ---
 name: airp-build
-description: skill 1.1.5 · schema 1.1.0 — 按用户点名的一份待实施 AIRP 方案文档，从第一段还没封口的阶段开始落地。一次只做这一段。
+description: skill 1.2.0 · schema 1.1.0 — 按用户点名的一份待实施 AIRP 方案文档，从第一段还没封口的阶段开始落地。一次只做这一段。
 disable-model-invocation: true
 ---
 

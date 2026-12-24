@@ -7,14 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
 ### Added
 
-- `/airp-plan` Skill writes a human-readable AIRP plan as a draft or a ready-to-implement document, with stages, per-stage tests, and a completion switch
-- `/airp-build` Skill implements a named ready-to-implement AIRP plan one stage at a time
+- `/airp-plan` Skill writes one human-readable AIRP plan document as a draft or a ready-to-implement plan, with stages, per-stage tests, and a stage completion switch
+- `/airp-build` Skill implements a named ready-to-implement AIRP plan one unfinished stage at a time
 - Other Skills can invoke `/airp` to persist an AIRP document
 
 ### Changed
 
+- `/airp` Skill can start when you ask to write or update an AIRP document
 - `/airp` Skill writes Schema Version `1.1.0` AIRP documents only; updating a document with another Schema Version leaves that file unchanged
 - HTML section titles are underlined at every level
 - HTML file trees show annotations next to change badges
@@ -77,6 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTML and Markdown render targets with locale selection, themes, and Mermaid diagrams
 - Multilingual project READMEs
 
+[1.2.0]: https://github.com/maosong-ai/airp/compare/v1.1.5...v1.2.0
 [1.1.5]: https://github.com/maosong-ai/airp/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/maosong-ai/airp/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/maosong-ai/airp/compare/v1.1.2...v1.1.3
