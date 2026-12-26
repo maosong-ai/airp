@@ -105,12 +105,15 @@ skills:
         README: .agents/skills/project/airp-plan/references/tdd/README.md
         mocking: .agents/skills/project/airp-plan/references/tdd/mocking.md
         tests: .agents/skills/project/airp-plan/references/tdd/tests.md
+      review:
+        README: .agents/skills/project/airp-plan/references/review/README.md
   airp-build:
     path: .agents/skills/project/airp-build/SKILL.md
     README: .agents/skills/project/airp-build/README.md
     references:
       start: .agents/skills/project/airp-build/references/start.md
-      writing: .agents/skills/project/airp-build/references/writing.md
+      writing:
+        README: .agents/skills/project/airp-build/references/writing/README.md
       review:
         README: .agents/skills/project/airp-build/references/review/README.md
       git-commit: .agents/skills/project/airp-build/references/git-commit.md

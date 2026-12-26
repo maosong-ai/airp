@@ -14,7 +14,7 @@ Il Markdown generato dall’IA è spesso piatto e sparso, e si legge male. L’H
 | --- | --- |
 | **Skill `/airp`** | Per qualsiasi scenario e ambito: trasformare discussione, materiali o requisiti in un report AIRP o un documento di piano dalla struttura chiara. |
 | **Skill `/airp-plan`** | Per lo sviluppo software: raccogliere la discussione o i materiali indicati in un piano per le persone. Esporre contesto e stato attuale, scrivere con chiarezza il piano e il perimetro delle modifiche, analizzare limiti, rischi e punti aperti. Può progettare le fasi di attuazione e un piano di test; i test seguono TDD per impostazione predefinita. |
-| **Skill `/airp-build`** | Seguire il piano di attuazione scritto da `/airp-plan` e consegnare a fasi: scrivere i test, attuare, fare la verifica a doppio binario e progettare un piano di commit git. |
+| **Skill `/airp-build`** | Seguire il piano di attuazione scritto da `/airp-plan` e consegnare a fasi: scrivere i test, attuare, fare la revisione del codice e progettare un piano di commit git. |
 | **AIRP Renderer** | Con l’estensione VS Code, presentare il documento come HTML con impaginazione professionale e aspetto curato. Quando serve condividerlo, esportare HTML (leggibile offline) o Markdown. |
 
 ## Avvio rapido

@@ -14,7 +14,7 @@ AI-generated Markdown is often flat and scattered, and hard to read. HTML looks 
 | --- | --- |
 | **`/airp` Skill** | For any scenario or line of work, turn discussion, source material, or requirements into a clearly structured AIRP report or plan document. |
 | **`/airp-plan` Skill** | For software development, gather discussion or specified materials into a plan people can read: set out background and current state, write the plan and the scope of changes, and analyze limits, risks, and open questions. It can design implementation phases and a test plan; tests default to TDD. |
-| **`/airp-build` Skill** | Follow the implementation plan written by `/airp-plan`, and deliver in phases: write tests, carry out the implementation, run dual-track review, and design a git commit plan. |
+| **`/airp-build` Skill** | Follow the implementation plan written by `/airp-plan`, and deliver in phases: write tests, carry out the implementation, run the review stage, and design a git commit plan. |
 | **AIRP Renderer** | Via the VS Code extension, present the document as professionally laid-out, refined HTML. When you need to share, export HTML (readable offline) or Markdown. |
 
 ## Quick start
