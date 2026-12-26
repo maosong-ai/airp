@@ -88,8 +88,8 @@ skills:
       mermaid-authoring: .agents/skills/project/airp/references/mermaid-authoring.md
   airp-plan:
     path: .agents/skills/project/airp-plan/SKILL.md
+    README: .agents/skills/project/airp-plan/README.md
     references:
-      ready-to-implement: .agents/skills/project/airp-plan/references/ready-to-implement.md
       writing:
         README: .agents/skills/project/airp-plan/references/writing/README.md
         appendix: .agents/skills/project/airp-plan/references/writing/appendix.md
@@ -100,17 +100,20 @@ skills:
         implementation: .agents/skills/project/airp-plan/references/writing/implementation.md
         references: .agents/skills/project/airp-plan/references/writing/references.md
         solution: .agents/skills/project/airp-plan/references/writing/solution.md
+        status: .agents/skills/project/airp-plan/references/writing/status.md
       tdd:
         README: .agents/skills/project/airp-plan/references/tdd/README.md
         mocking: .agents/skills/project/airp-plan/references/tdd/mocking.md
         tests: .agents/skills/project/airp-plan/references/tdd/tests.md
   airp-build:
     path: .agents/skills/project/airp-build/SKILL.md
+    README: .agents/skills/project/airp-build/README.md
     references:
       start: .agents/skills/project/airp-build/references/start.md
       writing: .agents/skills/project/airp-build/references/writing.md
-      review: .agents/skills/project/airp-build/references/review.md
-      commit: .agents/skills/project/airp-build/references/commit.md
+      review:
+        README: .agents/skills/project/airp-build/references/review/README.md
+      git-commit: .agents/skills/project/airp-build/references/git-commit.md
       tdd:
         README: .agents/skills/project/airp-build/references/tdd/README.md
         mocking: .agents/skills/project/airp-build/references/tdd/mocking.md
