@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "/airp-remember：聊天中途记下该留的事",
+    "subtitle": "新增只在用户点名时运行的备忘 Skill。备忘默认落到 `.docs/airp-remember/`。各语言 README 增加入口。",
+    "kind": "plan-review",
+    "tags": [
+      "待实施"
+    ],
+    "sourceRefs": [
+      {
+        "@id": "qooxmdxq4e",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/SKILL.md",
+        "label": "/airp-plan"
+      },
+      {
+        "@id": "3ofjd8fbfw",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/references/writing/README.md",
+        "label": "/airp-plan 写法"
+      },
+      {
+        "@id": "4sgpyui5pu",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/README.md",
+        "label": "/airp-plan 编写规则"
+      },
+      {
+        "@id": "5uiv6glsfn",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/references/writing/references.md",
+        "label": "/airp-plan 参考资料写法"
+      },
+      {
+        "@id": "bw9c2tvyrh",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/references/writing/background.md",
+        "label": "/airp-plan 背景和现状写法"
+      }
+    ],
+    "createdAt": "2026-12-27T11:45:51.548Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "updatedAt": "2026-12-27T13:21:44.060Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>"
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "19m4ibttn0",
+      "type": "section",
+      "level": 1,
+      "title": "背景和现状",
+      "lead": "现在没有聊天中途专用的备忘 Skill。要留下的事混在当前输入里，还容易和正在跑的其它 Skill 抢落盘。",
+      "children": [
+        {
+          "@id": "dib8sqrhso",
+          "type": "paragraph",
+          "text": "用户会在聊天中途突然要记下想法或重要事项。调用时，当前聊天框里往往同时有该留的事，也有不必留下的短句。仓库里已有 `/airp` 负责把 AIRP 文档写成文件，已有 `/airp-plan` 把讨论收成方案。备忘不是方案，也不能按方案那套「选定之前不落盘」来写。"
+        },
+        {
+          "@id": "rkp93mxe6p",
+          "type": "bulletList",
+          "items": [
+            "六个栏目、隔离做法、落盘目录和 README 入口已定。",
+            "聊天里经常同时有其它 Skill 在跑。有的 Skill 规定中途不落盘。备忘若被这条规定拦住，或反过来打断对方，都不能用。",
+            "写盘和收尾是 `/airp` 的能力。命令跑不跑由当前执行决定；绕过命令行直接写盘时，`/airp` 也拦不住。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "iogbc9dbqu",
+      "type": "section",
+      "level": 1,
+      "title": "方案说明",
+      "lead": "做完后，用户点名 `/airp-remember`，就能把当前聊天框里该留的事写成备忘，默认落到 `.docs/airp-remember/`，并且不打断原来在进行的事。",
+      "children": [
+        {
+          "@id": "eoilty1z8m",
+          "type": "paragraph",
+          "text": "Skill 架构全面复用 `/airp-plan`。每个文件的内容布局和写法结构也全面参考对应文件。隔离里，流程和关键位置提醒是主动方案；用命令行写盘是被动方案。记什么按下面的标准执行。备忘按六个固定栏目来写，栏目细节已定。各语言 README 的功能表增加 `/airp-remember` 入口。"
+        },
+        {
+          "@id": "hb5jx86v11",
+          "type": "section",
+          "level": 2,
+          "title": "Skill 架构",
+          "lead": "全面复用 `/airp-plan` 的架构。每个文件的内容布局和写法结构都对照对应文件。具体内容按备忘来写。",
+          "children": [
+            {
+              "@id": "fps36noq0c",
+              "type": "bulletList",
+              "items": [
+                "复用目录和文件组织、工作流模式、提示词组织方式、写法架构。每个文件的内容布局和写法结构全面参考 `/airp-plan` 的对应文件。",
+                "栏目、顺序、写法细节、具体工作流、提示词细节，按备忘自己的情况调整。",
+                "实施时做进 `/airp-remember` 自己的包。",
+                "不搬测试驱动开发和评审。",
+                "必须学会 `/airp-plan` 的多语言写法。中文不是定死的。栏目名和固定说法按文档语言写出同一意思。JSON 字段和积木类型不译。文档语言跟 `/airp` 敲定的 `i18n.locale`。"
+              ]
+            },
+            {
+              "@id": "px35qy5ia9",
+              "type": "heading",
+              "level": 4,
+              "text": "每个文件对照谁"
+            },
+            {
+              "@id": "wlcfcag5l2",
+              "type": "paragraph",
+              "text": "有同名或同职责文件时，对照那一份。没有同名文件时，仍按 `/airp-plan` 写法文件的布局和写法结构来写。"
+            },
+            {
+              "@id": "961r3danqt",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "4s07k9umac",
+                  "key": "file",
+                  "label": "备忘文件"
+                },
+                {
+                  "@id": "ulnt6nmdry",
+                  "key": "from",
+                  "label": "对照"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "clcb6ipq8t",
+                  "file": "`SKILL.md`",
+                  "from": "`/airp-plan` 的 `SKILL.md`"
+                },
+                {
+                  "@id": "yt4w7wkq9c",
+                  "file": "`README.md`",
+                  "from": "`/airp-plan` 的 `README.md`"
+                },
+                {
+                  "@id": "au0ly6joif",
+                  "file": "`references/writing/README.md`",
+                  "from": "`/airp-plan` 的写法总则"
+                },
+                {
+                  "@id": "boag5zah9l",
+                  "file": "`references/writing/references.md`",
+                  "from": "`/airp-plan` 的参考资料写法"
+                },
+                {
+                  "@id": "m1q8yi6akz",
+                  "file": "`references/writing/background.md`",
+                  "from": "`/airp-plan` 的背景和现状写法"
+                },
+                {
+                  "@id": "zf9s8b9yu6",
+                  "file": "`title.md`、`subtitle.md`、`purpose.md`、`original.md`",
+                  "from": "没有同名文件。布局和写法结构仍按 `/airp-plan` 写法文件来"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "f93i1ntivi",
+          "type": "section",
+          "level": 2,
+          "title": "Skill 隔离",
+          "lead": "备忘和当前聊天里其它事项分开。其它 Skill 不点名。流程和关键位置提醒是主动方案，由本 Skill 写入。用命令行写盘是被动方案。",
+          "children": [
+            {
+              "@id": "51wpnkksxo",
+              "type": "callout",
+              "variant": "warning",
+              "title": "命令行写盘是被动方案",
+              "body": "写盘和收尾是 `/airp` 的能力，`/airp-remember` 控制不了。跑不跑命令由当前执行决定。执行绕过命令行直接写盘时，`/airp` 也拦不住。这一层不能当兜底。"
+            },
+            {
+              "@id": "d0j3fsz7fo",
+              "type": "heading",
+              "level": 4,
+              "text": "要达到的结果"
+            },
+            {
+              "@id": "uxjh8ojfux",
+              "type": "bulletList",
+              "items": [
+                "不中断其它 Skill，其它 Skill 也不打断备忘。",
+                "其它事项即使规定中途不落盘，也只约束那些事项自己的交付。不阻止备忘落盘。备忘落盘也不表示那些事项已经确认或可以落盘。",
+                "当前聊天框里判断不出该记的事时，不落盘，并告诉用户。不落盘也不表示其它事项已经确认或可以落盘。"
+              ]
+            },
+            {
+              "@id": "t5revwec72",
+              "type": "heading",
+              "level": 4,
+              "text": "流程"
+            },
+            {
+              "@id": "0c1bvwo2n4",
+              "type": "flowSteps",
+              "steps": [
+                {
+                  "@id": "3q3x2bzy1n",
+                  "title": "用户点名调用",
+                  "description": "只在用户点名时运行。其它 Skill 不会自行拉起备忘。"
+                },
+                {
+                  "@id": "bxlynspgac",
+                  "title": "按记录标准处理当前框",
+                  "description": "只处理当前聊天框里的用户原文。判断不出一件该记的事时，不落盘，并告诉用户。"
+                },
+                {
+                  "@id": "1ay24drb60",
+                  "title": "有该记的事则写出备忘并落盘",
+                  "description": "走 `/airp` 现有命令行，正式文件默认落到 `.docs/airp-remember/`。这一步没做完不交回。"
+                },
+                {
+                  "@id": "vdnz1ihyg8",
+                  "title": "交回原来的事",
+                  "description": "无论落盘与否，当前聊天里原来在进行的事照常继续。"
+                }
+              ]
+            },
+            {
+              "@id": "iglufa48dp",
+              "type": "heading",
+              "level": 4,
+              "text": "搭配各管什么"
+            },
+            {
+              "@id": "uzjadz17fo",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "n46ffdez4b",
+                  "key": "part",
+                  "label": "做法"
+                },
+                {
+                  "@id": "m2lioytoyw",
+                  "key": "why",
+                  "label": "作用"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "ezo4r97m02",
+                  "part": "只在用户点名时运行",
+                  "why": "主动方案。其它 Skill 不会自行拉起备忘。"
+                },
+                {
+                  "@id": "je5kzlhphu",
+                  "part": "先处理备忘，再交回原来的事",
+                  "why": "主动方案。有该记的事就落盘；判断不出就不落盘并告诉用户。这一步没做完不交回。"
+                },
+                {
+                  "@id": "izrejlgwvb",
+                  "part": "契约、落盘、交回三处各写一句短规则",
+                  "why": "主动方案。卡在会出事的步骤上，避免只在开头声明一次。"
+                },
+                {
+                  "@id": "xvg4rkh8hu",
+                  "part": "落盘走 `/airp` 现有命令行",
+                  "why": "被动方案。真正写出文件。写盘是 `/airp` 的能力，本 Skill 控制不了。备忘不套用方案那套选定后才落盘的门禁。"
+                }
+              ]
+            },
+            {
+              "@id": "uvno8afg51",
+              "type": "paragraph",
+              "text": "一句总原则不够。命令行能写出文件，但跑不跑命令仍由当前执行决定；绕过命令行直接写盘时，`/airp` 也拦不住。所以主动方案的流程、关键位置提醒，要和被动方案的落盘命令一起用。"
+            },
+            {
+              "@id": "fd0q12bnc7",
+              "type": "heading",
+              "level": 4,
+              "text": "写进 Skill 的短规则"
+            },
+            {
+              "@id": "5fjvy4t94a",
+              "type": "paragraph",
+              "text": "三处都要写。意思固定，实施时按下面原文写入对应位置。"
+            },
+            {
+              "@id": "jndsrbm17v",
+              "type": "code",
+              "language": "markdown",
+              "filename": "契约",
+              "code": "本 Skill 只写备忘记录，供以后回忆。不代替当前聊天里其它事项的交付，也不把那些事项写成已确认或已执行。"
+            },
+            {
+              "@id": "xq0i29fqwq",
+              "type": "code",
+              "language": "markdown",
+              "filename": "落盘",
+              "code": "用户调用本 Skill，即要求处理当前聊天框。从当前聊天框里判断不出一件该记的事时，不落盘，并告诉用户：从你刚输入的内容中，没有可记录的备忘。有该记的事时，按 `/airp` 的命令行落盘，正式文件默认落到 `.docs/airp-remember/`。当前聊天里其它事项即使尚未确认、或规定暂不落盘，也只约束那些事项自己的交付，不阻止本次备忘落盘。本次落盘也不表示那些事项已经确认或可以落盘。"
+            },
+            {
+              "@id": "849t9wcqd6",
+              "type": "code",
+              "language": "markdown",
+              "filename": "交回",
+              "code": "备忘这一步结束后，当前聊天里原来在进行的事照常继续。"
+            },
+            {
+              "@id": "wj9t1p7blj",
+              "type": "heading",
+              "level": 4,
+              "text": "工作流"
+            },
+            {
+              "@id": "c2l7zzcqxd",
+              "type": "numberedList",
+              "items": [
+                "按记录标准处理当前聊天框。判断不出一件该记的事时，不落盘，并告诉用户；有该记的事时，按六个栏目写出备忘并落盘。",
+                "交回：原来在进行的事照常继续。"
+              ]
+            },
+            {
+              "@id": "gen27u6ocw",
+              "type": "heading",
+              "level": 4,
+              "text": "单独不够用的做法"
+            },
+            {
+              "@id": "ci1bg819mj",
+              "type": "bulletList",
+              "items": [
+                "只在开头写一句总原则：做到落盘、交回时容易被忘掉。",
+                "只重复提示词：仍挡不住当前执行听从其它事项的「先别写」。",
+                "只换单独目录：最多减少备忘被误当成方案，解决不了中断，也解决不了拒写。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "u2oyg2saeg",
+          "type": "section",
+          "level": 2,
+          "title": "记什么",
+          "lead": "只从当前聊天框的用户原文里找出该留的事。上下文主要补「背景和现状」。目的和想法以当前框原文为准。",
+          "children": [
+            {
+              "@id": "vwf19meusz",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "r9uxft2jrs",
+                  "key": "材料",
+                  "value": "当前聊天框里的用户原文。`/airp-remember` 本身不记。"
+                },
+                {
+                  "@id": "kex2gy08tx",
+                  "key": "不取",
+                  "value": "更早聊天里、当前框没有写下的想法。也不靠命令出现的位置圈材料。"
+                },
+                {
+                  "@id": "jfrk1p3zti",
+                  "key": "上下文",
+                  "value": "主要补「背景和现状」。当前框没写目的时，再用上下文补一句动机。不改写用户原意，也不另补一件当前框里没有的事。"
+                }
+              ]
+            },
+            {
+              "@id": "g1q33a0c6g",
+              "type": "heading",
+              "level": 4,
+              "text": "怎样判断一件事"
+            },
+            {
+              "@id": "5befbssf6v",
+              "type": "paragraph",
+              "text": "把当前原文按意思切开。是否在回答问题，不作为记或不记的标准。例子里的短句只用来核对，见附录。"
+            },
+            {
+              "@id": "kqxakn76fg",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "or7nfry1d4",
+                  "key": "see",
+                  "label": "切开后看到什么"
+                },
+                {
+                  "@id": "b0nud8erlw",
+                  "key": "do",
+                  "label": "怎么处理"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "2sy0e2ii2c",
+                  "see": "有具体对象，也有具体内容。过后单独看，仍能想起当时要记下的是这件事。",
+                  "do": "记"
+                },
+                {
+                  "@id": "mkdepr7fl2",
+                  "see": "拿出来后看不出具体对象，也看不出具体内容。",
+                  "do": "不记"
+                },
+                {
+                  "@id": "qds8c5q8dz",
+                  "see": "同一框里有的段落该记，有的不该记。",
+                  "do": "只记该记的段落"
+                }
+              ]
+            },
+            {
+              "@id": "bclu4bekdx",
+              "type": "heading",
+              "level": 4,
+              "text": "一份还是多份"
+            },
+            {
+              "@id": "ptbf9aw4zh",
+              "type": "bulletList",
+              "items": [
+                "相邻段落说同一对象、同一件事：合成一份。",
+                "对象或事情换了：另开一份。一次可以记多份。",
+                "同一件事里既有当前结论，也有以后要处理的内容：仍是一份。"
+              ]
+            },
+            {
+              "@id": "73rb51axic",
+              "type": "heading",
+              "level": 4,
+              "text": "每份从哪取材"
+            },
+            {
+              "@id": "xr1xs4d7wq",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "5dm3m6nayz",
+                  "key": "背景和现状",
+                  "value": "用聊天上下文补，让以后看得懂当时的现场。"
+                },
+                {
+                  "@id": "j479wuo4yt",
+                  "key": "目的和想法",
+                  "value": "以这一份对应的用户原文为准。想法和做法从原文取。原文没有做法，就不写做法。原文没写目的时，再用上下文补一句动机，不另编用户没表达过的目的。"
+                },
+                {
+                  "@id": "20osi5xypf",
+                  "key": "原文",
+                  "value": "用户原文收这一份对应的用户原话。AI 原文收用户原文上一条 AI 原文；没有就不记。"
+                }
+              ]
+            },
+            {
+              "@id": "0xga8n8d1d",
+              "type": "heading",
+              "level": 4,
+              "text": "落盘"
+            },
+            {
+              "@id": "3moep901uo",
+              "type": "paragraph",
+              "text": "从当前聊天框里判断不出一件该记的事时，不落盘。整框都判断不出时的例子见附录。"
+            },
+            {
+              "@id": "h2nsnksjdx",
+              "type": "paragraph",
+              "text": "不落盘时告诉用户："
+            },
+            {
+              "@id": "rflk34m0r3",
+              "type": "code",
+              "language": "text",
+              "filename": "不落盘时告知用户",
+              "code": "从你刚输入的内容中，没有可记录的备忘。"
+            },
+            {
+              "@id": "5gz35zycsy",
+              "type": "paragraph",
+              "text": "有该记的事时，只新建，默认落到 `.docs/airp-remember/`。用户点名一份 `*.airp.json` 时，替换该文件。`/airp` 自己的默认目录仍是 `.docs/airp/`。"
+            }
+          ]
+        },
+        {
+          "@id": "997i7c6fd1",
+          "type": "section",
+          "level": 2,
+          "title": "怎么记",
+          "lead": "一份备忘记一件事。每个已定栏目按落点、取材、写什么、怎么写来排。",
+          "children": [
+            {
+              "@id": "ooectrv4m3",
+              "type": "paragraph",
+              "text": "备忘给人以后回忆，不按方案文档来写。没有草案、待实施、已实施，也没有实施阶段。以后要做的事写在「目的和想法」里，不单开「后续」。栏目名和固定说法按文档语言写出同一意思，中文不是定死的。"
+            },
+            {
+              "@id": "m0epj5t1gs",
+              "type": "heading",
+              "level": 4,
+              "text": "栏目一览"
+            },
+            {
+              "@id": "moyo9r085a",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "859wejdnoi",
+                  "key": "order",
+                  "label": "顺序"
+                },
+                {
+                  "@id": "el0asrz1ox",
+                  "key": "name",
+                  "label": "栏目"
+                },
+                {
+                  "@id": "35xvvlmbsx",
+                  "key": "when",
+                  "label": "何时写"
+                },
+                {
+                  "@id": "6lyaj6tpwq",
+                  "key": "where",
+                  "label": "写成什么"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "dmb33d1v9w",
+                  "order": "1",
+                  "name": "标题",
+                  "when": "必须",
+                  "where": "`meta.title`"
+                },
+                {
+                  "@id": "j3j8gpojkq",
+                  "order": "2",
+                  "name": "副标题",
+                  "when": "必须",
+                  "where": "`meta.subtitle`"
+                },
+                {
+                  "@id": "m6xto89ly7",
+                  "order": "3",
+                  "name": "参考资料",
+                  "when": "有对照原处才写",
+                  "where": "`meta.sourceRefs`"
+                },
+                {
+                  "@id": "we3yr5jpgl",
+                  "order": "4",
+                  "name": "背景和现状",
+                  "when": "必须",
+                  "where": "大章"
+                },
+                {
+                  "@id": "ii4gvpk3wr",
+                  "order": "5",
+                  "name": "目的和想法",
+                  "when": "必须",
+                  "where": "大章"
+                },
+                {
+                  "@id": "mo1lzffj5n",
+                  "order": "6",
+                  "name": "原文",
+                  "when": "必须",
+                  "where": "大章"
+                }
+              ]
+            },
+            {
+              "@id": "wdodzizs93",
+              "type": "heading",
+              "level": 4,
+              "text": "标题"
+            },
+            {
+              "@id": "ks89covtbh",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "9qmzvxjclg",
+                  "key": "落点",
+                  "value": "必须写，写入 `meta.title`，不写成大章。"
+                },
+                {
+                  "@id": "ggi3709f4m",
+                  "key": "取材",
+                  "value": "这一份对应的那件事。"
+                },
+                {
+                  "@id": "tmx2yedy0m",
+                  "key": "写什么",
+                  "value": "用这件事本身起名，让以后扫一眼就知道记的是哪件事。"
+                },
+                {
+                  "@id": "ytg6feeigp",
+                  "key": "怎么写",
+                  "value": "短。不写「备忘」「remember」这类套话。"
+                }
+              ]
+            },
+            {
+              "@id": "ejwhjmfpz2",
+              "type": "heading",
+              "level": 4,
+              "text": "副标题"
+            },
+            {
+              "@id": "bvrbptnicz",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "amwcqc4r1z",
+                  "key": "落点",
+                  "value": "必须写，写入 `meta.subtitle`，不写成大章。"
+                },
+                {
+                  "@id": "jqd2rdq0za",
+                  "key": "取材",
+                  "value": "这件事要留下什么。动机只有一句时，也从这里取。"
+                },
+                {
+                  "@id": "5felfii972",
+                  "key": "写什么",
+                  "value": "这件事要留下什么。"
+                },
+                {
+                  "@id": "74pkzv5lvt",
+                  "key": "怎么写",
+                  "value": "保持短，不把后文提前写完。正文开头不放导语。"
+                }
+              ]
+            },
+            {
+              "@id": "o6x99tzoev",
+              "type": "heading",
+              "level": 4,
+              "text": "参考资料"
+            },
+            {
+              "@id": "r69k6rd3no",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "31pbscvuiy",
+                  "key": "落点",
+                  "value": "有对照原处才写，写入 `meta.sourceRefs`，不写成大章。没有就不写。"
+                },
+                {
+                  "@id": "uodb67852p",
+                  "key": "取材",
+                  "value": "只收当前聊天框里点名的原处。"
+                },
+                {
+                  "@id": "2t1lkkxnvy",
+                  "key": "写什么",
+                  "value": "每一项写名称和能找回原处的位置。只写名称不够。"
+                },
+                {
+                  "@id": "0h2lllpk4r",
+                  "key": "怎么写",
+                  "value": "同一处只写一次。正文点到这份材料时，写名称即可。完整位置以文档头为准。"
+                }
+              ]
+            },
+            {
+              "@id": "azckk7f1jj",
+              "type": "heading",
+              "level": 4,
+              "text": "背景和现状"
+            },
+            {
+              "@id": "yy6kit1qhp",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "j6ru16daha",
+                  "key": "落点",
+                  "value": "必须写，写成大章，章名用「背景和现状」。"
+                },
+                {
+                  "@id": "gyso2x6tf3",
+                  "key": "取材",
+                  "value": "以聊天上下文为主。当前框里已经写了的现场，按原文收。不另编一件当前框里没有的事。"
+                },
+                {
+                  "@id": "b0fotdbuf3",
+                  "key": "写什么",
+                  "value": "写当时在谈什么、现场怎样、这件事从哪来，让以后看得懂当时的现场。材料里已有根因就写。不写目的和想法，也不写讨论经过。"
+                },
+                {
+                  "@id": "z88fa0qzeh",
+                  "key": "怎么写",
+                  "value": "能顺着读完就不拆。要拆时再分子章或小节，有分层才写根说明。积木按材料选，多数情况一段或几条就够。看板、目录树、流程图只在现场必须靠它们才说得清时才用。"
+                }
+              ]
+            },
+            {
+              "@id": "bawrugq5p6",
+              "type": "heading",
+              "level": 4,
+              "text": "目的和想法"
+            },
+            {
+              "@id": "icnto23mzg",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "f4d6awsrh5",
+                  "key": "落点",
+                  "value": "必须写，写成大章，章名用「目的和想法」。"
+                },
+                {
+                  "@id": "bc9otsnvas",
+                  "key": "取材",
+                  "value": "以这一份对应的用户原文为准。想法和做法从原文取。原文没写目的时，再用上下文补一句动机。不另编用户没表达过的目的。"
+                },
+                {
+                  "@id": "6vgtgqum6f",
+                  "key": "写什么",
+                  "value": "写为什么要留下这件事，以及当时的想法。原文有做法就写做法；没有就不写。以后要处理的内容也写在这里。不写现场，也不写讨论经过。"
+                },
+                {
+                  "@id": "thosh7g7rv",
+                  "key": "怎么写",
+                  "value": "能顺着读完就不拆。要拆时再分子章或小节，有分层才写根说明。积木按材料选，多数情况一段或几条就够。有先后的做法用编号列表。流程图只在必须靠它才说得清时才用。"
+                }
+              ]
+            },
+            {
+              "@id": "u3zy3o1lgx",
+              "type": "heading",
+              "level": 4,
+              "text": "原文"
+            },
+            {
+              "@id": "b0ukt5dhh5",
+              "type": "keyValueList",
+              "items": [
+                {
+                  "@id": "d4s9nsnxg9",
+                  "key": "落点",
+                  "value": "必须写，写成大章，章名用「原文」。"
+                },
+                {
+                  "@id": "y9qccocp0f",
+                  "key": "取材",
+                  "value": "用户原文收这一份对应的用户原话。一次记多份时，各收自己那段。AI 原文收用户原文上一条 AI 原文。没有就不记。"
+                },
+                {
+                  "@id": "5ckupbyyj5",
+                  "key": "写什么",
+                  "value": "两份原话分开留，不改写。"
+                },
+                {
+                  "@id": "5fonnxybfj",
+                  "key": "怎么写",
+                  "value": "两份都用 `code`，`language` 标成 `markdown`，再分别包进 `collapsible`。用户原文默认展开。AI 原文默认折叠。没有上一条 AI 原文时，只留用户原文那一块。"
+                }
+              ]
+            },
+            {
+              "@id": "y4z7bqltbu",
+              "type": "heading",
+              "level": 4,
+              "text": "已经定下的边界"
+            },
+            {
+              "@id": "qtqb5vm4fk",
+              "type": "bulletList",
+              "items": [
+                "不设目的、解决方案、后续、限制与未决、方案状态、实施阶段、改动面。",
+                "有做法时，做法写在「目的和想法」里，不单开解决方案。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "xs07rj4bgv",
+      "type": "section",
+      "level": 1,
+      "title": "改动面",
+      "lead": "这次会新增备忘 Skill，登记进路径真源，把 skill 版本纳入产品版本锁定，并改各语言 README。每个文件的内容布局和写法结构按 `/airp-plan` 对应文件来。六个栏目的写法文件一并新增。",
+      "children": [
+        {
+          "@id": "hew52cihys",
+          "type": "paragraph",
+          "text": "只动仓库文件。新增 Skill 包，修改 registry、产品版本锁定和各语言 README。"
+        },
+        {
+          "@id": "ujxq06mv1t",
+          "type": "fileTree",
+          "root": {
+            "@id": "xbgu8hqgc5",
+            "name": "airp",
+            "children": [
+              {
+                "@id": "2dvuzogz69",
+                "name": ".agents",
+                "children": [
+                  {
+                    "@id": "2fajbhzou6",
+                    "name": "registry.yaml",
+                    "change": "modified",
+                    "annotation": "登记 airp-remember 及其包内 Markdown"
+                  },
+                  {
+                    "@id": "sva0zqjs3x",
+                    "name": "skills/project/airp-remember",
+                    "change": "added",
+                    "annotation": "备忘 Skill。架构按 `/airp-plan`",
+                    "children": [
+                      {
+                        "@id": "k32td408rl",
+                        "name": "SKILL.md",
+                        "change": "added",
+                        "annotation": "工作流。布局和写法结构按 `/airp-plan` 的 `SKILL.md`"
+                      },
+                      {
+                        "@id": "v9wf0qkjlw",
+                        "name": "README.md",
+                        "change": "added",
+                        "annotation": "编写本 Skill 的规则。布局和写法结构按 `/airp-plan` 的 `README.md`"
+                      },
+                      {
+                        "@id": "knm0v5y0zg",
+                        "name": "references",
+                        "change": "added",
+                        "children": [
+                          {
+                            "@id": "gcwnchz9xp",
+                            "name": "writing",
+                            "change": "added",
+                            "annotation": "写法总则和各栏目写法",
+                            "children": [
+                              {
+                                "@id": "rfczhrzoey",
+                                "name": "README.md",
+                                "change": "added",
+                                "annotation": "写法总则。布局和写法结构按 `/airp-plan` 写法总则，内容按备忘调整"
+                              },
+                              {
+                                "@id": "mfkerw6x00",
+                                "name": "title.md",
+                                "change": "added",
+                                "annotation": "标题。布局和写法结构按 `/airp-plan` 写法文件"
+                              },
+                              {
+                                "@id": "x6q2igdlq7",
+                                "name": "subtitle.md",
+                                "change": "added",
+                                "annotation": "副标题。布局和写法结构按 `/airp-plan` 写法文件"
+                              },
+                              {
+                                "@id": "myea4zov3i",
+                                "name": "references.md",
+                                "change": "added",
+                                "annotation": "参考资料。布局和写法结构按 `/airp-plan` 参考资料写法"
+                              },
+                              {
+                                "@id": "n5u1e8ywgu",
+                                "name": "background.md",
+                                "change": "added",
+                                "annotation": "背景和现状。布局和写法结构按 `/airp-plan` 背景和现状写法"
+                              },
+                              {
+                                "@id": "b5p11s0cni",
+                                "name": "purpose.md",
+                                "change": "added",
+                                "annotation": "目的和想法。布局和写法结构按 `/airp-plan` 写法文件"
+                              },
+                              {
+                                "@id": "5nr7oxyg0y",
+                                "name": "original.md",
+                                "change": "added",
+                                "annotation": "原文。布局和写法结构按 `/airp-plan` 写法文件。`code` 的 language 标成 markdown"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "@id": "522tlluf2x",
+                "name": "README.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "wntel3jsbp",
+                "name": "README.cn.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "or9durfnpm",
+                "name": "README.ja.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "imwrobl5bv",
+                "name": "README.ko.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "9nxh8z6qip",
+                "name": "README.de.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "2965b1op7l",
+                "name": "README.fr.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "ksa2yqer5w",
+                "name": "README.ru.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "2wexu48aac",
+                "name": "README.es.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "gmjdum7r8p",
+                "name": "README.pt-BR.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "x6o9v8clv5",
+                "name": "README.it.md",
+                "change": "modified",
+                "annotation": "功能表增加 `/airp-remember` 入口"
+              },
+              {
+                "@id": "vezte65l50",
+                "name": "packages",
+                "children": [
+                  {
+                    "@id": "ah8husfspi",
+                    "name": "repo-guard",
+                    "children": [
+                      {
+                        "@id": "cl2gy4zbf2",
+                        "name": "product-version.mjs",
+                        "change": "modified",
+                        "annotation": "把 airp-remember 的 SKILL.md 纳入产品版本锁定"
+                      },
+                      {
+                        "@id": "t4mewasuve",
+                        "name": "test/product-version.test.ts",
+                        "change": "modified",
+                        "annotation": "补 airp-remember 的版本锁定测试"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "yogio0hnh1",
+      "type": "section",
+      "level": 1,
+      "title": "限制、风险与未决",
+      "lead": "备忘取材、落盘目录和隔离做法都不能破。命令行写盘是被动方案，不能当兜底。",
+      "children": [
+        {
+          "@id": "2ddc6wz23f",
+          "type": "section",
+          "level": 2,
+          "title": "限制",
+          "children": [
+            {
+              "@id": "khftpdeq8b",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "bdvbxjn6ma",
+                  "key": "rule",
+                  "label": "限制"
+                },
+                {
+                  "@id": "osxd62qv60",
+                  "key": "scope",
+                  "label": "范围"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "9t0lb5l309",
+                  "rule": "只从当前聊天框的用户原文里找该记的事",
+                  "scope": "记什么"
+                },
+                {
+                  "@id": "1zbb8f46m0",
+                  "rule": "不按是否在回答问题来决定记或不记",
+                  "scope": "记什么"
+                },
+                {
+                  "@id": "p6goz18azm",
+                  "rule": "从当前聊天框里判断不出一件该记的事时，不落盘，并告诉用户",
+                  "scope": "落盘"
+                },
+                {
+                  "@id": "41l2x61dfe",
+                  "rule": "一份备忘只使用已定的六个栏目，并遵守既定顺序",
+                  "scope": "怎么记"
+                },
+                {
+                  "@id": "vul0iytkvb",
+                  "rule": "备忘不写方案状态，也不写实施阶段",
+                  "scope": "怎么记"
+                },
+                {
+                  "@id": "ro0htrdjm1",
+                  "rule": "Skill 正文不点名其它 Skill",
+                  "scope": "Skill 隔离"
+                },
+                {
+                  "@id": "62mneyqbkh",
+                  "rule": "落盘只新建；用户点名一份 `*.airp.json` 才替换",
+                  "scope": "落盘"
+                },
+                {
+                  "@id": "5hr4yx7wko",
+                  "rule": "备忘落盘不表示其它事项已经确认或可以执行",
+                  "scope": "Skill 隔离"
+                },
+                {
+                  "@id": "p8c7k2l57q",
+                  "rule": "备忘支持多语言，中文不是定死的",
+                  "scope": "Skill 架构"
+                },
+                {
+                  "@id": "dlbu3aambb",
+                  "rule": "备忘正式文件默认落到 `.docs/airp-remember/`",
+                  "scope": "落盘"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "fmwyode3nc",
+          "type": "section",
+          "level": 2,
+          "title": "这次不做",
+          "children": [
+            {
+              "@id": "h59tdlxyv4",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "g6ho6940ct",
+                  "key": "bound",
+                  "label": "边界"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "lmz5ionyhs",
+                  "bound": "不从更早的聊天里挖掘当前框没有写下的想法"
+                },
+                {
+                  "@id": "sgzs2emfz4",
+                  "bound": "不把备忘写成方案文档，也不走方案那套选定后才落盘"
+                },
+                {
+                  "@id": "k49hg9hfn0",
+                  "bound": "不给备忘单开后续、解决方案、限制与未决"
+                },
+                {
+                  "@id": "ysemyl20nb",
+                  "bound": "不改其它 Skill 的正文来给备忘让路"
+                },
+                {
+                  "@id": "x9ftefm4zy",
+                  "bound": "不搬 `/airp-plan` 的测试驱动开发和评审"
+                },
+                {
+                  "@id": "4hy8pfz7dk",
+                  "bound": "不把写备忘和收尾脚本交出去做，也不把独立上下文当兜底"
+                },
+                {
+                  "@id": "m45opxdfbx",
+                  "bound": "不改 `/airp` 自己的默认目录 `.docs/airp/`"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "s5nrjtdqt3",
+          "type": "section",
+          "level": 2,
+          "title": "假设",
+          "children": [
+            {
+              "@id": "17qis3a0s4",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "3ox0hxsssi",
+                  "key": "assume",
+                  "label": "假设"
+                },
+                {
+                  "@id": "uh2wrogyth",
+                  "key": "checked",
+                  "label": "是否已核对"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "mx5pjmgznv",
+                  "assume": "用户点名调用时，当前聊天框里可能整段都看不出该留的事，例如只写了「Q3 C」。",
+                  "checked": "未核对"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "ggs4jzqgd0",
+          "type": "section",
+          "level": 2,
+          "title": "风险",
+          "children": [
+            {
+              "@id": "o0inbjkqlz",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "a0ilz4k10g",
+                  "key": "risk",
+                  "label": "风险"
+                },
+                {
+                  "@id": "9gzldw90ip",
+                  "key": "judge",
+                  "label": "判断"
+                },
+                {
+                  "@id": "dwuwagio4t",
+                  "key": "action",
+                  "label": "对策"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "xie6vkirf7",
+                  "risk": "其它事项规定中途不落盘时，备忘也被一起拦住",
+                  "judge": "高 / 可能 / 未消除",
+                  "action": "按主动方案的流程和关键位置提醒执行。命令行写盘是被动方案，不能另交出去做。"
+                },
+                {
+                  "@id": "j41teiwmyr",
+                  "risk": "当前框里该记和不该记的段落切错，或两件事并成一份",
+                  "judge": "高 / 可能 / 未消除",
+                  "action": "按对象和内容切开；例子放附录备查"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "0rmtcqgqir",
+      "type": "section",
+      "level": 1,
+      "title": "实施阶段",
+      "lead": "分两段连续做完。先写出备忘 Skill 并登记，再改各语言 README 入口。",
+      "children": [
+        {
+          "@id": "8mok6v2rso",
+          "type": "section",
+          "level": 2,
+          "title": "阶段 0",
+          "lead": "做完后：仓库里有 `/airp-remember` 包，registry 已登记，skill 版本跟产品版本走。",
+          "children": [
+            {
+              "@id": "ns55b49aay",
+              "type": "heading",
+              "level": 4,
+              "text": "本段完成"
+            },
+            {
+              "@id": "i9qc8kxc1u",
+              "type": "statusBoard",
+              "items": [
+                {
+                  "@id": "7x5qsbmz9b",
+                  "label": "本段完成",
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "@id": "emj7fym8ug",
+              "type": "heading",
+              "level": 4,
+              "text": "测试方案"
+            },
+            {
+              "@id": "mubz7c2u7b",
+              "type": "numberedList",
+              "items": [
+                "磁盘上有 `.agents/skills/project/airp-remember/SKILL.md`、`README.md`，以及 `references/writing/` 下的 `README.md`、`title.md`、`subtitle.md`、`references.md`、`background.md`、`purpose.md`、`original.md`。",
+                "`registry.yaml` 登记上述全部 Markdown。跑 `pnpm check-agents-registry` 通过。",
+                "打开 `SKILL.md`：只在用户点名时运行；按记录标准处理当前框；判断不出该记的事时不落盘并告诉用户；有该记的事时走 `/airp` 命令行，默认落到 `.docs/airp-remember/`；契约、落盘、交回三处短规则与方案说明一致；正文不点名其它 Skill。",
+                "打开写法文件：六个栏目的落点、取材、写什么、怎么写与方案说明一致。原文的 `code` 使用 `language: markdown`。",
+                "每个文件的内容布局和写法结构对照「Skill 架构」里的对应文件。不出现测试驱动开发和评审目录。",
+                "`SKILL.md` 的 skill 版本与根目录产品版本一致。`product-version` 检查和 `@airp/repo-guard` 里对应测试通过。",
+                "本段不改根目录各语言 README。本段结束时跑根目录 `pnpm test` 和 `pnpm fix`。"
+              ]
+            },
+            {
+              "@id": "2sb78f18ht",
+              "type": "heading",
+              "level": 4,
+              "text": "实施细则"
+            },
+            {
+              "@id": "h7xxayr513",
+              "type": "numberedList",
+              "items": [
+                "按 `/airp-plan` 的目录和各文件布局，写出 `airp-remember` 包。栏目、流程、提示词和写法细节按本方案来。",
+                "把包内全部 Markdown 登记进 `registry.yaml`。",
+                "把该 `SKILL.md` 加入产品版本锁定，并补 repo-guard 测试。",
+                "跑 `pnpm check-agents-registry`、根目录 `pnpm test` 和 `pnpm fix` 直至通过。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "ihn9xdqcxf",
+          "type": "section",
+          "level": 2,
+          "title": "阶段 1",
+          "lead": "做完后：各语言 README 的功能表能看到 `/airp-remember` 入口。",
+          "children": [
+            {
+              "@id": "s2fj5x6ha5",
+              "type": "heading",
+              "level": 4,
+              "text": "本段完成"
+            },
+            {
+              "@id": "9lt0s8dpx9",
+              "type": "statusBoard",
+              "items": [
+                {
+                  "@id": "21joyp14oi",
+                  "label": "本段完成",
+                  "status": "pending"
+                }
+              ]
+            },
+            {
+              "@id": "cyq1q032hy",
+              "type": "heading",
+              "level": 4,
+              "text": "测试方案"
+            },
+            {
+              "@id": "53rhotn7r9",
+              "type": "numberedList",
+              "items": [
+                "打开 `README.md`、`README.cn.md`、`README.ja.md`、`README.ko.md`、`README.de.md`、`README.fr.md`、`README.ru.md`、`README.es.md`、`README.pt-BR.md`、`README.it.md`：功能表都有 `/airp-remember` 一行。",
+                "这一行写出同一意思：聊天中途把该留的事记成备忘。各语言按该 README 的语言写。",
+                "原有 `/airp`、`/airp-plan`、`/airp-build` 和 AIRP Renderer 各行仍在。",
+                "本段结束时跑根目录 `pnpm check` 和 `pnpm fix`。"
+              ]
+            },
+            {
+              "@id": "kk4agwblx9",
+              "type": "heading",
+              "level": 4,
+              "text": "实施细则"
+            },
+            {
+              "@id": "g6xe6clorn",
+              "type": "numberedList",
+              "items": [
+                "在十份语言 README 的功能表里，按现有 Skill 行的写法增加 `/airp-remember` 入口。",
+                "跑根目录 `pnpm check` 和 `pnpm fix` 直至通过。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "95ekpq31og",
+      "type": "section",
+      "level": 1,
+      "title": "附录",
+      "lead": "用例子核对记录标准，以及判断不出该记的事时不落盘。例子里的短句不是筛选条件。",
+      "children": [
+        {
+          "@id": "fns02j1i2d",
+          "type": "section",
+          "level": 2,
+          "title": "当前框里夹着一件突然想到的事",
+          "children": [
+            {
+              "@id": "fkkfdvzdtc",
+              "type": "code",
+              "language": "text",
+              "filename": "当前框原文",
+              "code": "Q3 C。我突然想到一个事情，如果xxx样的时候应该yyy样。。。\n吧啦吧啦。。。"
+            },
+            {
+              "@id": "ybiaeeyv5a",
+              "type": "bulletList",
+              "items": [
+                "`Q3 C`：没有具体对象和内容，不记。",
+                "`如果xxx样的时候应该yyy样` 以及后面的补充：有条件和做法，记一份。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "t6vc2sjgvo",
+          "type": "section",
+          "level": 2,
+          "title": "当前框里有两件该留的事",
+          "children": [
+            {
+              "@id": "ah80gblvhe",
+              "type": "code",
+              "language": "text",
+              "filename": "当前框原文",
+              "code": "Q1 是\nQ2 是\nQ3 Document index 的 schemaVersion 这次不动。我不知道他是干什么的，如果就是表达protocol schema版本，那SCHEMA_VERSION=6是不对的（可能是临时代码/历史代码）以后要调整，否则以后就要改名字。\nQ4 是，同意你的方案\nQ5 按理说应该怎么怎么样，但是现状是怎么怎么样，我觉得这是以后的事情。"
+            },
+            {
+              "@id": "m5ju5t6ahr",
+              "type": "bulletList",
+              "items": [
+                "`Q1 是`、`Q2 是`、`Q4 是，同意你的方案`：没有具体对象和内容，不记。",
+                "Document index 那段：有对象、判断和以后要做的事，记一份。",
+                "按理和现状那段：对象和事情已换，另记一份。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "ofjf0dyo7u",
+          "type": "section",
+          "level": 2,
+          "title": "当前框里判断不出一件该记的事",
+          "children": [
+            {
+              "@id": "fi53vm9r8l",
+              "type": "code",
+              "language": "text",
+              "filename": "当前框原文",
+              "code": "Q3 C"
+            },
+            {
+              "@id": "7ztz5b559c",
+              "type": "bulletList",
+              "items": [
+                "整框看不出具体对象和内容，判断不出一件该记的事。",
+                "不落盘。告诉用户：从你刚输入的内容中，没有可记录的备忘。"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
