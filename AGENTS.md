@@ -6,7 +6,7 @@
 
 ## 变更后的质量检查
 
-根目录 `pnpm check` / `pnpm fix` 均先跑 `check-agents-registry`、`check-testing-surface`、`check-runtime-entries` 与 `check-product-version`，再 `turbo run check` / `fix`。
+根目录 `pnpm check` 先跑 `check-agents-registry`、`check-testing-surface`、`check-runtime-entries`、`check-product-version`、`release-airp-skill -- --check` 与 `check-vscode-readme`，再 `turbo run check`。根目录 `pnpm fix` 先跑 `sync-vscode-readme`，再跑上述检查与 `turbo run fix`。
 
 | 场景 | 须执行 | 细则 |
 |------|--------|------|

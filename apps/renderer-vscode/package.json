@@ -113,8 +113,8 @@
   "scripts": {
     "build": "node esbuild.mjs",
     "bundle": "node esbuild.mjs",
-    "vscode:prepublish": "pnpm bundle",
-    "package": "vsce package --no-dependencies --out dist/${npm_package_name}-${npm_package_version}.vsix",
+    "vscode:prepublish": "pnpm -w sync-vscode-readme && pnpm bundle",
+    "package": "pnpm -w sync-vscode-readme && vsce package --no-dependencies --out dist/${npm_package_name}-${npm_package_version}.vsix",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

@@ -13,6 +13,8 @@
     "bump-product-version": "node product-version.mjs",
     "list-testing-surface": "tsx list-testing-surface.mjs",
     "release-airp-skill": "node release-airp-skill.mjs",
+    "check-vscode-readme": "node vscode-readme.mjs --check",
+    "sync-vscode-readme": "node vscode-readme.mjs",
     "test": "vitest run",
     "check": "pnpm dlx ultracite@7.4.2 check",
     "fix": "pnpm dlx ultracite@7.4.2 fix"

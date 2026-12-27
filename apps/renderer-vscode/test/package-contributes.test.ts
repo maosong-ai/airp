@@ -49,6 +49,8 @@ describe("package contributes", () => {
     expect(pkg.publisher).toBe("airp");
     expect(pkg.scripts.package).toContain("vsce package");
     expect(pkg.scripts.package).toContain("--no-dependencies");
+    expect(pkg.scripts.package).toContain("sync-vscode-readme");
+    expect(pkg.scripts["vscode:prepublish"]).toContain("sync-vscode-readme");
   });
 
   it("activates on workspace *.airp.json and registers Renderer commands", () => {
