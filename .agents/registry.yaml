@@ -126,6 +126,7 @@ skills:
     path: .agents/skills/project/airp-remember/SKILL.md
     README: .agents/skills/project/airp-remember/README.md
     references:
+      remember: .agents/skills/project/airp-remember/references/remember.md
       writing:
         README: .agents/skills/project/airp-remember/references/writing/README.md
         background: .agents/skills/project/airp-remember/references/writing/background.md
