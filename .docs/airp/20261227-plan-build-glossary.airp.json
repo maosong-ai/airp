@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "title": "方案术语表改为实施用词对照",
+    "subtitle": "`/airp-plan` 按需写出方案术语表。写方案的取词写入铁律；`/airp-build` 实施时按同一顺序读方案术语表和仓库术语表。",
+    "kind": "plan-review",
+    "tags": [
+      "已实施"
+    ],
+    "sourceRefs": [
+      {
+        "@id": "9ps1ibs7vi",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/references/writing/README.md",
+        "label": "/airp-plan 写法"
+      },
+      {
+        "@id": "y4j8snqo8c",
+        "type": "path",
+        "value": ".agents/skills/project/airp-plan/README.md",
+        "label": "/airp-plan 编写规则"
+      },
+      {
+        "@id": "bc708dr6pq",
+        "type": "path",
+        "value": ".agents/skills/project/airp-build/SKILL.md",
+        "label": "/airp-build"
+      },
+      {
+        "@id": "puoqmv376p",
+        "type": "path",
+        "value": ".agents/skills/project/airp-build/references/writing/README.md",
+        "label": "/airp-build 写法"
+      },
+      {
+        "@id": "j4ygsy8k7o",
+        "type": "path",
+        "value": ".agents/skills/project/airp-build/references/start.md",
+        "label": "/airp-build 开工"
+      },
+      {
+        "@id": "j33hucfdg9",
+        "type": "path",
+        "value": ".agents/shared/terminology.md",
+        "label": "本仓库术语表"
+      },
+      {
+        "@id": "5ty3n8zltf",
+        "type": "path",
+        "value": ".agents/registry.yaml",
+        "label": "路径真源"
+      },
+      {
+        "@id": "m6ljhb7m4f",
+        "type": "path",
+        "value": ".agents/rules/core/rules-meta/README.md",
+        "label": "AGENTS 与 .agents 结构规范"
+      },
+      {
+        "@id": "0qwvs2uyem",
+        "type": "path",
+        "value": ".agents/rules/core/rules-meta/checklists/rules-meta.md",
+        "label": "AGENTS 变更校验清单"
+      },
+      {
+        "@id": "1w4b9aavld",
+        "type": "path",
+        "value": ".agents/shared/delivery-prerequisites.md",
+        "label": "交付前联动"
+      }
+    ],
+    "createdAt": "2026-12-27T14:57:43.283Z",
+    "createdBy": "毛松 <maosong-life@outlook.com>",
+    "updatedAt": "2026-12-27T15:39:27.849Z",
+    "updatedBy": "毛松 <maosong-life@outlook.com>"
+  },
+  "i18n": {
+    "locale": "zh-CN"
+  },
+  "blocks": [
+    {
+      "@id": "1f8mtwm7hc",
+      "type": "section",
+      "level": 1,
+      "title": "背景和现状",
+      "lead": "现在方案术语表可写可不写，实施时常常没有本方案自己的用词对照。",
+      "children": [
+        {
+          "@id": "40kf0gzi77",
+          "type": "paragraph",
+          "text": "`/airp-plan` 只在「必须反复出现、且只在首次解释仍不够」时才写术语表，并且用 `glossary` 积木，只有术语和释义。写方案和 `/airp-build` 落地时，其余说法只跟仓库术语表。近期方案常常整栏不写。`/airp-build` 的 `SKILL.md` 里另有一节「术语表」，只解释本 Skill 自己的名词，例如方案状态、本段完成。写法铁律现在没有写明它只管写方案文档。"
+        },
+        {
+          "@id": "v1x9wvfhan",
+          "type": "bulletList",
+          "items": [
+            "术语表不是每次都检查，实施时文档内容、代码符号、文件名和目录名缺少本方案的优先用词。",
+            "`glossary` 只有术语和释义两列，放不下英文名词和各语言译文。",
+            "取词顺序没有把方案新定的叫法放在仓库术语表前面。",
+            "`/airp-build` 自己的「术语表」和方案术语表、仓库术语表同名，实施时容易被当成取词来源。",
+            "`/airp-build` 实施时也会读到写法铁律，容易把写方案的规矩用到落地产物上。"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "mhozflly94",
+      "type": "section",
+      "level": 1,
+      "title": "方案说明",
+      "lead": "做完后，每份方案先检查要不要写术语表。有需要统一叫法的术语，就写成大章对照表。写方案的取词写入铁律。实施落地的取词写入 `/airp-build` 的 `SKILL.md`。铁律加特殊说明，实施时不参考本节。",
+      "children": [
+        {
+          "@id": "5lbs3n3rqs",
+          "type": "section",
+          "level": 2,
+          "title": "术语表怎么写",
+          "children": [
+            {
+              "@id": "r3agjnx658",
+              "type": "bulletList",
+              "items": [
+                "每次都检查。有要收的术语，必须写成大章；没有就不写这一栏。",
+                "只收这份方案需要统一叫法的术语。一带而过、实施时也不会拿来当名字用的词，不进表。仓库已有术语不进这张表。",
+                "用 `table`。列是名词、语言列、解释。",
+                "名词列优先写仓库术语表里的规范英名，也就是给标识符用的英文名。没有规范英名时写 en 展示名。仓库没有术语表时，写实施要用的英文名。",
+                "语言列由模型按目标仓库决定。Skill 不写死有哪些语言，也不写术语表放在哪、怎样判定仓库现有术语。",
+                "解释写这个名词的意思。语言列和解释都要写。",
+                "这次要改某个已有叫法或译文时，新叫法进这张表。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "vbati3nbb3",
+          "type": "section",
+          "level": 2,
+          "title": "取词顺序",
+          "children": [
+            {
+              "@id": "vx3xcy3sdv",
+              "type": "paragraph",
+              "text": "写方案正文，以及实施时生成文档内容、代码符号、文件名和目录名，都按下面顺序取词。给人看的字用对应语言；标识符和路径用名词列。"
+            },
+            {
+              "@id": "bdttseh3rz",
+              "type": "numberedList",
+              "items": [
+                "先用本方案术语表。",
+                "表里没有的，再用仓库术语表。",
+                "找不到术语表时，按仓库相关规约或规则决定。",
+                "仓库也没有相关规约或规则时，自行决定。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "s2dgvhc04i",
+          "type": "section",
+          "level": 2,
+          "title": "取词写到哪里",
+          "children": [
+            {
+              "@id": "nh26wu3fiy",
+              "type": "bulletList",
+              "items": [
+                "写方案文档时的取词，写入 `/airp-plan` 的 `references/writing/README.md`「方案文档编写铁律」。先改这里，再把同一句同步到 `/airp-build` 的 `references/writing/README.md`。`/airp-build` 改方案文档时遵守这份写法。",
+                "「方案文档编写铁律」加特殊说明：这是编写 AIRP 方案文档的铁律。按照方案实施时，不要参考本节。两边写法文件都写上这句。",
+                "实施时生成文档内容、代码符号、文件名和目录名的取词，写入 `/airp-build` 的 `SKILL.md`。这里要读本方案术语表和仓库术语表，顺序与铁律相同。写法铁律只管写方案文档，不管落地产物。",
+                "`/airp-build` 的 `SKILL.md` 里原有的「术语表」继续只解释本 Skill 自己的名词，用来读懂 `/airp-build`。它不是方案术语表，也不是仓库术语表。`/airp-build` 可单独发行，要适用于各个项目，所以实施取词不从这一节取目标项目的叫法。这一节必须加特殊说明，写清上述边界。",
+                "`/airp-build` 开工通读方案时，认出术语表是对照表。没有这一栏也不拦开工。"
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "r1m0u4lbgc",
+          "type": "section",
+          "level": 2,
+          "title": "铁律怎么写",
+          "children": [
+            {
+              "@id": "tj8qedag8w",
+              "type": "paragraph",
+              "text": "在「方案文档编写铁律」标题下先加特殊说明。再改现在铁律里「其余说法」那一句。前面固定说法仍按原文。改完后这一节开头和取词那一条写成下面这样。"
+            },
+            {
+              "@id": "llkjzfl9lk",
+              "type": "code",
+              "language": "markdown",
+              "filename": "references/writing/README.md",
+              "code": "## 方案文档编写铁律\n\n本节是编写 AIRP 方案文档的铁律。按照方案实施时，不要参考本节。\n\n- 同一事物只用一种叫法、一种写法。文档里前后一致。栏目名、方案文档里的固定子章名、小节名、状态板项名、表列、大类名和方案状态取值，用这些固定说法。其余说法按这个顺序取词：先用本方案术语表；没有的，再用目标仓库术语表；找不到术语表时，按仓库相关规约或规则决定；仓库也没有相关规约或规则时，自行决定。"
+            }
+          ]
+        },
+        {
+          "@id": "h37i92oonw",
+          "type": "section",
+          "level": 2,
+          "title": "实施取词怎么写",
+          "children": [
+            {
+              "@id": "25zwo4zkux",
+              "type": "paragraph",
+              "text": "`/airp-build` 的 `SKILL.md` 在原有「术语表」上加特殊说明，并增加「取词」。放在工作流前面，实施生成名字时按它做。"
+            },
+            {
+              "@id": "hgzpi1frp0",
+              "type": "code",
+              "language": "markdown",
+              "filename": "SKILL.md",
+              "code": "## 术语表\n\n本节只解释 `/airp-build` 自己的名词，用来读懂本 Skill。它不是方案术语表，也不是仓库术语表。`/airp-build` 可单独发行，适用于各个项目。实施时生成目标项目的叫法，不从本节取词。\n\n## 取词\n\n实施时生成文档内容、代码符号、文件名和目录名，按下面顺序取词。先读本方案术语表，再读仓库术语表。给人看的字用对应语言；标识符和路径用方案术语表里的名词。按照方案实施时，不要参考写法里的「方案文档编写铁律」。\n\n1. 先用本方案术语表。\n2. 表里没有的，再用仓库术语表。\n3. 找不到术语表时，按仓库相关规约或规则决定。\n4. 仓库也没有相关规约或规则时，自行决定。\n\n改方案文档时，仍遵守写法里的铁律。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "codtf219x7",
+      "type": "section",
+      "level": 1,
+      "title": "改动面",
+      "lead": "这次只改仓库文件：写法铁律、术语表写法、实施取词，以及路径真源登记。",
+      "children": [
+        {
+          "@id": "hqlnfcczm1",
+          "type": "paragraph",
+          "text": "修改现有 Skill 和 registry，并新增术语表写法文件。"
+        },
+        {
+          "@id": "geee9vo4f2",
+          "type": "fileTree",
+          "root": {
+            "@id": "zagcdaxct4",
+            "name": "airp",
+            "children": [
+              {
+                "@id": "vcxxkvcy1j",
+                "name": ".agents",
+                "children": [
+                  {
+                    "@id": "1yhsbpsgn8",
+                    "name": "registry.yaml",
+                    "change": "modified",
+                    "annotation": "登记新增的术语表写法文件"
+                  },
+                  {
+                    "@id": "9wrqt38ryw",
+                    "name": "skills/project/airp-plan/references/writing",
+                    "change": "modified",
+                    "children": [
+                      {
+                        "@id": "845qzcyp26",
+                        "name": "README.md",
+                        "change": "modified",
+                        "annotation": "改术语表何时写、改用 table，把取词顺序写入铁律，并加实施时不要参考本节的说明"
+                      },
+                      {
+                        "@id": "v85qkpzy1v",
+                        "name": "glossary.md",
+                        "change": "added",
+                        "annotation": "术语表栏目的字段、积木和写法"
+                      }
+                    ]
+                  },
+                  {
+                    "@id": "vj53rhhh8p",
+                    "name": "skills/project/airp-build",
+                    "change": "modified",
+                    "children": [
+                      {
+                        "@id": "8t2jmidctb",
+                        "name": "SKILL.md",
+                        "change": "modified",
+                        "annotation": "给本 Skill 术语表加特殊说明；增加实施取词，读方案术语表和仓库术语表"
+                      },
+                      {
+                        "@id": "4vh9l9sz8h",
+                        "name": "references/writing/README.md",
+                        "change": "modified",
+                        "annotation": "同步 `/airp-plan` 的取词铁律和特殊说明，供改方案文档时使用"
+                      },
+                      {
+                        "@id": "hmv14oxzk9",
+                        "name": "references/start.md",
+                        "change": "modified",
+                        "annotation": "通读方案时认出术语表是对照表，没有这一栏也不拦开工"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ufsfs3am82",
+      "type": "section",
+      "level": 1,
+      "title": "限制、风险与未决",
+      "lead": "Skill 对外发行，不写死某一个仓库的语种和术语表位置。下面这些这次明确不做。",
+      "children": [
+        {
+          "@id": "a0ptz1vodh",
+          "type": "section",
+          "level": 2,
+          "title": "限制",
+          "children": [
+            {
+              "@id": "8dg1moxavj",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "2kwrcuv8qv",
+                  "key": "rule",
+                  "label": "限制"
+                },
+                {
+                  "@id": "02gn8pibmj",
+                  "key": "scope",
+                  "label": "范围"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "3h9mhuxq56",
+                  "rule": "不写死支持哪些语言，也不写术语表路径和如何判定仓库现有术语",
+                  "scope": "`/airp-plan`、`/airp-build`"
+                },
+                {
+                  "@id": "bavw2zdu5h",
+                  "rule": "改铁律时先改 `/airp-plan`，再同步 `/airp-build`",
+                  "scope": "写法铁律"
+                },
+                {
+                  "@id": "6j5nsjzeby",
+                  "rule": "写法铁律只管写方案文档。按照方案实施时不要参考本节。实施落地取词写在 `/airp-build` 的 `SKILL.md`",
+                  "scope": "取词落点"
+                },
+                {
+                  "@id": "3asd3i8lc4",
+                  "rule": "`/airp-build` 自己的「术语表」只用于理解本 Skill，不当成方案或仓库术语表",
+                  "scope": "`/airp-build`"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "8njclormwb",
+          "type": "section",
+          "level": 2,
+          "title": "这次不做",
+          "children": [
+            {
+              "@id": "alk144uv0e",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "x0bihgp5d0",
+                  "key": "bound",
+                  "label": "边界"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "j54t74xu0l",
+                  "bound": "不改 `/airp-remember` 的术语表和取词说法"
+                },
+                {
+                  "@id": "yed1lww3wx",
+                  "bound": "不回溯改已经写好的方案文档"
+                },
+                {
+                  "@id": "j3akfe7euu",
+                  "bound": "不改协议里的 `glossary` 积木"
+                },
+                {
+                  "@id": "s29oinaaak",
+                  "bound": "不改本仓库 `.agents/shared/terminology.md` 本身"
+                },
+                {
+                  "@id": "oflrxl7yuz",
+                  "bound": "不把仓库已有术语抄进方案术语表"
+                },
+                {
+                  "@id": "4zntu87nwy",
+                  "bound": "不改 `/airp-build` 自己「术语表」里已有的名词条目，只加特殊说明"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "25n5pcredb",
+          "type": "section",
+          "level": 2,
+          "title": "假设",
+          "children": [
+            {
+              "@id": "1ziul7yqme",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "l779hsy9we",
+                  "key": "assumption",
+                  "label": "假设"
+                },
+                {
+                  "@id": "imstzm27d2",
+                  "key": "checked",
+                  "label": "是否已核对"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "8oyifi7fg5",
+                  "assumption": "目标仓库若有术语约定，写方案和实施时模型能找到并按它取词",
+                  "checked": "未核对。这是对外 Skill 的前提，各仓库放法不同"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@id": "w78uz9sizg",
+          "type": "section",
+          "level": 2,
+          "title": "风险",
+          "children": [
+            {
+              "@id": "14vtec5l9j",
+              "type": "table",
+              "columns": [
+                {
+                  "@id": "6lhtrqxo8t",
+                  "key": "risk",
+                  "label": "风险"
+                },
+                {
+                  "@id": "t7gd4hf5ae",
+                  "key": "judge",
+                  "label": "判断"
+                },
+                {
+                  "@id": "76urvdhh5o",
+                  "key": "action",
+                  "label": "对策"
+                }
+              ],
+              "rows": [
+                {
+                  "@id": "hb8gk3nsa2",
+                  "risk": "模型把栏目名或一带而过的词收进术语表",
+                  "judge": "中。可能性中，状态未发生",
+                  "action": "收录句写清只收这份方案需要统一叫法的术语"
+                },
+                {
+                  "@id": "57f3ad408r",
+                  "risk": "实施时把 `/airp-build` 自己的「术语表」当成方案或仓库术语表来取词",
+                  "judge": "中。可能性中，状态未发生",
+                  "action": "在该节加特殊说明，并另写实施取词顺序"
+                },
+                {
+                  "@id": "eocy08c5qh",
+                  "risk": "实施时误用「方案文档编写铁律」",
+                  "judge": "中。可能性中，状态未发生",
+                  "action": "铁律加特殊说明，实施取词写在 `/airp-build` 的 `SKILL.md`"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "54nvmh4ta5",
+      "type": "section",
+      "level": 1,
+      "title": "实施阶段",
+      "lead": "一次做完。先改 `/airp-plan` 写法和登记，再改 `/airp-build` 取词、铁律同步和开工。",
+      "children": [
+        {
+          "@id": "6j15yqviib",
+          "type": "statusBoard",
+          "items": [
+            {
+              "@id": "9mp4j221t5",
+              "label": "本段完成",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "@id": "hoxejbf56b",
+          "type": "heading",
+          "level": 4,
+          "text": "测试方案"
+        },
+        {
+          "@id": "w8j60h48mx",
+          "type": "numberedList",
+          "items": [
+            "打开 `/airp-plan` 的 `references/writing/README.md`：术语表每次检查，有要收的术语必须写成大章，没有就不写；栏目用 `table`；铁律标题下有「本节是编写 AIRP 方案文档的铁律。按照方案实施时，不要参考本节。」；取词那一条与方案说明里的铁律原文一致。栏目表第 5 行链到 `glossary.md`。",
+            "打开新增的 `references/writing/glossary.md`：收录范围、名词列、语言列、解释、改已有叫法，都与方案说明一致。不写死语言种类，不写术语表路径，也不写怎样判定仓库现有术语。",
+            "`registry.yaml` 已登记 `glossary.md`。跑 `pnpm check-agents-registry` 通过。按 AGENTS 变更校验清单核对这次 `.agents` 改动。",
+            "打开 `/airp-build` 的 `SKILL.md`：原有「术语表」条目还在，并有方案写明的特殊说明；工作流前面有「取词」，四步顺序与方案说明一致，并写明实施时不参考写法铁律、改方案文档时仍遵守铁律。`skill` 版本行未改。",
+            "打开 `/airp-build` 的 `references/writing/README.md`：铁律特殊说明和取词那一条，与 `/airp-plan` 同一句。",
+            "打开 `/airp-build` 的 `references/start.md`：通读方案时认出术语表是对照表；没有这一栏也不拦开工。",
+            "确认未改 `/airp-remember`、`.agents/shared/terminology.md`、协议里的 `glossary` 积木，也未回溯改已经写好的方案文档。",
+            "本段结束时跑根目录 `pnpm test` 和 `pnpm fix` 通过。"
+          ]
+        },
+        {
+          "@id": "5egxz1l1a4",
+          "type": "heading",
+          "level": 4,
+          "text": "实施细则"
+        },
+        {
+          "@id": "dq6g8gui34",
+          "type": "numberedList",
+          "items": [
+            "先改 `/airp-plan` 的 `references/writing/README.md`，再新增 `references/writing/glossary.md`，内容按方案说明来。",
+            "把 `glossary.md` 登记进 `registry.yaml`。",
+            "把同一句铁律特殊说明和取词原文同步到 `/airp-build` 的 `references/writing/README.md`。",
+            "改 `/airp-build` 的 `SKILL.md` 和 `references/start.md`，按方案说明加上特殊说明、实施取词和开工认表。",
+            "跑 `pnpm check-agents-registry`、根目录 `pnpm test` 和 `pnpm fix` 直至通过。"
+          ]
+        }
+      ]
+    }
+  ]
+}

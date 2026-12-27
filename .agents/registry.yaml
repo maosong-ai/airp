@@ -97,6 +97,7 @@ skills:
         change-surface: .agents/skills/project/airp-plan/references/writing/change-surface.md
         constraints: .agents/skills/project/airp-plan/references/writing/constraints.md
         follow-up: .agents/skills/project/airp-plan/references/writing/follow-up.md
+        glossary: .agents/skills/project/airp-plan/references/writing/glossary.md
         implementation: .agents/skills/project/airp-plan/references/writing/implementation.md
         references: .agents/skills/project/airp-plan/references/writing/references.md
         solution: .agents/skills/project/airp-plan/references/writing/solution.md
