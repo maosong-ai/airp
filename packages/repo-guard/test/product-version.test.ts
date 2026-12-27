@@ -30,6 +30,7 @@ function createFixtureRoot(options?: {
   skillVersion?: string;
   planSkillVersion?: string;
   buildSkillVersion?: string;
+  rememberSkillVersion?: string;
   schemaVersion?: string;
   packageVersion?: string;
 }): string {
@@ -38,6 +39,7 @@ function createFixtureRoot(options?: {
   const skillVersion = options?.skillVersion ?? packageVersion;
   const planSkillVersion = options?.planSkillVersion ?? packageVersion;
   const buildSkillVersion = options?.buildSkillVersion ?? packageVersion;
+  const rememberSkillVersion = options?.rememberSkillVersion ?? packageVersion;
   const schemaVersion = options?.schemaVersion ?? "1.1.0";
 
   writeRel(
@@ -74,6 +76,11 @@ function createFixtureRoot(options?: {
     root,
     ".agents/skills/project/airp-build/SKILL.md",
     `---\ndescription: skill ${buildSkillVersion} · schema ${schemaVersion} — demo\n---\n`
+  );
+  writeRel(
+    root,
+    ".agents/skills/project/airp-remember/SKILL.md",
+    `---\ndescription: skill ${rememberSkillVersion} · schema ${schemaVersion} — demo\n---\n`
   );
   writeRel(
     root,
@@ -127,11 +134,19 @@ describe("product version lockstep", () => {
     ]);
   });
 
+  it("reports a drifted /airp-remember skill version", () => {
+    const root = createFixtureRoot({ rememberSkillVersion: "1.2.0" });
+    expect(collectProductVersionCheckErrors(root)).toEqual([
+      ".agents/skills/project/airp-remember/SKILL.md: skill 1.2.0 != 1.1.5",
+    ]);
+  });
+
   it("bumps package, chrome, and skill versions together", () => {
     const root = createFixtureRoot({
       planSkillVersion: "1.2.0",
       skillVersion: "1.2.0",
       buildSkillVersion: "1.2.0",
+      rememberSkillVersion: "1.2.0",
     });
     bumpProductVersion("1.1.6", root);
 
@@ -152,6 +167,12 @@ describe("product version lockstep", () => {
     expect(
       readFileSync(
         path.join(root, ".agents/skills/project/airp-build/SKILL.md"),
+        "utf8"
+      )
+    ).toContain("skill 1.1.6 · schema 1.1.0");
+    expect(
+      readFileSync(
+        path.join(root, ".agents/skills/project/airp-remember/SKILL.md"),
         "utf8"
       )
     ).toContain("skill 1.1.6 · schema 1.1.0");

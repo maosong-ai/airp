@@ -28,6 +28,7 @@ const SKILL_MD_RELS = [
   ".agents/skills/project/airp/SKILL.md",
   ".agents/skills/project/airp-plan/SKILL.md",
   ".agents/skills/project/airp-build/SKILL.md",
+  ".agents/skills/project/airp-remember/SKILL.md",
 ];
 
 /**

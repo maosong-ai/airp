@@ -52,7 +52,7 @@
 | `pnpm check-agents-registry` | 校验 `AGENTS.md` / `.agents` registry 一致性 |
 | `pnpm check-testing-surface` | 校验各包 `test/surface.json` 结构登记 |
 | `pnpm check-runtime-entries` | 同构入口禁止 `node:` / `@airp/*/node` |
-| `pnpm check-product-version` | 校验 workspace 包、阅读器壳与 `/airp`、`/airp-plan`、`/airp-build` `SKILL.md` 的 skill 版本等于根 `package.json` |
+| `pnpm check-product-version` | 校验 workspace 包、阅读器壳与 `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 的 skill 版本等于根 `package.json` |
 | `pnpm bump-product-version <x.y.z>` | 把上述产品版本落点写成同一 `x.y.z`（不改 schema 版本） |
 | `pnpm release-airp-skill` | 从协议真源生成 `/airp` skill 的 `protocol.schema.json` 与 `compact.schema.json` |
 | `pnpm release-airp-skill -- --check` | 校验 skill 说明书与协议真源一致；根 `pnpm check` 包含此项 |

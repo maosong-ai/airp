@@ -121,6 +121,18 @@ skills:
         README: .agents/skills/project/airp-build/references/tdd/README.md
         mocking: .agents/skills/project/airp-build/references/tdd/mocking.md
         tests: .agents/skills/project/airp-build/references/tdd/tests.md
+  airp-remember:
+    path: .agents/skills/project/airp-remember/SKILL.md
+    README: .agents/skills/project/airp-remember/README.md
+    references:
+      writing:
+        README: .agents/skills/project/airp-remember/references/writing/README.md
+        background: .agents/skills/project/airp-remember/references/writing/background.md
+        original: .agents/skills/project/airp-remember/references/writing/original.md
+        purpose: .agents/skills/project/airp-remember/references/writing/purpose.md
+        references: .agents/skills/project/airp-remember/references/writing/references.md
+        subtitle: .agents/skills/project/airp-remember/references/writing/subtitle.md
+        title: .agents/skills/project/airp-remember/references/writing/title.md
   changelog:
     checklists:
       update-changelog: .agents/skills/project/changelog/checklists/update-changelog.md
