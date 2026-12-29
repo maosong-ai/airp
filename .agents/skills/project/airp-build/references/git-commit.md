@@ -6,7 +6,7 @@
 
 ## 设计 git 提交方案
 
-按目标仓库的 git 提交要求设计 git 提交说明，包括 subject、body、footer。
+按项目的 git 提交要求设计 git 提交说明，包括 subject、body、footer。
 
 调用方没有写明直接提交：交给用户看。用户确认之前停下。
 

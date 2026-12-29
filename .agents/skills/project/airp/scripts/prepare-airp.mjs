@@ -2,8 +2,9 @@
 /**
  * Create the work directory and print a work-copy path.
  *
- * Run from the skill root (the directory that contains SKILL.md).
- * Relative input paths resolve from the project root; absolute paths are used as-is.
+ * Locate this script from the skill root (the directory that contains SKILL.md).
+ * Run with cwd set to the current project location.
+ * Relative input paths resolve from cwd; absolute paths are used as-is.
  *
  * No official path: create mode. Mkdir the work dir and print a new
  * `YYYYMMDDHHmmss.airpwork.json` path. The work file is not written yet;
@@ -16,7 +17,7 @@
  *   node scripts/prepare-airp.mjs [--work-dir <dir>] [path/to/file.airp.json]
  *
  * Options:
- *   --work-dir  Work directory (default .tmp/airp). Relative to the project root.
+ *   --work-dir  Work directory (default .tmp/airp). Relative to cwd.
  *   -h, --help  Full usage on stderr; exit 0.
  *
  * Examples:
@@ -41,7 +42,6 @@ import {
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(SCRIPT_DIR, "..");
-const PROJECT_ROOT = path.resolve(SKILL_ROOT, "../../../..");
 const DEFAULT_WORK_DIR = ".tmp/airp";
 const FILENAME_TIMESTAMP_RE = /^\d{14}$/;
 const WORK_STAMP_FORMAT = "YYYYMMDDHHmmss";
@@ -53,17 +53,6 @@ const TRAILING_SLASH_RE = /\/+$/;
  */
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-
-/**
- * @param {string} input
- * @returns {string}
- */
-function resolveUserPath(input) {
-  if (path.isAbsolute(input)) {
-    return input;
-  }
-  return path.resolve(PROJECT_ROOT, input);
 }
 
 /**
@@ -90,8 +79,8 @@ function printUsage() {
       "Usage: node scripts/prepare-airp.mjs [--work-dir <dir>] [path/to/file.airp.json]",
       "",
       "Create the work directory and print a work-copy path on stdout.",
-      "Run from the skill root. Relative paths resolve from the project root;",
-      "absolute paths are used as-is.",
+      "Locate this script from the skill root. Run with cwd set to the current",
+      "project location. Relative paths resolve from cwd; absolute paths are used as-is.",
       "",
       "No official path: create mode. Mkdir the work dir. The work file is not",
       "written yet; write business JSON with write-airpwork.mjs.",
@@ -102,7 +91,7 @@ function printUsage() {
       "",
       "Options:",
       `  --work-dir DIR  Work directory (default ${DEFAULT_WORK_DIR}).`,
-      "                  Relative to the project root, or an absolute path.",
+      "                  Relative to cwd, or an absolute path.",
       "  -h, --help      Print this help on stderr and exit 0.",
       "",
       "Examples:",
@@ -235,14 +224,14 @@ if (workDir.length === 0) {
   process.exit(1);
 }
 
-const workDirAbs = resolveUserPath(workDir);
+const workDirAbs = path.resolve(workDir);
 mkdirSync(workDirAbs, { recursive: true });
 const stamp = filenameTimestamp();
 const workRel = formatWorkPath(workDir, `${stamp}.airpwork.json`);
 const workAbs = path.join(workDirAbs, `${stamp}.airpwork.json`);
 
 if (officialArg) {
-  const officialAbs = resolveUserPath(officialArg);
+  const officialAbs = path.resolve(officialArg);
   if (!existsSync(officialAbs)) {
     fail(`official file not found: ${officialArg}`);
   }

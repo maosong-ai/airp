@@ -2,8 +2,9 @@
 /**
  * Write a work copy from stdin.
  *
- * Run from the skill root (the directory that contains SKILL.md).
- * Relative input paths resolve from the project root; absolute paths are used as-is.
+ * Locate this script from the skill root (the directory that contains SKILL.md).
+ * Run with cwd set to the current project location.
+ * Relative input paths resolve from cwd; absolute paths are used as-is.
  *
  * Reads one JSON object from stdin, compactifies it, writes compact JSON to
  * the given `*.airpwork.json` path, and exits 0. Pretty-printed or multi-line
@@ -26,12 +27,8 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const SKILL_ROOT = path.resolve(SCRIPT_DIR, "..");
-const PROJECT_ROOT = path.resolve(SKILL_ROOT, "../../../..");
 const WORK_NAME_RE = /^\d{14}\.airpwork\.json$/;
 const JSON_POSITION_RE = /position\s+(\d+)/i;
 const PARSE_SNIPPET_RADIUS = 40;
@@ -59,8 +56,8 @@ function printUsage() {
       "Usage: node scripts/write-airpwork.mjs <airpwork.json>",
       "",
       "Read one JSON object from stdin and write it to the work-copy path.",
-      "Run from the skill root. Relative paths resolve from the project root;",
-      "absolute paths are used as-is.",
+      "Locate this script from the skill root. Run with cwd set to the current",
+      "project location. Relative paths resolve from cwd; absolute paths are used as-is.",
       "",
       "Arguments:",
       "  airpwork.json  Work-copy path printed by prepare-airp.mjs.",
@@ -80,17 +77,6 @@ function printUsage() {
       "",
     ].join("\n")
   );
-}
-
-/**
- * @param {string} input
- * @returns {string}
- */
-function resolveUserPath(input) {
-  if (path.isAbsolute(input)) {
-    return input;
-  }
-  return path.resolve(PROJECT_ROOT, input);
 }
 
 /**
@@ -144,7 +130,7 @@ if (positionals.length !== 1 || !positionals[0]) {
 }
 
 const workArg = positionals[0];
-const workAbs = resolveUserPath(workArg);
+const workAbs = path.resolve(workArg);
 const workBase = path.basename(workAbs);
 if (!WORK_NAME_RE.test(workBase)) {
   fail(`work copy name must be YYYYMMDDHHmmss.airpwork.json: ${workArg}`);

@@ -2,8 +2,9 @@
 /**
  * Stamp a work copy, validate with npx @airp/validate-cli, then write the official file.
  *
- * Run from the skill root (the directory that contains SKILL.md).
- * Relative input paths resolve from the project root; absolute paths are used as-is.
+ * Locate this script from the skill root (the directory that contains SKILL.md).
+ * Run with cwd set to the current project location.
+ * Relative input paths resolve from cwd; absolute paths are used as-is.
  * The stamped temp file is written next to the work copy.
  *
  * On success: official file is written, work copy and stamped temp are removed,
@@ -45,7 +46,6 @@ import {
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(SCRIPT_DIR, "..");
-const PROJECT_ROOT = path.resolve(SKILL_ROOT, "../../../..");
 const PROTOCOL_SCHEMA_PATH = path.join(
   SKILL_ROOT,
   "schemas/protocol.schema.json"
@@ -85,8 +85,8 @@ function printUsage() {
       "Usage: node scripts/finish-airp.mjs <airpwork.json> <path/to/file.airp.json>",
       "",
       "Stamp a work copy, validate it, then write the official *.airp.json.",
-      "Run from the skill root. Relative paths resolve from the project root;",
-      "absolute paths are used as-is.",
+      "Locate this script from the skill root. Run with cwd set to the current",
+      "project location. Relative paths resolve from cwd; absolute paths are used as-is.",
       "",
       "Arguments:",
       "  airpwork.json           Work-copy path printed by prepare-airp.mjs.",
@@ -118,17 +118,6 @@ function printUsage() {
 }
 
 /**
- * @param {string} input
- * @returns {string}
- */
-function resolveUserPath(input) {
-  if (path.isAbsolute(input)) {
-    return input;
-  }
-  return path.resolve(PROJECT_ROOT, input);
-}
-
-/**
  * @param {string} format
  * @returns {string}
  */
@@ -150,7 +139,6 @@ function readDatetime(format) {
 function gitConfig(key) {
   const result = spawnSync("git", ["config", key], {
     encoding: "utf8",
-    cwd: PROJECT_ROOT,
   });
   if (result.status !== 0) {
     return "";
@@ -448,7 +436,6 @@ function runValidate(stampedAbs) {
     ["--yes", "@airp/validate-cli", "--input", stampedAbs],
     {
       encoding: "utf8",
-      cwd: PROJECT_ROOT,
       env: process.env,
     }
   );
@@ -500,8 +487,8 @@ if (!(workArg && officialArg)) {
   process.exit(1);
 }
 
-const workAbs = resolveUserPath(workArg);
-const officialAbs = resolveUserPath(officialArg);
+const workAbs = path.resolve(workArg);
+const officialAbs = path.resolve(officialArg);
 if (!existsSync(workAbs)) {
   fail(`work copy not found: ${workArg}`);
 }

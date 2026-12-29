@@ -29,9 +29,14 @@ const createdOfficial: string[] = [];
 const createdTempDirs: string[] = [];
 const createdWork: string[] = [];
 
-function runSkillScript(script: string, args: string[], input?: string) {
+function runSkillScript(
+  script: string,
+  args: string[],
+  input?: string,
+  cwd = ROOT
+) {
   return spawnSync(process.execPath, [script, ...args], {
-    cwd: SKILL_ROOT,
+    cwd,
     encoding: "utf8",
     input,
   });
@@ -90,6 +95,17 @@ describe("prepare-airp", () => {
     expect(workRel).toMatch(WORK_REL_RE);
     expect(existsSync(WORK_DIR)).toBe(true);
     expect(existsSync(path.join(ROOT, workRel))).toBe(false);
+  });
+
+  it("creates the default work dir under the current project location", () => {
+    const projectDir = mkdtempSync(path.join(os.tmpdir(), "airp-project-"));
+    createdTempDirs.push(projectDir);
+    const result = runSkillScript(PREPARE_SCRIPT, [], undefined, projectDir);
+    expect(result.status).toBe(0);
+    const workRel = result.stdout.trim();
+    expect(workRel).toMatch(WORK_REL_RE);
+    expect(existsSync(path.join(projectDir, ".tmp/airp"))).toBe(true);
+    expect(existsSync(path.join(projectDir, workRel))).toBe(false);
   });
 
   it("creates the given --work-dir and prints a work-copy path under it", () => {
@@ -299,6 +315,38 @@ describe("finish-airp", () => {
       "Usage: node scripts/finish-airp.mjs <airpwork.json> <path/to/file.airp.json>"
     );
   });
+
+  it(
+    "writes the official file under the current project location",
+    () => {
+      const projectDir = mkdtempSync(
+        path.join(os.tmpdir(), "airp-finish-project-")
+      );
+      createdTempDirs.push(projectDir);
+      const workDir = path.join(projectDir, ".tmp/airp");
+      mkdirSync(workDir, { recursive: true });
+      const workRel = ".tmp/airp/20990101000009.airpwork.json";
+      const workAbs = path.join(projectDir, workRel);
+      createdWork.push(workAbs);
+      writeFileSync(workAbs, workCopyJson());
+
+      const officialRel = ".docs/airp/created.airp.json";
+      const officialPath = path.join(projectDir, officialRel);
+      createdOfficial.push(officialPath, path.join(ROOT, officialRel));
+
+      const result = runSkillScript(
+        FINISH_SCRIPT,
+        [workRel, officialRel],
+        undefined,
+        projectDir
+      );
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("OK  validate");
+      expect(existsSync(officialPath)).toBe(true);
+      expect(existsSync(path.join(ROOT, officialRel))).toBe(false);
+    },
+    FINISH_AIRP_TIMEOUT_MS
+  );
 
   it(
     "roundtrips a create and writes a stamped official file",
