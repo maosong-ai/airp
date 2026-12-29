@@ -27,15 +27,19 @@ depends_on:
 ## 文件
 
 - [ ] 已更新仓库根 `CHANGELOG.md`
-- [ ] 目标节为 `[Unreleased]` 或 `## [x.y.z] - YYYY-MM-DD`（与用户意图一致）
+- [ ] 目标节为 `[Unreleased]`（尚未锁定）或 `## [x.y.z] - YYYY-MM-DD`（用户已确认锁定）
 - [ ] 若目标为 `[Unreleased]`：已按基线 → 最终态 **整节重建**（未在旧草稿上追加）
-- [ ] 若本次为发版：新版本节已写入；空的 `## [Unreleased]` 标题已保留（无分类子节）
-- [ ] 若本次为发版且用户已确认版本号：已运行 `pnpm bump-product-version <x.y.z>`，未手改各 `package.json` / `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 版本号
+- [ ] 若用户已确认锁定版本：新版本节已写入；空的 `## [Unreleased]` 标题已保留（无分类子节）
 - [ ] 分类顺序为 Added → Changed → Deprecated → Removed → Fixed → Security；空节已省略
 - [ ] 未改写已发布历史版本节
 - [ ] 若存在 compare footer，已按需更新
 
 ## 收尾
 
-- [ ] 已向用户说明建议的 SemVer bump（若相关）与主要条目摘要
-- [ ] 未擅自 commit / tag / push / 创建 Release（除非用户明确要求）
+- [ ] 已交用户审阅，并说明主要条目摘要
+- [ ] 已推荐新版本号与 SemVer 依据，并询问是否锁定版本
+- [ ] 用户未确认锁定：未 bump、未提交、未打 tag
+- [ ] 用户已确认锁定版本：已运行 `pnpm bump-product-version <x.y.z>`，未手改各 `package.json` / `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 版本号
+- [ ] 用户已确认锁定版本：已自动 git 提交本次定版改动
+- [ ] 用户已确认锁定版本：已创建 annotated tag `vX.Y.Z`，message 为根 `CHANGELOG.md` 里该版本节的内容
+- [ ] 未 push，未创建 GitHub Release（除非用户另外要求）

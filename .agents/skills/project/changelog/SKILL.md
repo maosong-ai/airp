@@ -22,9 +22,9 @@ metadata:
 - [ ] ② 收集证据：`git log` / `git diff`（tag..HEAD）+ 工作区；读内容，以最终态为准
 - [ ] ③ 读 [./rules/granularity.md](./rules/granularity.md)：筛不可见项，按净效果合并并归类
 - [ ] ④ 对照 [./references/entry-examples.md](./references/entry-examples.md) 写成 English 用户口吻条目
-- [ ] ⑤ 编辑根 `CHANGELOG.md`；勾选 [./checklists/update-changelog.md](./checklists/update-changelog.md)
-- [ ] ⑥ 若本次定版且用户已确认 `x.y.z`：运行 `pnpm bump-product-version <x.y.z>`（同步 workspace 包、阅读器壳与 `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 的 skill 版本；不改 schema 版本）
-- [ ] ⑦ 交用户审阅；**除非用户明确要求**，不 commit / tag / push / 创建 GitHub Release
+- [ ] ⑤ 编辑根 `CHANGELOG.md`。用户尚未锁定版本时，写入 `[Unreleased]`。勾选 [./checklists/update-changelog.md](./checklists/update-changelog.md) 里与写作成文对应的项
+- [ ] ⑥ 交用户审阅。按 [./rules/scope-and-format.md](./rules/scope-and-format.md) 的 SemVer 提示推荐新版本号，并说明依据。询问是否锁定该版本。用户未确认锁定：停下，不 bump、不提交、不打 tag
+- [ ] ⑦ 用户确认锁定版本 `x.y.z` 后：把对应条目写入 `## [x.y.z] - YYYY-MM-DD`，保留空的 `## [Unreleased]`；运行 `pnpm bump-product-version <x.y.z>`（同步 workspace 包、阅读器壳与 `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 的 skill 版本；不改 schema 版本）；按交付前联动跑通检查；自动 git 提交本次定版改动；创建 annotated tag，名字是 `vX.Y.Z`，message 是根 `CHANGELOG.md` 里该版本节的内容。不 push，不创建 GitHub Release，除非用户另外要求
 
 ## Anti-patterns（必须避免）
 

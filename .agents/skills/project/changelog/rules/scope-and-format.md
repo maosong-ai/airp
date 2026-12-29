@@ -53,10 +53,10 @@ git ls-files --others --exclude-standard
 
 | 用户意图 | 写到 |
 |----------|------|
-| 整理进行中变更、未指定版本 | `## [Unreleased]`（文件最前的版本节） |
-| 发版 / 定版 / 给出 `x.y.z` | `## [x.y.z] - YYYY-MM-DD`（heading **不带** `v`；日期 `YYYY-MM-DD`） |
+| 整理进行中变更、未指定版本、或尚未确认锁定 | `## [Unreleased]`（文件最前的版本节） |
+| 用户已确认锁定 `x.y.z` | `## [x.y.z] - YYYY-MM-DD`（heading **不带** `v`；日期 `YYYY-MM-DD`） |
 
-发版：把 `[Unreleased]` 中对应条目移入新版本节；**保留**空的 `## [Unreleased]` 标题（无分类子节）。用户确认 `x.y.z` 后运行 `pnpm bump-product-version <x.y.z>`，不要手改 workspace `package.json`、阅读器壳或 `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 里的产品版本。
+发版：先把条目写成可审阅的 CHANGELOG，交用户审阅，并推荐新版本号、确认是否锁定。用户确认锁定 `x.y.z` 后，把对应条目移入新版本节，**保留**空的 `## [Unreleased]` 标题（无分类子节）；运行 `pnpm bump-product-version <x.y.z>`，不要手改 workspace `package.json`、阅读器壳或 `/airp`、`/airp-plan`、`/airp-build`、`/airp-remember` `SKILL.md` 里的产品版本；自动 git 提交本次定版改动；创建 annotated tag `vX.Y.Z`，message 取根 `CHANGELOG.md` 里 `## [x.y.z]` 这一节、到下一版本节之前的内容。
 
 再次整理 `[Unreleased]`：按基线 → 当前最终态 **整节重建**。旧草稿仅作措辞参考；禁止追加重复项；禁止把未发版周期内的修补拆成独立 `Fixed`。
 
@@ -84,9 +84,9 @@ git ls-files --others --exclude-standard
 
 产品 CHANGELOG 的 Deprecated / Removed / 迁移一句，是升级决策所需，不是在仓库里保留兼容实现。
 
-### SemVer 提示（供用户确认，不擅自打 tag）
+### SemVer 提示（供第 6 步推荐；锁定前不打 tag）
 
-`Removed` 或明确 breaking → **major**；有 `Added` / `Deprecated` → **minor**；仅 Fixed / Security / 非破坏性 Changed → **patch**。回复中给建议与依据；版本号以用户确认或现有约定为准。
+`Removed` 或明确 breaking → **major**；有 `Added` / `Deprecated` → **minor**；仅 Fixed / Security / 非破坏性 Changed → **patch**。回复中给建议与依据；版本号以用户确认锁定的值为准。用户确认锁定后，按 Skill 第 7 步 bump、提交并打 tag。
 
 ### Compare 链接
 
