@@ -1,6 +1,6 @@
 ---
 name: airp-remember
-description: skill 1.3.0 · schema 1.1.0 — 只在用户点名时，由 main-agent 收集信息，交给 sub-agent 写成备忘并落盘。一次可以记多份。
+description: skill 1.4.0 · schema 1.1.0 — 只在用户点名时，由 main-agent 收集信息，交给 sub-agent 写成备忘并落盘。一次可以记多份。
 disable-model-invocation: true
 ---
 

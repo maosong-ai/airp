@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
+### Added
+
+- `/airp-remember` Skill saves a sudden idea, future plan, or spark from mid-chat as an AIRP memo (default folder `.docs/airp-remember/`), can write more than one memo from one request, and then returns to the work already in progress
+- Project and AIRP Renderer READMEs link each Skill to a localized use-case page
+
+### Changed
+
+- `/airp` writes new AIRP documents and work copies into the current project
+- `/airp-plan` writes a glossary as a table when the plan needs shared names, and can include a change surface on a draft
+- `/airp-plan` asks you to choose draft or ready to implement, then saves; ready-to-implement plans use numbered implementation steps and place the stage-completion board above each stage's tests
+- `/airp-build` requires a git repository, reviews each stage against the project's coding standards and the plan, seals the stage, then proposes a git commit; wrap-up follows the project's own fix, check, and test rules when they exist; the plan is marked implemented only after every stage is sealed and the full-project wrap-up has passed
+- Project and AIRP Renderer READMEs list `/airp-remember` and describe `/airp-build` review as code review
+
 ## [1.3.0] - 2026-12-25
 
 ### Added
@@ -99,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTML and Markdown render targets with locale selection, themes, and Mermaid diagrams
 - Multilingual project READMEs
 
+[1.4.0]: https://github.com/maosong-ai/airp/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/maosong-ai/airp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/maosong-ai/airp/compare/v1.1.5...v1.2.0
 [1.1.5]: https://github.com/maosong-ai/airp/compare/v1.1.4...v1.1.5
