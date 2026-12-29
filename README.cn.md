@@ -10,13 +10,13 @@ AI 生成的 Markdown 往往又平又散，阅读体验差。HTML 版式好看�
 
 ## 功能介绍
 
-| 入口 | 能力 |
-| --- | --- |
-| **`/airp` Skill** | 面向任何场景与业务，把讨论、资料或需求写成一份结构清晰的 AIRP 报告或方案文档。 |
-| **`/airp-remember` Skill** | 面向任何场景与业务，把AI聊天中途突然迸发的灵感、想法或未来计划，速记成备忘。 |
-| **`/airp-plan` Skill** | 面向软件开发，把讨论或指定资料收成一份给人看的方案：交代背景与现状，写清方案与改动面，分析限制、风险与未决。能够设计实施阶段和测试方案，测试默认按 TDD。 |
-| **`/airp-build` Skill** | 按 `/airp-plan` 写成的实施方案，分阶段推进交付：编写测试、落地实施、代码评审，并设计 git 提交方案。 |
-| **AIRP Renderer** | 通过 VS Code 扩展，将文档呈现为排版专业、观感精致的 HTML，需要分享时可以导出一份 HTML（可离线阅读）或 Markdown。 |
+| 入口 | 能力 | 使用案例 |
+| --- | --- | --- |
+| **`/airp` Skill** | 面向任何场景与业务，把讨论、资料或需求写成一份结构清晰的 AIRP 报告或方案文档。 | [案例](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/cn/airp.md) |
+| **`/airp-remember` Skill** | 面向任何场景与业务，把AI聊天中途突然迸发的灵感、想法或未来计划，速记成备忘。 | [案例](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/cn/airp-remember.md) |
+| **`/airp-plan` Skill** | 面向软件开发，把讨论或指定资料收成一份给人看的方案：交代背景与现状，写清方案与改动面，分析限制、风险与未决。能够设计实施阶段和测试方案，测试默认按 TDD。 | [案例](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/cn/airp-plan-build.md) |
+| **`/airp-build` Skill** | 按 `/airp-plan` 写成的实施方案，分阶段推进交付：编写测试、落地实施、代码评审，并设计 git 提交方案。 | [案例](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/cn/airp-plan-build.md) |
+| **AIRP Renderer** | 通过 VS Code 扩展，将文档呈现为排版专业、观感精致的 HTML，需要分享时可以导出一份 HTML（可离线阅读）或 Markdown。 | — |
 
 ## 快速开始
 

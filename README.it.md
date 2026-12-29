@@ -10,13 +10,13 @@ Il Markdown generato dall’IA è spesso piatto e sparso, e si legge male. L’H
 
 ## Funzionalità
 
-| Ingresso | Capacità |
-| --- | --- |
-| **Skill `/airp`** | Per qualsiasi scenario e ambito: trasformare discussione, materiali o requisiti in un report AIRP o un documento di piano dalla struttura chiara. |
-| **Skill `/airp-remember`** | Per qualsiasi scenario e ambito: annotare al volo un’ispirazione, un’idea o un piano futuro emersi a metà chat IA, come un promemoria. |
-| **Skill `/airp-plan`** | Per lo sviluppo software: raccogliere la discussione o i materiali indicati in un piano per le persone. Esporre contesto e stato attuale, scrivere con chiarezza il piano e il perimetro delle modifiche, analizzare limiti, rischi e punti aperti. Può progettare le fasi di attuazione e un piano di test; i test seguono TDD per impostazione predefinita. |
-| **Skill `/airp-build`** | Seguire il piano di attuazione scritto da `/airp-plan` e consegnare a fasi: scrivere i test, attuare, fare la revisione del codice e progettare un piano di commit git. |
-| **AIRP Renderer** | Con l’estensione VS Code, presentare il documento come HTML con impaginazione professionale e aspetto curato. Quando serve condividerlo, esportare HTML (leggibile offline) o Markdown. |
+| Ingresso | Capacità | Casi d’uso |
+| --- | --- | --- |
+| **Skill `/airp`** | Per qualsiasi scenario e ambito: trasformare discussione, materiali o requisiti in un report AIRP o un documento di piano dalla struttura chiara. | [Esempio](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/it/airp.md) |
+| **Skill `/airp-remember`** | Per qualsiasi scenario e ambito: annotare al volo un’ispirazione, un’idea o un piano futuro emersi a metà chat IA, come un promemoria. | [Esempio](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/it/airp-remember.md) |
+| **Skill `/airp-plan`** | Per lo sviluppo software: raccogliere la discussione o i materiali indicati in un piano per le persone. Esporre contesto e stato attuale, scrivere con chiarezza il piano e il perimetro delle modifiche, analizzare limiti, rischi e punti aperti. Può progettare le fasi di attuazione e un piano di test; i test seguono TDD per impostazione predefinita. | [Esempio](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/it/airp-plan-build.md) |
+| **Skill `/airp-build`** | Seguire il piano di attuazione scritto da `/airp-plan` e consegnare a fasi: scrivere i test, attuare, fare la revisione del codice e progettare un piano di commit git. | [Esempio](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/it/airp-plan-build.md) |
+| **AIRP Renderer** | Con l’estensione VS Code, presentare il documento come HTML con impaginazione professionale e aspetto curato. Quando serve condividerlo, esportare HTML (leggibile offline) o Markdown. | — |
 
 ## Avvio rapido
 

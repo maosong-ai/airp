@@ -10,13 +10,13 @@ AI가 생성한 Markdown은 밋밋하고 흩어지기 쉬워 읽기 경험이 �
 
 ## 기능 소개
 
-| 진입점 | 할 수 있는 일 |
-| --- | --- |
-| **`/airp` Skill** | 어떤 장면과 업무든, 논의·자료·요구사항을 구조가 분명한 AIRP 리포트 또는 계획 문서로 씁니다. |
-| **`/airp-remember` Skill** | 어떤 장면과 업무든, AI 채팅 중간에 갑자기 떠오른 영감, 생각, 앞으로의 계획을 메모로 빠르게 남깁니다. |
-| **`/airp-plan` Skill** | 소프트웨어 개발용. 논의나 지정 자료를 사람이 읽는 계획으로 모읍니다. 배경과 현재 상태를 밝히고, 계획과 변경 범위를 분명히 쓰며, 제약·위험·미결을 분석합니다. 구현 단계와 테스트 계획을 설계할 수 있고, 테스트는 기본이 TDD입니다. |
-| **`/airp-build` Skill** | `/airp-plan`이 쓴 구현 계획에 따라 단계적으로 납품을 진행합니다. 테스트를 쓰고, 구현하고, 코드 리뷰를 하며, git 커밋 계획을 설계합니다. |
-| **AIRP Renderer** | VS Code 확장으로 문서를 조판이 전문적이고 보기 좋은 HTML로 보여 줍니다. 공유할 때는 HTML(오프라인으로도 읽을 수 있음) 또는 Markdown으로 내보낼 수 있습니다. |
+| 진입점 | 할 수 있는 일 | 사용 사례 |
+| --- | --- | --- |
+| **`/airp` Skill** | 어떤 장면과 업무든, 논의·자료·요구사항을 구조가 분명한 AIRP 리포트 또는 계획 문서로 씁니다. | [사례](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/ko/airp.md) |
+| **`/airp-remember` Skill** | 어떤 장면과 업무든, AI 채팅 중간에 갑자기 떠오른 영감, 생각, 앞으로의 계획을 메모로 빠르게 남깁니다. | [사례](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/ko/airp-remember.md) |
+| **`/airp-plan` Skill** | 소프트웨어 개발용. 논의나 지정 자료를 사람이 읽는 계획으로 모읍니다. 배경과 현재 상태를 밝히고, 계획과 변경 범위를 분명히 쓰며, 제약·위험·미결을 분석합니다. 구현 단계와 테스트 계획을 설계할 수 있고, 테스트는 기본이 TDD입니다. | [사례](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/ko/airp-plan-build.md) |
+| **`/airp-build` Skill** | `/airp-plan`이 쓴 구현 계획에 따라 단계적으로 납품을 진행합니다. 테스트를 쓰고, 구현하고, 코드 리뷰를 하며, git 커밋 계획을 설계합니다. | [사례](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/ko/airp-plan-build.md) |
+| **AIRP Renderer** | VS Code 확장으로 문서를 조판이 전문적이고 보기 좋은 HTML로 보여 줍니다. 공유할 때는 HTML(오프라인으로도 읽을 수 있음) 또는 Markdown으로 내보낼 수 있습니다. | — |
 
 ## 빠른 시작
 

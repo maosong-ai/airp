@@ -10,13 +10,13 @@ Von der KI erzeugtes Markdown ist oft flach und zerstreut und liest sich schlech
 
 ## Funktionen
 
-| Einstieg | Fähigkeit |
-| --- | --- |
-| **`/airp` Skill** | Für jedes Szenario und jede Fachrichtung: Diskussion, Unterlagen oder Anforderungen in einen klar strukturierten AIRP-Bericht oder ein Plandokument schreiben. |
-| **`/airp-remember` Skill** | Für jedes Szenario und jede Fachrichtung: einen plötzlichen Einfall, eine Idee oder einen künftigen Plan mitten im KI-Chat als Notiz festhalten. |
-| **`/airp-plan` Skill** | Für die Softwareentwicklung: Diskussion oder angegebene Unterlagen zu einem Plan für Menschen verdichten. Hintergrund und Ist-Stand darlegen, Plan und Änderungsumfang klar schreiben, Grenzen, Risiken und Offenes analysieren. Kann Umsetzungsphasen und einen Testplan entwerfen; Tests standardmäßig nach TDD. |
-| **`/airp-build` Skill** | Dem vom `/airp-plan` geschriebenen Umsetzungsplan folgen und phasenweise ausliefern: Tests schreiben, umsetzen, Code-Review durchführen und einen git-Commit-Plan entwerfen. |
-| **AIRP Renderer** | Über die VS-Code-Erweiterung das Dokument als professionell gesetztes, fein wirkendes HTML zeigen. Zum Teilen HTML (offline lesbar) oder Markdown exportieren. |
+| Einstieg | Fähigkeit | Anwendungsfälle |
+| --- | --- | --- |
+| **`/airp` Skill** | Für jedes Szenario und jede Fachrichtung: Diskussion, Unterlagen oder Anforderungen in einen klar strukturierten AIRP-Bericht oder ein Plandokument schreiben. | [Beispiel](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/de/airp.md) |
+| **`/airp-remember` Skill** | Für jedes Szenario und jede Fachrichtung: einen plötzlichen Einfall, eine Idee oder einen künftigen Plan mitten im KI-Chat als Notiz festhalten. | [Beispiel](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/de/airp-remember.md) |
+| **`/airp-plan` Skill** | Für die Softwareentwicklung: Diskussion oder angegebene Unterlagen zu einem Plan für Menschen verdichten. Hintergrund und Ist-Stand darlegen, Plan und Änderungsumfang klar schreiben, Grenzen, Risiken und Offenes analysieren. Kann Umsetzungsphasen und einen Testplan entwerfen; Tests standardmäßig nach TDD. | [Beispiel](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/de/airp-plan-build.md) |
+| **`/airp-build` Skill** | Dem vom `/airp-plan` geschriebenen Umsetzungsplan folgen und phasenweise ausliefern: Tests schreiben, umsetzen, Code-Review durchführen und einen git-Commit-Plan entwerfen. | [Beispiel](https://github.com/maosong-ai/airp/blob/main/.docs/use-case/de/airp-plan-build.md) |
+| **AIRP Renderer** | Über die VS-Code-Erweiterung das Dokument als professionell gesetztes, fein wirkendes HTML zeigen. Zum Teilen HTML (offline lesbar) oder Markdown exportieren. | — |
 
 ## Schnellstart
 
