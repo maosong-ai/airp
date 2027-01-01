@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Other Skills can invoke `/airp-plan` to write an AIRP plan document
+
+### Changed
+
+- `/airp-plan` can start when you ask to write software changes as an AIRP plan document
+- `/airp` is started by other Skills only when they need to persist an AIRP document
+
 ## [1.4.0] - 2026-12-29
 
 ### Added
