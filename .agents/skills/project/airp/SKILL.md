@@ -2,7 +2,7 @@
 name: airp
 description: >-
   skill 1.4.0 · schema 1.1.0 — 创建或更新恰好一份 AIRP `*.airp.json` 文档。
-  用户要求写或改 AIRP 文档、提到 /airp 或 airp.json，或其它 Skill 需要落盘时使用。
+  用户要求写或改 AIRP 文档、提到 /airp 或 airp.json，或其它 Skill 需要落盘 AIRP 文档时使用。
 license: MIT
 ---
 
