@@ -1,7 +1,8 @@
 ---
 name: airp-plan
-description: skill 1.4.0 · schema 1.1.0 — 根据当前聊天中的讨论，或用户指定的资料，创建或更新恰好一份给人看的 AIRP 方案文档。一次只处理这一份。
-disable-model-invocation: true
+description: >-
+  skill 1.4.0 · schema 1.1.0 — 创建或更新恰好一份给人看的 AIRP 方案文档。
+  用户点名 /airp-plan、明确要求把软件改动写成 AIRP 方案文档，或其它 Skill 需要写 AIRP 方案文档时使用。
 ---
 
 # /airp-plan

@@ -1,6 +1,6 @@
 # airp-plan 编写规则
 
-本文件不参与 skill 执行。`SKILL.md` 和 `references/` 不得点名本文件。本文件只记录编写 skill 本身的规则。
+本文件不参与 skill 执行。`SKILL.md` 和 `references/` 不得点名本文件。本文件记录编写 skill 本身的规则，以及调用方 Skill 注意事项。
 
 ## 驱动测试开发 `references/tdd/`
 
@@ -185,3 +185,13 @@ Issue 跟踪方式应当已经交给你。如果没有，告诉用户去跑 `/se
 
 - 不要把 `airp` Skill 的说明书抄进本 Skill。改方案文档时调用 `airp`，落盘按它自己的说明书做。
 - `references/writing/README.md` 里「方案文档编写铁律」以 `airp-plan` 为准。改铁律时先改 `airp-plan`，再同步 `airp-build`。
+
+## 调用方 Skill 注意事项
+
+调用方 Skill 是要写 AIRP 方案文档、因而调用本 Skill 的其它 Skill。本 Skill 把调用方 Skill 当作普通用户。对人调用和对调用方 Skill 调用走同一套流程。编写调用方 Skill 时，按下面做。
+
+- 当前环境里需要已经有本 Skill 和 `airp`。
+- 调用方 Skill 用 `sub-agent` 调用本 Skill，并自己做好上下文隔离。
+- `sub-agent` 的任务里写明按本 Skill 做。先由本 Skill 写 AIRP 方案文档，落盘时再调 `airp`。不要跳过本 Skill，直接调 `airp` 写 AIRP 方案文档。
+- 调用方 Skill 把这次要写的材料、新建还是更新、已有路径、文档语言等，按对人调用时那样写进 `sub-agent` 的任务。`sub-agent` 看不到当前聊天。
+- 调用方 Skill 必须先推荐并询问用户做成 `草案` 还是 `待实施`。用户选定之前停止。选定后，把结果传给本 Skill。
